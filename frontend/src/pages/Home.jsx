@@ -1,13 +1,18 @@
 import React from 'react'
 import Team from '../components/sections/Team'
+import OurTeam from '../components/sections/OurTeam'    
 
 const Home = () => {
 
 
     return (
         <>
-            <h1 className='text-3xl font-bold text-center mt-10'>Welcome to the Home Page</h1>
-            <Team />
+            <main className='min-h-auto'>
+                <h1 className='text-3xl font-bold text-center mt-10'>Welcome to the Home Page</h1>
+                {/* <Team /> */}
+                <OurTeam />
+            </main>
+
         </>
     )
 }
