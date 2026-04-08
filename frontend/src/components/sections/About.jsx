@@ -132,7 +132,7 @@ const About = () => {
 
         </div>
 
-        <div className="h-full w-3/4 bg-gray-500 flex items-end justify-center flex-col">
+        <div className="h-full w-3/4 bg-gray-500 flex items-center justify-center flex-col">
 
           <h1 ref={textRef} className="font-sans text-5xl font-medium ">
             Results for every project,
