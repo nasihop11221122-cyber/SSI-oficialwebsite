@@ -54,7 +54,7 @@
 
 @layer components {
     .section-head {
-        @apply text-4xl md:text-6xl font-medium text-primary tracking-tighter;
+        @apply text-4xl md:text-[52px] font-[82px] text-black tracking-tight;
     }
 
 }

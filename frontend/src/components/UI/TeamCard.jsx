@@ -18,37 +18,55 @@ export const TeamCard = ({ member, animDelay }) => {
             className="flex-shrink-0 w-[260px] md:w-[280px] group cursor-pointer"
         >
             {/* Image container — crossfade hover effect */}
-            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-4">
-                {/* Default image */}
+            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-4 group">
+
+                {/* Default Image */}
                 <img
                     src={member.image}
                     alt={member.name}
-                    className="absolute inset-0 w-full h-full object-cover
-                     transition-opacity duration-500 ease-in-out
-                     group-hover:opacity-0"
-                    loading="lazy"
-                />
-                {/* Hover image — fades in */}
-                <img
-                    src={member.hoverImage}
-                    alt={`${member.name} hover`}
-                    className="absolute inset-0 w-full h-full object-cover
-                     opacity-0 transition-opacity duration-500 ease-in-out
-                     group-hover:opacity-100"
+                    className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                 />
 
-                {/* Subtle dark overlay on hover */}
-                <div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10
-                        transition-opacity duration-300" />
+                {/* Hover Reveal Image */}
+                <img
+                    src={member.hoverImage}
+                    alt={member.name}
+                    className="
+            absolute inset-0
+            w-full h-full object-cover
+            transition-all duration-700
+            ease-[cubic-bezier(0.22,1,0.36,1)]
+            [clip-path:inset(0_0_100%_0)]
+            group-hover:[clip-path:inset(0_0_0%_0)]
+        "
+                    loading="lazy"
+                />
+
+                {/* Wave Sweep Overlay */}
+                <div
+                    className="
+            absolute inset-0
+            bg-gradient-to-b
+            from-transparent
+            via-white/20
+            to-transparent
+            -translate-y-full
+            group-hover:translate-y-full
+            transition-transform
+            duration-1000
+            ease-[cubic-bezier(0.22,1,0.36,1)]
+        "
+                />
+
             </div>
 
             {/* Info */}
             <div>
-                <h3 className="text-text-primary font-semibold text-lg leading-snug">
+                <h3 className="text-text-secondary font-medium text-3xl leading-snug">
                     {member.name}
                 </h3>
-                <p className="text-text-muted text-sm mt-1">{member.role}</p>
+                <p className="text-text-muted text-normal mt-1">{member.role}</p>
             </div>
         </article>
     );

@@ -27,50 +27,106 @@ const SliderArrow = ({ direction, onClick, disabled }) => (
         disabled={disabled}
         aria-label={direction === "left" ? "Previous" : "Next"}
         className={`
-      flex items-center justify-center w-14 h-14 rounded-lg border
-      transition-all duration-300 group overflow-hidden
-      ${disabled
-                ? "border-2 border-border-light text-text-dark cursor-not-allowed opacity-100"
-                : "border-2 border-border-light bg-secondary text-text-dark hover:bg-btn-dark-bg hover:text-btn-light-bg cursor-pointer "
+            relative flex items-center justify-center
+            w-12 h-12 rounded-lg border-2 overflow-hidden group
+            transition-all duration-300
+            ${disabled
+                ? "border-border-light text-text-dark cursor-not-allowed"
+                : "border-border-light text-text-dark cursor-pointer"
             }
-    `}
+        `}
     >
-        {direction === "left"
-            ? <ArrowLeft size={20} />
-            : <ArrowRight size={20} />
-        }
+        {/* Background Swipe */}
+        {!disabled && (
+            <span
+                className="
+                    absolute inset-0
+                    bg-btn-dark-bg
+                    translate-x-full
+                    group-hover:translate-x-0
+                    transition-transform duration-500 ease-in-out
+                "
+            />
+        )}
+
+        {/* Arrow Container */}
+        <span className="relative z-10 w-5 h-5 overflow-hidden">
+
+            {/* Default Arrow */}
+            <span
+                className="
+                    absolute inset-0
+                    flex items-center justify-center
+                    transition-all duration-500
+                    group-hover:-translate-x-full
+                    group-hover:opacity-0
+                "
+            >
+                {direction === "left"
+                    ? <ArrowLeft size={20} />
+                    : <ArrowRight size={20} />
+                }
+            </span>
+
+            {/* Hover Arrow */}
+            <span
+                className="
+                    absolute inset-0
+                    flex items-center justify-center
+                    text-btn-light-bg
+                    translate-x-full
+                    opacity-0
+                    transition-all duration-500
+                    group-hover:translate-x-0
+                    group-hover:opacity-100
+                "
+            >
+                {direction === "left"
+                    ? <ArrowLeft size={20} />
+                    : <ArrowRight size={20} />
+                }
+            </span>
+
+        </span>
     </button>
 );
 
-// ─── TeamSection ──────────────────────────────────────────────────────────────
+// ───------------ TeamSection ──────────────────────
 const TeamSection = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const sliderRef = useRef(null);
 
-    const maxIndex = TEAM.length - CARDS_PER_VIEW; // can't go past last group
+    const maxIndex = TEAM.length - CARDS_PER_VIEW;
 
     const goTo = (index) => {
-        // Clamp between 0 and maxIndex
         const clamped = Math.max(0, Math.min(index, maxIndex));
         setCurrentIndex(clamped);
     };
 
-    // Each card is 260px wide + 24px gap = 284px per step
+    // Each card width + gap
     const CARD_WIDTH = 284;
     const translateX = currentIndex * CARD_WIDTH;
 
     return (
-        <section className="bg-bg-dark py-20 lg:py-28 overflow-hidden">
-            <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
+        <section className="w-full bg-bg-dark py-16 lg:py-20 overflow-hidden">
+            <div className="max-w-[1320px] mx-auto p-4">
 
-                {/* ── Top Row: SectionBtn + Arrows ── */}
-                <div className="flex items-center justify-between mb-10">
-                    <div className="p-5 flex flex-col items-center text-center lg:items-start lg:text-left">
-                        <SectionBtn label="Our Team" />
+                {/* ───────────────── HEADER SECTION ───────────────── */}
+                <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+                    <SectionBtn label="Our Team" />
+                </div>
+
+                {/* Heading + Desktop Arrows */}
+                <div className="mt-6 mb-12 flex items-center justify-between gap-4">
+                    <div className="w-full text-center lg:text-left">
+                        <SecHeading
+                            title="Meet the experts"
+                            subtitle="behind gence"
+                        />
                     </div>
 
-                    {/* Arrows on the right */}
-                    <div className="flex items-center gap-3">
+                    {/* Desktop Only Arrows */}
+                    <div className="hidden lg:flex items-center gap-2">
                         <SliderArrow
                             direction="left"
                             onClick={() => goTo(currentIndex - 1)}
@@ -84,38 +140,44 @@ const TeamSection = () => {
                     </div>
                 </div>
 
-                {/* ── Section Heading ── */}
-                <div className="mb-12 p-5 flex flex-col items-center text-center lg:items-start lg:text-left">
-                    <SecHeading
-                        title='Meet the experts'
-                        subtitle='behind gence' />
-                </div>
-
-                {/* ── Slider Track ── */}
+                {/* ───────────────── SLIDER TRACK ───────────────── */}
                 <div
                     ref={sliderRef}
-                    className="overflow-hidden"  // clip the overflowing cards
+                    className="overflow-hidden"
                 >
                     <div
                         className="flex gap-6"
                         style={{
-                            // Smooth slide via CSS transform
                             transform: `translateX(-${translateX}px)`,
-                            transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+                            transition:
+                                "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
                         }}
                     >
                         {TEAM.map((member, idx) => (
                             <TeamCard
                                 key={member.id}
                                 member={member}
-                                // Stagger animation: first 4 visible cards stagger, rest are 0
                                 animDelay={idx < CARDS_PER_VIEW ? idx * 100 : 0}
                             />
                         ))}
                     </div>
                 </div>
 
-                {/* ── Slide Progress Dots ── */}
+                {/* ───────────────── MOBILE/TABLET ARROWS ───────────────── */}
+                <div className="flex justify-end gap-2 mt-6 lg:hidden">
+                    <SliderArrow
+                        direction="left"
+                        onClick={() => goTo(currentIndex - 1)}
+                        disabled={currentIndex === 0}
+                    />
+                    <SliderArrow
+                        direction="right"
+                        onClick={() => goTo(currentIndex + 1)}
+                        disabled={currentIndex >= maxIndex}
+                    />
+                </div>
+
+                {/* ───────────────── DOTS ───────────────── */}
                 <div className="flex items-center gap-2 mt-10">
                     {Array.from({ length: maxIndex + 1 }).map((_, i) => (
                         <button
@@ -123,12 +185,12 @@ const TeamSection = () => {
                             onClick={() => goTo(i)}
                             aria-label={`Go to slide ${i + 1}`}
                             className={`
-                h-[3px] rounded-full transition-all duration-300 cursor-pointer
-                ${i === currentIndex
+                                h-[3px] rounded-full transition-all duration-300 cursor-pointer
+                                ${i === currentIndex
                                     ? "w-8 bg-secondary"
                                     : "w-4 bg-border-dark hover:bg-text-muted"
                                 }
-              `}
+                            `}
                         />
                     ))}
                 </div>
@@ -137,5 +199,6 @@ const TeamSection = () => {
         </section>
     );
 };
+
 
 export default TeamSection;

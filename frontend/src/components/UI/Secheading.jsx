@@ -26,7 +26,7 @@ export const SecHeading = ({ title, subtitle }) => {
     }, []);
 
     return (
-        <div ref={headingRef} className="max-w-2xl mt-6">
+        <div ref={headingRef} className="max-w-2xl mt-2">
             <h1 className="section-head">
                 {title}
             </h1>

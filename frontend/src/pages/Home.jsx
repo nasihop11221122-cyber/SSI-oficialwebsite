@@ -7,7 +7,7 @@ const Home = () => {
 
     return (
         <>
-            <main className='min-h-auto'>
+            <main className='min-h-auto w-full'>
                 <h1 className='text-3xl font-bold text-center mt-10'>Welcome to the Home Page</h1>
                 {/* <Team /> */}
                 <OurTeam />
