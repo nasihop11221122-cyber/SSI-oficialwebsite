@@ -2,21 +2,27 @@
 
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translateX(0);
   }
   100% {
     transform: translateX(-50%);
   }
 }
 
-/* optional wrapper for hiding overflow */
-.marquee-wrapper {
-  overflow: hidden;
-  white-space: nowrap;
+.marquee-content {
+  width: max-content; 
+  align-items: center;
 }
 
-/* apply animation to content */
-.marquee-content {
-  display: inline-block; /* important for smooth scrolling */
-  animation: marquee 15s linear infinite;
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./fonts/instrument-sans_5.2.8_latin-400-normal.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; 
 }
+
+/* body {
+  font-family: 'Instrument Sans', sans-serif;
+} */
