@@ -20,42 +20,62 @@ export const TeamCard = ({ member, animDelay }) => {
             {/* Image container — crossfade hover effect */}
             <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-4 group">
 
-                {/* Default Image */}
+                {/* Base Image */}
                 <img
                     src={member.image}
                     alt={member.name}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                />
-
-                {/* Hover Reveal Image */}
-                <img
-                    src={member.hoverImage}
-                    alt={member.name}
                     className="
             absolute inset-0
-            w-full h-full object-cover
-            transition-all duration-700
-            ease-[cubic-bezier(0.22,1,0.36,1)]
-            [clip-path:inset(0_0_100%_0)]
-            group-hover:[clip-path:inset(0_0_0%_0)]
+            w-full h-full
+            object-cover
+            transition-transform duration-700
+            group-hover:scale-105
         "
                     loading="lazy"
                 />
 
-                {/* Wave Sweep Overlay */}
+                {/* Hover Overlay Reveal Image */}
                 <div
                     className="
             absolute inset-0
-            bg-gradient-to-b
-            from-transparent
-            via-white/20
+            overflow-hidden
+            pointer-events-none
+            z-10
+        "
+                >
+                    <img
+                        src={member.hoverImage}
+                        alt={member.name}
+                        className="
+                w-full h-full
+                object-cover
+                transition-all
+                duration-[1200ms]
+                ease-[cubic-bezier(0.22,1,0.36,1)]
+
+                scale-110
+                group-hover:scale-100
+
+                [clip-path:inset(0_0_100%_0)]
+                group-hover:[clip-path:inset(0_0_0_0)]
+            "
+                        loading="lazy"
+                    />
+                </div>
+
+                {/* Bottom Shadow Blend */}
+                <div
+                    className="
+            absolute bottom-0 left-0 right-0 h-10
+            bg-gradient-to-t
+            from-black/10
             to-transparent
-            -translate-y-full
-            group-hover:translate-y-full
-            transition-transform
-            duration-1000
-            ease-[cubic-bezier(0.22,1,0.36,1)]
+            pointer-events-none
+            z-20
+            opacity-100
+            group-hover:opacity-0
+            transition-opacity
+            duration-[1200ms]
         "
                 />
 
