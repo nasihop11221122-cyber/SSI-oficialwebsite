@@ -1,24 +1,32 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { BsArrowUpRight } from 'react-icons/bs';
-import profileImg from '../../../public/images/about.png';
 import gsap from 'gsap';
+import { FaReact } from "react-icons/fa6";
+import { FaCss } from "react-icons/fa6";
+import { BsFiletypeHtml } from "react-icons/bs";
+import { IoLogoJavascript } from "react-icons/io5";
+import AnimatedNumber from '../../hooks/AnimatedNumber';
+import ScrollReveal from '../../hooks/ScrollReveal';
 
 const LINES = [
   'Results for every project,',
   'with a focus on design and functionality',
 ];
 
-const logos = ['sparklē', 'swift▸', '𝍄 innovio']
+const logos = [<FaReact />, <FaCss />, <BsFiletypeHtml />, <IoLogoJavascript />]
 
 const About = () => {
   const sectionRef = useRef(null);
   const statsRef = useRef(null);
   const [letters, setLetters] = useState([]);
   const letterEls = useRef([]);
-  const [statsVisible, setStatsVisible] = useState(false);
 
-  const projectsRef = useRef(null);
-  const satisfactionRef = useRef(null);
+  const imgWrapRef = useRef(null);
+  const buttonRef = useRef(null);
+  const headingRef = useRef(null);
+  const descRef = useRef(null);
+  const statsCardRef = useRef(null);
+  const animatedRef = useRef(false);
 
   useEffect(() => {
     const chars = [];
@@ -27,6 +35,49 @@ const About = () => {
       for (const ch of line) chars.push({ char: ch });
     });
     setLetters(chars);
+  }, []);
+
+  // Scroll triggered section animations
+  useEffect(() => {
+    const targets = [buttonRef, headingRef, descRef, statsCardRef];
+
+    targets.forEach(r => {
+      if (r.current) gsap.set(r.current, { opacity: 0, y: 30 });
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !animatedRef.current) {
+          animatedRef.current = true;
+
+          gsap.to(buttonRef.current, {
+            opacity: 1, y: 0,
+            duration: 0.7, ease: 'power2.out', delay: 0.4,
+          });
+
+          gsap.to(headingRef.current, {
+            opacity: 1, y: 0,
+            duration: 0.8, ease: 'power2.out', delay: 0.55,
+          });
+
+          gsap.to(descRef.current, {
+            opacity: 1, y: 0,
+            duration: 0.8, ease: 'power2.out', delay: 0.7,
+          });
+
+          gsap.to(statsCardRef.current, {
+            opacity: 1, y: 0,
+            duration: 0.85, ease: 'power2.out', delay: 0.85,
+          });
+
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const paintLetters = useCallback((count) => {
@@ -67,60 +118,26 @@ const About = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [letters, paintLetters]);
 
-  useEffect(() => {
-    if (!statsRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStatsVisible(true);
-
-          // GSAP counting animation with suffix
-          gsap.to({}, {
-            duration: 1.6,
-            onUpdate: function() {
-              const value = Math.floor(this.progress() * 50);
-              projectsRef.current.innerText = `${value >= 50 ? 50 : value}+`;
-            },
-            ease: "power1.out",
-          });
-
-          gsap.to({}, {
-            duration: 1.8,
-            onUpdate: function() {
-              const value = Math.floor(this.progress() * 95);
-              satisfactionRef.current.innerText = `${value >= 95 ? 95 : value}%`;
-            },
-            ease: "power1.out",
-          });
-
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(statsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   let letterIdx = 0;
 
   return (
     <div className='flex items-center justify-center'>
       <section
         ref={sectionRef}
-        className="bg-[#FAFAFA] w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative font-sans rounded-4xl"
+        className="bg-[#FAFAFA] w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
       >
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
-          <div className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
+
+          <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
             <button className="flex items-center gap-2 group bg-transparent border-0 p-0 cursor-pointer">
-              <span className="w-6.5 h-6.5 rounded-full bg-black flex items-center justify-center relative overflow-hidden shrink-0">
+              <span className="w-8 h-8 rounded-full bg-black flex items-center justify-center relative overflow-hidden shrink-0">
                 <BsArrowUpRight className="absolute text-white text-[11px] transition-all duration-400 ease-in-out
                 group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
                 <BsArrowUpRight className="absolute text-white text-[11px] transition-all duration-400 ease-in-out
                 -translate-x-3 translate-y-3 opacity-0
                 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
               </span>
-              <span className="relative overflow-hidden h-5 flex flex-col text-[14px] font-2xl text-black">
+              <span className="relative overflow-hidden h-5 flex flex-col text-[14px] text-black">
                 <span className="transition-transform duration-400 ease-in-out group-hover:-translate-y-full leading-4.5">
                   About us
                 </span>
@@ -131,7 +148,7 @@ const About = () => {
             </button>
           </div>
 
-          <h1 className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] font-semibold tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">
+          <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">
             {letters.map((item, i) => {
               if (item.char === '\n') return <br key={i} />;
               if (item.char === ' ') {
@@ -154,19 +171,21 @@ const About = () => {
 
         <div className="flex flex-col md:flex-row gap-6 md:gap-20 items-start">
 
+          {/* ── ScrollReveal image wrap ── */}
           <div className="w-full md:w-auto md:shrink-0">
-            <div className="w-full md:w-105 h-85 sm:h-105 md:h-140 rounded-4.5 overflow-hidden bg-[#1e1e2e] rounded-3xl">
+            <ScrollReveal className="w-full md:w-105 h-85 sm:h-105 md:h-140 rounded-3xl overflow-hidden bg-[#1e1e2e]">
               <img
-                src={profileImg}
+                src={'/images/about.png'}
                 alt="Profile"
-                className="w-full h-full object-cover object-top rounded-lg"
+                className="w-full h-full object-cover object-top"
               />
-            </div>
+            </ScrollReveal>
           </div>
 
           <div className="flex-1 flex flex-col gap-2 pt-2 md:px-5 md:py-4">
-            <p className="text-[14px] sm:text-[15px] md:text-[20px] text-[#555555] flex flex-col tracking-tighter leading-relaxed">
-              <span className='md:ml-30 font-[Instrument Sans]'>
+
+            <p ref={descRef} className="text-[14px] sm:text-[15px] md:text-[20px] text-[#555555] flex flex-col tracking-tighter leading-relaxed">
+              <span className='md:ml-30'>
                 <strong className="text-[#111111] font-semibold">No fluff, just results.</strong>{' '}
                 <span>Thoughtful design and</span>
               </span>
@@ -174,60 +193,61 @@ const About = () => {
               <span>design and useful features, project after project.</span>
             </p>
 
-            <div className="bg-[#f9f9f9] p-8 font-[Instrument Sans]" ref={statsRef}>
+            <div ref={statsCardRef}>
+              <div className="bg-[#f9f9f9] p-8" ref={statsRef}>
+                <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-1">
 
-              <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-1">
-
-                <div className="flex-1 flex flex-col gap-1">
-                 <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
-                    <span ref={projectsRef} className="text-5xl font-medium text-gray-800">0+</span>
-                    <span className="text-gray-400 text-sm font-mono">01</span>
-                  </div>
-                  <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80">
-                    <div className="text-right">
-                      <h3 className="text-xl font-medium text-gray-800 leading-tight">Success project <br /> completed</h3>
+                  <div className="flex-1 flex flex-col gap-1">
+                    <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
+                      <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
+                        <AnimatedNumber number={50} />
+                        <span>+</span>
+                      </span>
+                      <span className="text-gray-400 text-sm font-mono">01</span>
                     </div>
-                    <p className="text-gray-500 text-sm max-w-50">
-                      We've delivered 50+ projects that help companies generate real results.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex-1 flex flex-col gap-1">
-                  <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
-                    <span ref={satisfactionRef} className="text-5xl font-medium text-gray-800">0%</span>
-                    <span className="text-gray-400 text-sm font-mono">02</span>
-                  </div>
-                  <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-80">
-                    <div className="text-right">
-                      <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
+                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80">
+                      <div className="text-right">
+                        <h3 className="text-xl font-medium text-gray-800 leading-tight">Success project <br /> completed</h3>
+                      </div>
+                      <p className="text-gray-500 text-sm max-w-50">
+                        We've delivered 50+ projects that help companies generate real results.
+                      </p>
                     </div>
-                    <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative w-full">
-                      <div
-                        className="marquee-content flex items-center w-max"
-                        style={{
-                          animation: 'marquee 12s linear infinite',
-                        }}
-                      >
-                        {[...logos, ...logos].map((logo, i) => (
-                          <div
-                            key={i}
-                            className="inline-block mr-8 text-xl sm:text-xl text-[#888] font-medium tracking-tight whitespace-nowrap"
-                          >
-                            {logo}
-                          </div>
-                        ))}
+                  </div>
+
+                  <div className="flex-1 flex flex-col gap-1">
+                    <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
+                      <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
+                        <AnimatedNumber number={95} />
+                        <span>%</span>
+                      </span>
+                      <span className="text-gray-400 text-sm font-mono">02</span>
+                    </div>
+                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-80">
+                      <div className="text-right">
+                        <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
+                      </div>
+                      <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative w-full">
+                        <div
+                          className="marquee-content flex items-center w-max"
+                          style={{ animation: 'marquee 12s linear infinite' }}
+                        >
+                          {[...logos, ...logos].map((logo, i) => (
+                            <div key={i} className="inline-block mr-8 text-xl sm:text-xl text-[#888] font-medium tracking-tight whitespace-nowrap">
+                              {logo}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
+                </div>
               </div>
             </div>
 
           </div>
         </div>
-
       </section>
     </div>
   );
