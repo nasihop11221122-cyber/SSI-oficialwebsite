@@ -1,0 +1,5 @@
+bg : #FFFFFF
+about-bg: #FAFAFA
+text: #171717
+font family: Instrument Sans - 500
+secondary-text: rgb(109, 109, 109)
