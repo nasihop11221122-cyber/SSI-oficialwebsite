@@ -24,7 +24,7 @@ export const SectionBtn = ({ label, onClick, title }) => {
         ease: "power3.out",
       }
     );
-  }, []);
+  }, [options]);
 
   return (
     <>

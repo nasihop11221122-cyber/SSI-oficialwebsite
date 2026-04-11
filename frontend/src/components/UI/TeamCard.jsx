@@ -17,6 +17,7 @@ export const TeamCard = ({ member, animDelay }) => {
             }}
             className="flex-shrink-0 w-[260px] md:w-[280px] group cursor-pointer"
         >
+
             {/* Image container — crossfade hover effect */}
             <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-4 group">
 

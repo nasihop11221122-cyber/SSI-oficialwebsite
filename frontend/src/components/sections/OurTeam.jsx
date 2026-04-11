@@ -1,18 +1,9 @@
-// Features:
-//  - SectionBtn + SectionHeading (reusable)
-//  - Horizontal slider with CSS transform (no library)
-//  - Hover image crossfade effect on cards
-//  - Prev / Next arrow navigation
-//  - Scroll-triggered fade-in on cards (staggered)
-//  - Responsive: 1 card mobile, 2 tablet, 3 desktop, 4 large desktop
-
 import { useState, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SectionBtn } from '../UI/SectionBtn'
 import { SecHeading } from '../UI/Secheading'
 import { TeamCard } from '../UI/TeamCard'
 import { TEAM } from "../../constants/teamdata.js";
-
 
 
 
