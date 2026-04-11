@@ -7,7 +7,7 @@ import { BsFiletypeHtml } from "react-icons/bs";
 import { IoLogoJavascript } from "react-icons/io5";
 import AnimatedNumber from '../../hooks/AnimatedNumber';
 import ScrollReveal from '../../hooks/ScrollReveal';
-import { SectionBtn } from '../UI/SectionBtn';
+import { ArrowBtn } from '../UI/ArrowBtn';
 
 const LINES = [
   'Results for every project,',
@@ -130,7 +130,7 @@ const About = () => {
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
 
           <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
-            <SectionBtn label="About us" />
+            <ArrowBtn label="About us" />
           </div>
 
           <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">

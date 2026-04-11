@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { SectionBtn } from '../UI/SectionBtn'
+import { ArrowBtn } from '../UI/ArrowBtn.jsx'
 import { SecHeading } from '../UI/Secheading'
 import { TeamCard } from '../UI/TeamCard'
 import { TEAM } from "../../constants/teamdata.js";
@@ -103,7 +103,11 @@ const TeamSection = () => {
 
                 {/* ───────────────── HEADER SECTION ───────────────── */}
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-                    <SectionBtn label="Our Team" />
+                    <ArrowBtn
+                        label="Our Team"
+                        textColor="text-white"
+
+                    />
                 </div>
 
                 {/* Heading + Desktop Arrows */}

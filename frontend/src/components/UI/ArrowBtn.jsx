@@ -7,8 +7,8 @@ export const ArrowBtn = ({
     onClick,
     btnBg = "bg-transparent",
     iconBg = "bg-black",
-    textColor = "text-black",
-    hoverTextColor = "text-black",
+    textColor = "text-white",
+    hoverTextColor = "",
     className = ''
 }) => {
     const btnRef = useRef(null);
