@@ -7,6 +7,7 @@ import { BsFiletypeHtml } from "react-icons/bs";
 import { IoLogoJavascript } from "react-icons/io5";
 import AnimatedNumber from '../../hooks/AnimatedNumber';
 import ScrollReveal from '../../hooks/ScrollReveal';
+import { SectionBtn } from '../UI/SectionBtn';
 
 const LINES = [
   'Results for every project,',
@@ -129,23 +130,7 @@ const About = () => {
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
 
           <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
-            <button className="flex items-center gap-2 group bg-transparent border-0 p-0 cursor-pointer">
-              <span className="w-8 h-8 rounded-full bg-black flex items-center justify-center relative overflow-hidden shrink-0">
-                <BsArrowUpRight className="absolute text-white text-[11px] transition-all duration-400 ease-in-out
-                group-hover:translate-x-4 group-hover:-translate-y-4 group-hover:opacity-0" />
-                <BsArrowUpRight className="absolute text-white text-[11px] transition-all duration-400 ease-in-out
-                -translate-x-3 translate-y-3 opacity-0
-                group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
-              </span>
-              <span className="relative overflow-hidden h-5 flex flex-col text-[14px] text-black">
-                <span className="transition-transform duration-400 ease-in-out group-hover:-translate-y-full leading-4.5">
-                  About us
-                </span>
-                <span className="absolute top-full transition-transform duration-400 ease-in-out group-hover:-translate-y-full leading-4.5">
-                  About us
-                </span>
-              </span>
-            </button>
+            <SectionBtn label="About us" />
           </div>
 
           <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">

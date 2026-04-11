@@ -1,5 +1,5 @@
 import React from 'react'
-import Team from '../components/sections/Team'
+// import Team from '../components/sections/Team'
 import OurTeam from '../components/sections/OurTeam'
 // import Demo from '../components/sections/Demo'
 import About from '../components/sections/About'

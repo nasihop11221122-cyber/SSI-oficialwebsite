@@ -7,7 +7,6 @@ import { TEAM } from "../../constants/teamdata.js";
 
 
 
-
 const CARDS_PER_VIEW = 4; // desktop default — slider scrolls 1 card at a time
 
 
