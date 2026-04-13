@@ -1,12 +1,16 @@
 import React from 'react'
 import AppRoutes from './routes/AppRoutes'
+import { BackToTop } from './components/common/BackToTop'
 
 const App = () => {
 
 
   return (
     <>
-      <AppRoutes/>
+      <AppRoutes />
+      
+      {/* Back to top */}
+          <BackToTop />
     </>
   )
 }

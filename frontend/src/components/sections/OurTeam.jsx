@@ -105,8 +105,14 @@ const TeamSection = () => {
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
                     <ArrowBtn
                         label="Our Team"
-                        textColor="text-white"
 
+                        iconBg="bg-black"
+                        iconColor="text-white"
+                        textColor="text-black"
+                        padding="px-2 py-2"
+                        hoverBtnBg="hover:bg-white"
+                        hoverIconBg="group-hover:bg-black"
+                        hoverTextColor="group-hover:text-black"
                     />
                 </div>
 
