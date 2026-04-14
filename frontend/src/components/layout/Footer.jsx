@@ -1,23 +1,3 @@
-// components/layout/Footer.jsx
-//
-// Kenzo Footer — exact clone. No enhancements.
-//
-// Structure (top → bottom):
-//   ┌────────────────────────────────────────────────────────┐
-//   │  Logo (left)       Email form + Social icons (right)   │
-//   ├────────────────────────────────────────────────────────┤
-//   │  Navigation      Company        Resources  (3 columns) │
-//   ├────────────────────────────────────────────────────────┤
-//   │  © 2025 Kenzo    Design by... | License | Webflow  [↑] │
-//   └────────────────────────────────────────────────────────┘
-//
-// Logic:
-//   • Newsletter form — controlled input, submit handler,
-//     success / error state (matches Webflow's toast messages)
-//   • Social icons — hover: white → dark swap via opacity
-//   • Back to top — smooth scroll to window top
-//   • Responsive — stacks on mobile, grid on desktop
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/fa";
@@ -179,7 +159,7 @@ const NewsletterForm = () => {
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 const Footer = () => (
-  <section className="bg-bg-card border-t border-border-dark px-0 py-4">
+  <section className="bg-bg-card lg:pt-20 px-0">
 
     <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
 

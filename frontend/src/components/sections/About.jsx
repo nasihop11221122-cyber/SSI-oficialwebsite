@@ -5,7 +5,7 @@ import { FaReact } from "react-icons/fa6";
 import { FaCss } from "react-icons/fa6";
 import { BsFiletypeHtml } from "react-icons/bs";
 import { IoLogoJavascript } from "react-icons/io5";
-import AnimatedNumber from '../../hooks/AnimatedNumber';
+import AnimatedNumber from '../UI/AnimatedNumber';
 import ScrollReveal from '../../hooks/ScrollReveal';
 import { ArrowBtn } from '../UI/ArrowBtn';
 

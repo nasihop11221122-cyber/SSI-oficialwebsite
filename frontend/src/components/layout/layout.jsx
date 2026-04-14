@@ -13,7 +13,7 @@ const layout = () => {
             </nav>
 
 
-            <main className='p-2 min-h-auto w-full'>
+            <main className='min-h-auto w-full'>
                 <Outlet />
             </main>
 

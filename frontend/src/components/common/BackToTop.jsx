@@ -1,26 +1,34 @@
 import { ArrowUp } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
+// register plugin
+gsap.registerPlugin(ScrollToPlugin);
 
 export const BackToTop = () => {
+
     const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        gsap.to(window, {
+            duration: 1.2,          // control speed (Kenzo feel = slower)
+            scrollTo: { y: 0 },
+            ease: "power3.inOut",   // smooth premium easing
+        });
     };
 
     return (
         <button
             onClick={scrollToTop}
-            aria-label="Back to top"
-            className="fixed bottom-18 right-18 p-4 rounded-lg
-        w-12 h-12 border border-white/50
-        grid justify-center items-center
-        bg-primary text-text-primary
-        transition-all duration-500
-        text-text-ligth hover:border-secondary
-         cursor-pointer
+            className="
+        fixed bottom-10 right-10
+        w-12 h-12 rounded-lg
+        border border-white/50
+        grid place-items-center
+        bg-primary text-white
+        transition-all duration-300
+        hover:border-secondary
       "
         >
             <ArrowUp size={16} />
-            {/* <ArrowUp size={16} /> */}
         </button>
     );
 };

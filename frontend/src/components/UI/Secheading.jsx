@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const SecHeading = ({ title, subtitle }) => {
+export const SecHeading = ({ title, subtitle, text = '', subText = '' }) => {
     const headingRef = useRef(null);
 
     useEffect(() => {
@@ -27,10 +27,10 @@ export const SecHeading = ({ title, subtitle }) => {
 
     return (
         <div ref={headingRef} className="max-w-2xl mt-2">
-            <h1 className="section-head">
+            <h1 className={`section-head ${text}`}>
                 {title}
             </h1>
-            <h2 className="section-head">{subtitle}</h2>
+            <h2 className={`section-head ${subText}`}>{subtitle}</h2>
         </div>
     );
 };

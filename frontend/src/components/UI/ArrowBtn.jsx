@@ -8,6 +8,7 @@ export const ArrowBtn = ({
 
     btnBg = "bg-transparent",
     iconBg = "bg-black",
+    border = "",
 
     textColor = "text-white",
     iconColor = "text-black",
@@ -45,6 +46,7 @@ export const ArrowBtn = ({
                 ${btnBg}
                 ${hoverBtnBg}
                 ${padding}
+                ${border}
                 flex items-center gap-2
                 rounded-full group overflow-hidden
                 transition-all duration-400
