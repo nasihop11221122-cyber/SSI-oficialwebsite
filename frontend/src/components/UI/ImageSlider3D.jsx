@@ -86,7 +86,7 @@ const ImageSlider3D = ({ images = defaultImages }) => {
   return (
     <section
       ref={containerRef}
-      className="relative h-[200vh] bg-[#050505]"
+      className="relative h-[100vh] bg-bg-card"
     >
       <div
         className="sticky top-0 h-[100vh] w-full overflow-hidden flex items-center justify-center"
@@ -100,7 +100,7 @@ const ImageSlider3D = ({ images = defaultImages }) => {
             <div
               key={i}
               ref={(el) => (cardsRef.current[i] = el)}
-              className="absolute w-[260px] h-[420px] rounded-[1.2rem] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-zinc-900 border border-white/5"
+              className="absolute size-78 rounded-[1.2rem] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.8)] bg-zinc-900 border border-white/5"
               style={{
                 transformOrigin: "center center",
                 willChange: "transform",

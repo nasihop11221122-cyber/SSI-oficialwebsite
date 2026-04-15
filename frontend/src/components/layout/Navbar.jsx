@@ -317,8 +317,8 @@ const Navbar = ({ ContactBtn }) => {
           fixed top-0 left-0 right-0 z-50
           transition-all duration-300
           ${scrolled
-                        ? "bg-bg-dark/90 backdrop-blur-md border-b border-white/10 py-4"
-                        : "bg-transparent py-6"
+                        ? "bg-white border-b border-white/10 py-2"
+                        : "bg-bg-light py-6"
                     }
         `}
             >
@@ -350,25 +350,25 @@ const Navbar = ({ ContactBtn }) => {
                             </SwapEffect>
 
                             {/* Pages — dropdown */}
-                                <div ref={dropdownRef} className="relative">
-                                    <button
-                                        onClick={() => setDropdownOpen((prev) => !prev)}
-                                        className={`
+                            <div ref={dropdownRef} className="relative">
+                                <button
+                                    onClick={() => setDropdownOpen((prev) => !prev)}
+                                    className={`
                     flex items-center gap-1 text-lg font-medium
                     transition-colors duration-200 cursor-pointer
                     ${dropdownOpen ? "text-text-dark" : "hover:text-text-dark"}
                   `}
-                                    >
-                                        Pages
-                                        <ChevronDown
-                                            size={14}
-                                            className={`text-xl transition-transform duration-300 ${dropdownOpen ? "rotate-180" : "rotate-0"}`}
-                                        />
-                                    </button>
+                                >
+                                    Pages
+                                    <ChevronDown
+                                        size={14}
+                                        className={`text-xl transition-transform duration-300 ${dropdownOpen ? "rotate-180" : "rotate-0"}`}
+                                    />
+                                </button>
 
-                                    <PagesDropdown isOpen={dropdownOpen} />
-                                </div>
-                          
+                                <PagesDropdown isOpen={dropdownOpen} />
+                            </div>
+
 
                             {/* Blogs */}
                             <SwapEffect>
@@ -393,6 +393,7 @@ const Navbar = ({ ContactBtn }) => {
                                     label="Contact Us"
                                     btnBg="bg-black"
                                     iconBg="bg-white"
+                                    border="border border-text-muted"
                                     iconColor="text-black"
                                     textColor="text-white font-sembold"
                                     padding="px-4 py-4"

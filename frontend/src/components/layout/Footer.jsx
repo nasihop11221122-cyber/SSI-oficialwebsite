@@ -131,7 +131,8 @@ const NewsletterForm = () => {
           className="
             flex-1 bg-transparent px-2 py-4 border-b-gray-600
             text-text-primary placeholder:text-text-label
-            outline-none
+            border-b border-text-muted outline-none
+            
           "
           required
         />
@@ -140,10 +141,10 @@ const NewsletterForm = () => {
           disabled={loading}
           className="
             bg-secondary text-text-dark
-            p-4
-            text-sm font-medium mr-10
-            transition-colors duration-200
+            p-4 text-sm font-medium mr-20
+            transition-colors duration-300
             hover:bg-text-dark
+            hover:border
             hover:text-white
             disabled:opacity-60 disabled:cursor-not-allowed
             rounded-full
@@ -184,8 +185,7 @@ const Footer = () => (
           <div className="
         order-2
         grid grid-cols-2 gap-8
-        md:grid-cols-3
-        border-b border-border-dark md:text-lg
+        md:grid-cols-3 md:text-lg
       ">
             {NAV_COLUMNS.map((col) => (
               <div key={col.heading}>
@@ -248,7 +248,7 @@ const Footer = () => (
         <div className="
         flex flex-col items-center gap-4 text-center
         md:flex-row md:items-center md:justify-between md:text-left
-        py-6
+        py-10
       ">
 
           {/* Copyright */}

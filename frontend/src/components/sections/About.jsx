@@ -122,15 +122,24 @@ const About = () => {
   let letterIdx = 0;
 
   return (
-    <div className='flex items-center justify-center'>
+    <div className='flex items-center justify-center mt-20'>
       <section
         ref={sectionRef}
-        className="bg-[#FAFAFA] w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
+        className="bg-bg-light w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
       >
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
 
-          <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
-            <ArrowBtn label="About us" />
+          <div className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
+            <ArrowBtn
+              label="About Us"
+              iconBg="bg-black"
+              iconColor="text-white"
+              textColor="text-black"
+              padding="px-2 py-2"
+              hoverBtnBg="hover:bg-white"
+              hoverIconBg="group-hover:bg-black"
+              hoverTextColor="group-hover:text-black"
+            />
           </div>
 
           <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">

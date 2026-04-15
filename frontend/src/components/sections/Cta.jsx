@@ -31,7 +31,7 @@ const CTASection = () => (
                     {/* ── Center content ── */}
                     <div className="flex flex-col items-center text-center gap-6 px-0 lg:px-8">
 
-                        <h2 className="text-text-primary text-4xl md:text-6xl font-medium leading-tight tracking-tight">
+                        <h2 className="text-text-primary text-4xl md:text-5xl font-medium tracking-tight">
                             Let's Build <br /> something meaningful
                         </h2>
 
@@ -46,7 +46,7 @@ const CTASection = () => (
                             iconBg="bg-primary"
                             border="border-border-light"
                             iconColor="text-text-primary"
-                            padding="px-4 py-4"
+                            padding="px-2.5 py-2.5"
                             textColor="text-text-secondary font-medium"
                             hoverBtnBg="hover:bg-black"
                             hoverIconBg="group-hover:bg-secondary"

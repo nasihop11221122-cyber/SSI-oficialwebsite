@@ -4,6 +4,7 @@ import About from '../components/sections/About'
 import FAQ from '../components/sections/FAQ'
 import Cta from '../components/sections/Cta'
 import Services from '../components/sections/Services'
+import Projects from '../components/sections/Projects'
 
 
 
@@ -17,6 +18,8 @@ const Home = () => {
                 <About />
 
                 <OurTeam />
+
+                <Projects />
 
                 <Services />
 

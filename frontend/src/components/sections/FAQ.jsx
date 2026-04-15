@@ -117,20 +117,21 @@ const FAQ = () => {
                             {/* Button */}
                             <UseInViewWrapper delay={800}>
                                 <div className="mt-2">
-                                <ArrowBtn
-                                    label="Contact Us"
-                                    onClick={() => Navigate("/contact")}
-                                    btnBg="bg-gray-50"
-                                    padding='px-4 py-4'
-                                    iconBg="bg-primary"
-                                    iconColor="text-white"
-                                    textColor="text-text-dark"
-                                    hoverBtnBg="hover:bg-primary"
-                                    hoverIconBg="group-hover:bg-secondary"
-                                    hoverIconColor='group-hover:text-text-dark'
-                                    hoverTextColor="group-hover:text-text-primary"
-                                />
-                            </div>
+                                    <ArrowBtn
+                                        label="Contact Us"
+                                        onClick={() => Navigate("/contact")}
+                                        btnBg="bg-gray-50"
+                                        padding='px-4 py-4'
+                                        iconBg="bg-primary"
+                                        iconColor="text-white"
+                                        textColor="text-text-dark"
+                                        border='border border-text-muted'
+                                        hoverBtnBg="hover:bg-primary"
+                                        hoverIconBg="group-hover:bg-secondary"
+                                        hoverIconColor='group-hover:text-text-dark'
+                                        hoverTextColor="group-hover:text-text-primary"
+                                    />
+                                </div>
                             </UseInViewWrapper>
 
                         </div>

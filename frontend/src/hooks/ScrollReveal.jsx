@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useRef } from 'react';
 import gsap from 'gsap';
 
-const ScrollReveal = ({ children, className = '' }) => {
+const ScrollReveal = ({ children, className = '', delay = 0 }) => {
   const wrapperRef = useRef(null);
   const hasAnimated = useRef(false);
 
@@ -30,13 +30,14 @@ const ScrollReveal = ({ children, className = '' }) => {
           el,
           {
             clipPath: 'inset(0% 0% 100% 0%)',
-            scale: 1.06,
+            // scale: 1.06,
             transformOrigin: 'top center',
           },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             scale: 1,
             duration: 1.2,
+            delay: { delay },
             ease: 'power3.in',
           }
         );

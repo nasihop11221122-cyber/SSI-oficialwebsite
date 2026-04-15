@@ -3,72 +3,77 @@
 
 
 
+
 @layer base {
 
-    html {
-        scroll-behavior: smooth;
-    }
+  html {
+    scroll-behavior: smooth;
+  }
 
-    body {
-        font-family: 'Instrument Sans', sans-serif;
-        background-color: var(--color-secondary);
-        color: var(--color-text-dark);
-        margin: 0;
-        padding: 0;
-    }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+    margin: 0;
+    padding: 0;
+  }
 }
 
 @theme {
-    /* ─── CORE BRAND COLORS ─── */
-    --color-primary: #0A0A0A;
-    --color-secondary: #FFFFFF;
+  /* ─── CORE BRAND COLORS ─── */
+  --color-primary: #0A0A0A;
+  --color-secondary: #FFFFFF;
 
-    /* ─── BACKGROUNDS ─── */
-    --color-bg-main: #FFFFFF;
-    --color-bg-card: #111111;
-    --color-bg-section: #F5F5F0;
-    --color-bg-light: #FAFAF8;
+  /* ─── BACKGROUNDS ─── */
+  --color-bg-main: #FFFFFF;
+  --color-bg-card: #111111;
+  --color-bg-section: #F5F5F0;
+  --color-bg-light: #FAFAF8;
 
-    /* ─── TEXT'S Colors ─── */
-    --color-text-primary: #FFFFFF;
-    --color-text-dark: #0A0A0A;
-    --color-text-muted: #A0A0A0;
-    --color-text-label: #6B6B6B;
+  /* ─── TEXT'S Colors ─── */
+  --color-text-primary: #FFFFFF;
+  --color-text-dark: #0A0A0A;
+  --color-text-muted: #A0A0A0;
+  --color-text-label: #6B6B6B;
 
-    /* ─── BORDERS ─── */
-    --color-border-dark: #1F1F1F;
-    --color-border-light: #E4E4E0;
+  /* ─── BORDERS ─── */
+  --color-border-dark: #1F1F1F;
+  --color-border-light: #E4E4E0;
 
-    /* ─── BUTTONS ─── */
-    --color-btn-light-bg: #FFFFFF;
-    --color-btn-light-text: #0A0A0A;
-    --color-btn-dark-bg: #0A0A0A;
-    --color-btn-dark-text: #FFFFFF;
+  /* ─── BUTTONS ─── */
+  --color-btn-light-bg: #FFFFFF;
+  --color-btn-light-text: #0A0A0A;
+  --color-btn-dark-bg: #0A0A0A;
+  --color-btn-dark-text: #FFFFFF;
 
-    /* ─── ACCENT ─── */
-    --color-accent: #D4C9B8;
-    --color-accent-dark: #2A2A2A;
+  /* ─── ACCENT ─── */
+  --color-accent: #D4C9B8;
+  --color-accent-dark: #2A2A2A;
 }
 
 
-
 @layer components {
-    .section-head {
-        @apply text-4xl md:text-[52px] font-[82px] text-black tracking-tight;
-    }
+  .section-head {
+    @apply text-4xl md:text-[52px] font-[82px] text-black tracking-tight;
+  }
 
 }
 
 @keyframes marquee {
   0% {
     transform: translateX(0);
+    animation-duration: 0ms;
   }
+
   100% {
     transform: translateX(-50%);
   }
 }
 
 .marquee-content {
-  width: max-content; 
+  width: max-content;
   align-items: center;
 }

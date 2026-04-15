@@ -72,23 +72,24 @@ const ServiceRow = ({
         />
 
         {/* Content */}
-        <div className="relative z-10 py-6 md:py-7">
+        <div className="relative grid z-10 py-6 md:py-7">
 
             {/* ── TOP ROW ── */}
             <div className="flex items-center justify-between gap-4 p-4">
 
                 {/* LEFT: NUMBER */}
-                <div>
-                    <span className="text-xl font-medium shrink-0 p-6">
-                        {service.number}
-                    </span>
-                </div>
+                <div className="flex gap-10">
+                    <div>
+                        <span className="text-xl font-medium shrink-0 p-6">
+                            {service.number}
+                        </span>
+                    </div>
 
-                {/* CENTER: TITLE */}
-                <div className="flex items-center justify-center min-w-0">
-                    <h3 className="text-xl md:text-2xl font-semibold text-text-dark text-center truncate">
-                        {service.title}
-                    </h3>
+                    <div className="flex items-center min-w-0">
+                        <h3 className="text-xl md:text-2xl font-medium text-text-dark truncate">
+                            {service.title}
+                        </h3>
+                    </div>
                 </div>
 
                 {/* RIGHT: ICON */}
@@ -96,7 +97,7 @@ const ServiceRow = ({
 
                     {/* Default */}
                     <span
-                        className="absolute right-4 flex items-center justify-center transition-opacity duration-300"
+                        className="absolute md:right-4 flex items-center justify-center transition-opacity duration-300"
                         style={{ opacity: isExpanded ? 0 : 1 }}
                     >
                         <ArrowBtn
@@ -107,12 +108,14 @@ const ServiceRow = ({
 
                     {/* Expanded */}
                     <span
-                        className="absolute right-4 flex items-center justify-center transition-opacity duration-300"
+                        className="absolute md:right-4 flex items-center justify-end transition-opacity duration-300"
                         style={{ opacity: isExpanded ? 1 : 0 }}
                     >
                         <ArrowBtn
-                            iconBg="bg-gray-50"
-                            iconColor="text-text-dark"
+                            iconBg="bg-primary"
+                            iconColor="text-text-primary"
+                            hoverIconBg="bg-primary"
+                            hoverIconColor="text-text-primary"
                         />
                     </span>
                 </div>
@@ -127,12 +130,12 @@ const ServiceRow = ({
                 }}
             >
                 <div
-                    className=" pt-5 flex flex-col gap-4 md:flex-row lg:items-center "
+                    className="pt-5 flex items-center justify-center gap-4 md:flex-row lg:items-center"
                 >
 
 
                     {/* IMAGE */}
-                    <div className="w-[220px] h-[110px] rounded-xl overflow-hidden mx-auto">
+                    <div className="w-[220px] h-[110px] rounded-xl overflow-hidden">
                         <img
                             src={service.image}
                             alt={service.title}
@@ -142,9 +145,9 @@ const ServiceRow = ({
                     </div>
 
                     {/* TAGS */}
-                    <div className="flex gap-3">
+                    <div className="flex flex-col gap-4">
 
-                        <p className="text-xs font-semibold uppercase tracking-widest text-text-label text-center">
+                        <p className="text-xl font-thin uppercase tracking-widest text-text-dark">
                             Categories
                         </p>
 
@@ -153,9 +156,8 @@ const ServiceRow = ({
                                 <span
                                     key={tag}
                                     className="
-                                    px-3 py-1 rounded-full border border-border-dark
-                                 text-text-dark text-xs font-medium
-                  "
+                                    px-3 py-1 rounded-lg bg-gray-100
+                                 text-text-muted text-medium"
                                 >
                                     {tag}
                                 </span>

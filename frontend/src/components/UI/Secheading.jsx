@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const SecHeading = ({ title, subtitle, text = '', subText = '' }) => {
+export const SecHeading = ({ title, subtitle, text = 'text-black', subText = '' }) => {
     const headingRef = useRef(null);
 
     useEffect(() => {
