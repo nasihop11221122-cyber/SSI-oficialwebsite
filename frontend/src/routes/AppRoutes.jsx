@@ -1,21 +1,25 @@
 import React from 'react'
 import Home from '../pages/Home'
 import { Route, Routes } from 'react-router-dom'
-import Layout from '../components/layout/layout.jsx'
+import About from '../pages/About'
+import Projects from '../pages/Projects'
+import ProjectLayout from '../pages/ProjectLayout'
+import Navbar from '../components/layout/Navbar'
 
 const AppRoutes = () => {
 
 
     return (
         <>
-            <Routes>
-                <Route element={<Layout />} >
-                    
-                    <Route path='/' element={<Home />} />
-                    
-            </Route>
 
-        </Routes >
+        <Navbar/>
+        
+            <Routes>
+                <Route path='/' element={<Home/>}/>
+                <Route path='/about' element={<About/>}/>
+                <Route path='/projects' element={<Projects/>}/>
+                <Route path='/projectlayout' element={<ProjectLayout/>}/>
+            </Routes>
         </>
     )
 }

@@ -99,7 +99,7 @@ const TeamSection = () => {
 
     return (
         <section className="w-full bg-bg-dark py-16 lg:py-20 overflow-hidden">
-            <div className="max-w-[1320px] mx-auto p-4">
+            <div className="max-w-330 mx-auto p-4">
 
                 {/* ───────────────── HEADER SECTION ───────────────── */}
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -184,7 +184,7 @@ const TeamSection = () => {
                             onClick={() => goTo(i)}
                             aria-label={`Go to slide ${i + 1}`}
                             className={`
-                                h-[3px] rounded-full transition-all duration-300 cursor-pointer
+                                h-0.75 rounded-full transition-all duration-300 cursor-pointer
                                 ${i === currentIndex
                                     ? "w-8 bg-secondary"
                                     : "w-4 bg-border-dark hover:bg-text-muted"
