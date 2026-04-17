@@ -7,6 +7,7 @@ import { IoLogoJavascript } from "react-icons/io5";
 import AnimatedNumber from '../UI/AnimatedNumber';
 import ScrollReveal from '../../hooks/ScrollReveal';
 import { ArrowBtn } from '../UI/ArrowBtn';
+import { IkArrowButton } from '../UI/IkArrowButton';
 
 const LINES = [
   'Results for every project,',
@@ -50,10 +51,10 @@ const About = () => {
           animatedRef.current = true;
 
           const tl = gsap.timeline();
-          tl.to(buttonRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.4 })
-            .to(headingRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.15 })
-            .to(descRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.15 })
-            .to(statsCardRef.current, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', delay: 0.15 });
+          gsap.to(buttonRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.4 })
+          gsap.to(headingRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.15 })
+          gsap.to(descRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.15 })
+          gsap.to(statsCardRef.current, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', delay: 0.15 });
 
           observer.disconnect();
         }
@@ -119,7 +120,7 @@ const About = () => {
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
           <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
-            <ArrowBtn label="About us" />
+            <IkArrowButton label="About us" arrowSide='left' color='white' />
           </div>
 
           <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">
@@ -133,7 +134,7 @@ const About = () => {
                 <span
                   key={i}
                   ref={el => { letterEls.current[idx] = el; }}
-                  className="inline transition-colors duration-100"
+                  className="inline transition-colors duration-100 text-zinc-900"
                   style={{ color: '#BBBBBB' }}
                 >
                   {item.char}
@@ -149,7 +150,7 @@ const About = () => {
           <div className="w-full md:w-auto md:shrink-0">
             <ScrollReveal className="w-full md:w-105 h-85 sm:h-105 md:h-140 rounded-3xl overflow-hidden bg-[#1e1e2e]">
               <img
-                src={'/images/About/about-1.webp'}
+                src={'/images/team/munib.webp'}
                 alt="Profile"
                 className="w-full h-full object-cover object-top"
               />
@@ -205,10 +206,10 @@ const About = () => {
                       <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative w-full">
                         <div
                           className="marquee-content flex items-center w-max"
-                          style={{ animation: 'marquee 12s linear infinite' }}
+                          style={{ animation: 'marquee 5s linear infinite' }}
                         >
                           {[...logos, ...logos].map((logo, i) => (
-                            <div key={i} className="inline-block mr-8 text-xl sm:text-xl text-[#888] font-medium tracking-tight whitespace-nowrap">
+                            <div key={i} className=" inline-block mr-8 text-xl sm:text-4xl text-[#888] font-medium tracking-tight whitespace-nowrap">
                               {logo}
                             </div>
                           ))}

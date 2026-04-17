@@ -135,9 +135,9 @@ const StoryComponent = () => {
                 </ScrollReveal>
 
                 {/* DESKTOP (animated layered version) */}
-                <ScrollReveal className="hidden lg:block w-full h-full relative">
+                <ScrollReveal className="relative w-full aspect-[16/9]">
 
-                    <img
+                    {/* <img
                         ref={leftImg}
                         src="/images/About/about-3.webp"
                         className="absolute w-80 -left-19 rounded-2xl h-115 top-25"
@@ -153,6 +153,24 @@ const StoryComponent = () => {
                         ref={rightImg}
                         src="/images/About/about-4.webp"
                         className="absolute w-150 min-h-160 right-1 rounded-2xl top-25"
+                    /> */}
+
+                    <img
+                        ref={leftImg}
+                        src="/images/About/about-3.webp"
+                        className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 left-0"
+                    />
+
+                    <img
+                        ref={centerImg}
+                        src="/images/About/about-5.webp"
+                        className="absolute w-[38%] h-[90%] object-cover rounded-2xl top-[10%] left-1/2 -translate-x-1/2"
+                    />
+
+                    <img
+                        ref={rightImg}
+                        src="/images/About/about-4.webp"
+                        className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 right-0"
                     />
 
                 </ScrollReveal>

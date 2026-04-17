@@ -38,12 +38,12 @@ const SuccessStory = () => (
                 {/* ───────── CARD 1 ───────── */}
                 <UseInViewWrapper>
                     <div className="bg-bg-light p-6 rounded-2xl flex flex-col justify-between 
-                        min-h-[280px] sm:min-h-[320px] md:min-h-[380px] lg:min-h-[500px]md:col-span-2 lg:col-span-1">
+                        min-h-[280px] sm:min-h-[320px] md:min-h-[380px] lg:min-h-[500px]md:col-span-2 h-full lg:col-span-1">
 
                         {/* Top Left */}
                         <div>
                             <SecHeading
-                                title="Kenzo"
+                                title="SSIB"
                                 subtitle="Success Stories"
 
                             />

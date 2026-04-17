@@ -3,6 +3,7 @@ import { Navigate, NavLink } from "react-router-dom";
 import { ChevronDown, Crosshair, Menu, X } from "lucide-react";
 import { ArrowBtn } from "../UI/ArrowBtn";
 import { SwapEffect } from "../common/SwapEffect";
+import { IkArrowButton } from "../UI/IkArrowButton";
 
 // ─── Nav Data ────────────────────────────────
 
@@ -69,8 +70,8 @@ const NavLinkItem = ({ href, label }) => (
     <NavLink
         to={href}
         className={({ isActive }) =>
-            `relative text-lg font-medium transition-colors duration-200 group
-       ${isActive ? "text-text-primary" : "text-text-dark hover:text-text-dark"}`
+            `relative text-[16px] font-medium transition-colors duration-200 group
+       ${isActive ? "text-text-dark" : "text-text-dark hover:text-text-dark"}`
         }
     >
         {label}
@@ -315,14 +316,14 @@ const Navbar = ({ ContactBtn }) => {
             <header
                 className={`
           fixed top-0 left-0 right-0 z-50
-          transition-all duration-300
+          transition-all duration-300 
           ${scrolled
                         ? "bg-white border-b border-white/10 py-2"
-                        : "bg-bg-light py-6"
+                        : "bg-bg-light py-4"
                     }
         `}
             >
-                <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
+                <div className="max-w-[1420px]  mx-auto px-6 lg:px-10">
                     <div className="flex items-center justify-between">
 
                         {/* ── Logo ── */}
@@ -337,12 +338,21 @@ const Navbar = ({ ContactBtn }) => {
                 <img src="/logo.svg" alt="Kenzo" className="h-7 w-auto" />
               */}
                             <span className="text-text-dark font-bold text-2xl tracking-wide">
-                                Kenzo
+                                SSI<span className="text-gray-400">Bannu</span>
                             </span>
                         </NavLink>
 
                         {/* ── Desktop Nav ── */}
-                        <nav className="hidden w-[70%] p-6 lg:flex items-center lg:justify-between gap-8">
+                        <nav className="hidden w-[40%] max-w-[65%] p-6 lg:flex items-center lg:justify-between gap-8">
+
+
+
+
+                            <SwapEffect>
+                                <NavLinkItem href="/" label="Home" />
+                            </SwapEffect>
+
+
 
                             {/* About Us — direct link */}
                             <SwapEffect>
@@ -350,7 +360,7 @@ const Navbar = ({ ContactBtn }) => {
                             </SwapEffect>
 
                             {/* Pages — dropdown */}
-                            <div ref={dropdownRef} className="relative">
+                            {/* <div ref={dropdownRef} className="relative">
                                 <button
                                     onClick={() => setDropdownOpen((prev) => !prev)}
                                     className={`
@@ -359,7 +369,7 @@ const Navbar = ({ ContactBtn }) => {
                     ${dropdownOpen ? "text-text-dark" : "hover:text-text-dark"}
                   `}
                                 >
-                                    Pages
+                                    <span className="text-[16px]">Pages</span>
                                     <ChevronDown
                                         size={14}
                                         className={`text-xl transition-transform duration-300 ${dropdownOpen ? "rotate-180" : "rotate-0"}`}
@@ -367,13 +377,13 @@ const Navbar = ({ ContactBtn }) => {
                                 </button>
 
                                 <PagesDropdown isOpen={dropdownOpen} />
-                            </div>
+                            </div> */}
 
 
                             {/* Blogs */}
-                            <SwapEffect>
+                            {/* <SwapEffect>
                                 <NavLinkItem href="/blogs" label="Blogs" />
-                            </SwapEffect>
+                            </SwapEffect> */}
 
                             {/* Projects */}
                             <SwapEffect>
@@ -388,7 +398,7 @@ const Navbar = ({ ContactBtn }) => {
 
                             {/* ContactUsBtn — your component, hidden on mobile */}
                             <div className="hidden lg:block">
-                                <ArrowBtn
+                                {/* <ArrowBtn
                                     onClick={() => Navigate('/contacts')}
                                     label="Contact Us"
                                     btnBg="bg-black"
@@ -400,7 +410,8 @@ const Navbar = ({ ContactBtn }) => {
                                     hoverBtnBg="hover:bg-white"
                                     hoverIconBg="group-hover:bg-black"
                                     hoverTextColor="group-hover:text-black"
-                                />
+                                /> */}
+                                <IkArrowButton label={"Contact Us"} arrowSide="left" color="black" />
                             </div>
 
                             {/* Hamburger — mobile only */}

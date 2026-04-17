@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowBtn } from "../UI/ArrowBtn"; // your existing component
 import ImageSlider3D from "../UI/ImageSlider3D";
+import { IkArrowButton } from "../UI/IkArrowButton";
 
 const images = [
     "https://images.unsplash.com/photo-1540968221243-29f5d70540bf?w=800&auto=format&fit=crop&q=60",
@@ -39,7 +40,7 @@ const CTASection = () => (
                             Check out our awesome projects that are sure to grab attention on Instagram!
                         </p>
 
-                        <ArrowBtn
+                        {/* <ArrowBtn
                             label="Book a call now"
                             onClick={() => { }}
                             btnBg="bg-secondary"
@@ -52,13 +53,15 @@ const CTASection = () => (
                             hoverIconBg="group-hover:bg-secondary"
                             hoverIconColor="group-hover:text-text-dark"
                             hoverTextColor="group-hover:text-text-primary"
-                        />
+                        /> */}
+                        <IkArrowButton label={"Book a call now"} color="black" arrowSide="right" />
                     </div>
 
                     {/* ── Slider Section ── */}
-                    <div className="perspective-[1200px]">
+                    {/* <div className="perspective-[1200px]">
                         <ImageSlider3D images={images} />
-                    </div>
+                    </div> */}
+                    <div className="w-full h-1 bg-zinc-700"></div>
 
                 </div>
             </div>

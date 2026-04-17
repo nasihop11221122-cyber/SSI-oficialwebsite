@@ -5,12 +5,13 @@ import About from '../pages/About'
 import Projects from '../pages/Projects'
 import ProjectLayout from '../pages/ProjectLayout'
 import Navbar from '../components/layout/Navbar'
+import Footer from '../components/layout/Footer'
 
 const AppRoutes = () => {
 
 
     return (
-        <>
+        <div className=''>
 
         <Navbar/>
         
@@ -20,7 +21,9 @@ const AppRoutes = () => {
                 <Route path='/projects' element={<Projects/>}/>
                 <Route path='/projectlayout' element={<ProjectLayout/>}/>
             </Routes>
-        </>
+
+            <Footer/>
+        </div>
     )
 }
 
