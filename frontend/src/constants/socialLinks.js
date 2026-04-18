@@ -45,4 +45,6 @@ export const socialLinks = [
   //   colorClass: "hover:text-gray-600",
   // },
 ];
+
+
 export const whatsappLink = "https://wa.me/+923213268095";

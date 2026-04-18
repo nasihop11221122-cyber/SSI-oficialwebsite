@@ -1,20 +1,28 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
-import { FaReact } from "react-icons/fa6";
-import { FaCss } from "react-icons/fa6";
+import { FaReact, FaCss } from "react-icons/fa6";
 import { BsFiletypeHtml } from "react-icons/bs";
 import { IoLogoJavascript } from "react-icons/io5";
 import AnimatedNumber from '../UI/AnimatedNumber';
 import ScrollReveal from '../../hooks/ScrollReveal';
 import { ArrowBtn } from '../UI/ArrowBtn';
-import { IkArrowButton } from '../UI/IkArrowButton';
+// import { IkArrowButton } from '../UI/IkArrowButton';
 
-const LINES = [
-  'Results for every project,',
-  'with a focus on design and functionality',
-];
+// importing about data...
+import { AboutData } from '../../constants/HomeData';
+import { ClientLogos } from '../../constants/Clients.js'
 
-const logos = [<FaReact />, <FaCss />, <BsFiletypeHtml />, <IoLogoJavascript />];
+
+//header scrollable text lines...
+const LINES = [`${AboutData.heading}`, `${AboutData.highlight}`];
+
+
+//Marquee logos
+const logos = ClientLogos.map((logo, i) => (
+  <img key={i} src={`/images/clients/${logo}`} alt={`Client ${i + 1}`} className="h-8 sm:h-12 object-contain" />
+));
+
+
 
 const About = () => {
   const sectionRef = useRef(null);
@@ -112,14 +120,14 @@ const About = () => {
   let letterIdx = 0;
 
   return (
-    <div className='flex items-center justify-center mt-20'>
+    <div className='flex items-center justify-center mt-26 pb-10'>
       <section
         ref={sectionRef}
         className="bg-bg-light w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
       >
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
-          <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
+        <div className="flex flex-col sm:flex-row items-start md:flex-col md:items-center md:justify-center lg:flex-row lg:items-start mb-6 md:mb-9">
+          <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block md:flex md:justify-center md:w-auto lg:w-55 lg:block justify-center">
             <ArrowBtn
               label="About Us"
               iconBg="bg-black"
@@ -132,7 +140,7 @@ const About = () => {
             />
           </div>
 
-          <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-34 py-2 md:py-10 leading-tight">
+          <h1 ref={headingRef} className="w-full text-center flex-1 text-6.5 sm:text-[34px] md:text-[40px] tracking-tighter sm:text-left md:text-center lg:text-left sm:px-6 md:px-0 lg:px-34 py-2 md:py-10 leading-tight">
             {letters.map((item, i) => {
               if (item.char === '\n') return <br key={i} />;
               if (item.char === ' ') {
@@ -154,12 +162,12 @@ const About = () => {
         </div>
 
         {/* Content Section */}
-        <div className="flex flex-col md:flex-row gap-6 md:gap-20 items-start">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-20 items-start md:items-center">
           {/* Image Section */}
-          <div className="w-full md:w-auto md:shrink-0">
+          <div className="w-full lg:w-auto lg:shrink-0 md:flex md:justify-center">
             <ScrollReveal className="w-full md:w-105 h-85 sm:h-105 md:h-140 rounded-3xl overflow-hidden bg-[#1e1e2e]">
               <img
-                src={'/images/team/munib.webp'}
+                src={AboutData.image}
                 alt="Profile"
                 className="w-full h-full object-cover object-top"
               />
@@ -167,40 +175,41 @@ const About = () => {
           </div>
 
           {/* Stats Section */}
-          <div className="flex-1 flex flex-col gap-2 pt-2 md:px-5 md:py-4">
-            <p ref={descRef} className="text-[14px] sm:text-[15px] md:text-[20px] text-[#555555] flex flex-col tracking-tighter leading-relaxed">
+          <div className="w-full flex-1 flex flex-col gap-2 pt-2 md:px-2 md:py-4 font-thin mr-6">
+            <p ref={descRef} className="text-[14px] sm:text-[15px] md:text-[20px] text-text-muted flex flex-col tracking-tighter leading-relaxed pb-12">
               <span className='md:ml-30'>
-                <strong className="text-bg-card font-semibold">No fluff, just results.</strong>{' '}
-                <span>Thoughtful design and</span>
+                <strong className="text-text-dark font-thin">{AboutData.description.strong}</strong>{' '}
+                <span>{AboutData.description.span1}</span>
               </span>
-              <span>tools that make your work easier. We focus on smart</span>
-              <span>design and useful features, project after project.</span>
+              <span>{AboutData.description.span2}</span>
+              <span>{AboutData.description.span3}</span>
             </p>
 
             <div ref={statsCardRef}>
-              <div className="bg-[#f9f9f9] p-8">
-                <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-1">
+              <div className="bg-[#f9f9f9]">
+                <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-1">
                   {/* Left Column */}
-                  <div className="flex-1 flex flex-col gap-1">
+                  <div className="flex flex-col gap-1">
                     <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
                       <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
                         <AnimatedNumber number={50} />
                         <span>+</span>
                       </span>
-                      <span className="text-gray-400 text-sm font-mono">01</span>
+                      <span className="text-text-muted text-sm font-mono">01</span>
                     </div>
-                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80">
+                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-84">
+
                       <div className="text-right">
                         <h3 className="text-xl font-medium text-gray-800 leading-tight">Success project <br /> completed</h3>
                       </div>
                       <p className="text-gray-500 text-sm max-w-50">
-                        We've delivered 50+ projects that help companies generate real results.
+                        {AboutData.stats.note}
                       </p>
                     </div>
                   </div>
 
                   {/* Right Column */}
-                  <div className="flex-1 flex flex-col gap-1">
+                  <div className="flex flex-col gap-1">
                     <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
                       <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
                         <AnimatedNumber number={95} />
@@ -208,7 +217,8 @@ const About = () => {
                       </span>
                       <span className="text-gray-400 text-sm font-mono">02</span>
                     </div>
-                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-80">
+                    <div className=" bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-84">
+
                       <div className="text-right">
                         <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
                       </div>

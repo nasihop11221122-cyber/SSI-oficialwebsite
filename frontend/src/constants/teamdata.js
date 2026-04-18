@@ -1,4 +1,8 @@
-export const TEAM = [
+export const TeamData = {
+    heading: "Meet the experts",
+    subtitle: "behind gence",
+    
+    Members : [
     {
         id: 1,
         name: "Syed Muneeb",
@@ -62,4 +66,6 @@ export const TEAM = [
     //     image: "/images/team/team-3.webp",
     //     hoverImage: "/images/team/team-3.webp",
     // },
-];
+    ]
+    
+}

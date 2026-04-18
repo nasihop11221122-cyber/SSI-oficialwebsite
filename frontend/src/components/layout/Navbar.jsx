@@ -5,67 +5,12 @@ import { ArrowBtn } from "../UI/ArrowBtn";
 import { SwapEffect } from "../common/SwapEffect";
 import { IkArrowButton } from "../UI/IkArrowButton";
 
-// ─── Nav Data ────────────────────────────────
+// ─── Importing Nav Data ────────────────────────────────
+import { PRIMARY_LINKS, DROPDOWN_GROUPS, MOBILE_LINKS } from "../../constants/NavData";
 
-// Primary links shown directly in the navbar
-const PRIMARY_LINKS = [
-    { label: "About Us", href: "/about" },
-    { label: "Blogs", href: "/blogs" },
-    { label: "Projects", href: "/projects" },
-];
-
-// "Pages" dropdown — grouped for the mega menu
-const DROPDOWN_GROUPS = [
-    {
-        heading: "Main",
-        links: [
-            { label: "Home", href: "/" },
-            { label: "About Us", href: "/about" },
-            { label: "Services", href: "/services" },
-            { label: "Projects", href: "/projects" },
-            { label: "Blogs", href: "/blogs" },
-            { label: "Team", href: "/team" },
-            { label: "Career", href: "/career" },
-            { label: "Contact", href: "/contact" },
-        ],
-    },
-    {
-        heading: "Details",
-        links: [
-            { label: "Blog Detail", href: "/blogs/detail" },
-            { label: "Project Detail", href: "/projects/detail" },
-            { label: "Team Detail", href: "/team/detail" },
-            { label: "Service Detail", href: "/services/detail" },
-            { label: "Career Detail", href: "/career/detail" },
-            { label: "Pricing", href: "/pricing" },
-        ],
-    },
-    {
-        heading: "Utility",
-        links: [
-            { label: "Style Guide", href: "/style-guide" },
-            { label: "Changelog", href: "/changelog" },
-            { label: "Licenses", href: "/licenses" },
-            { label: "404", href: "/404" },
-            { label: "401", href: "/401" },
-        ],
-    },
-];
-
-// Mobile menu — all links flat list
-const MOBILE_LINKS = [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Projects", href: "/projects" },
-    { label: "Blogs", href: "/blogs" },
-    { label: "Team", href: "/team" },
-    { label: "Career", href: "/career" },
-    { label: "Contact", href: "/contact" },
-];
 
 // ─── NavLinkItem ──────────────────────────────────────────────────────────────
-// Desktop nav link — underline slides in from left on hover / active
+// Desktop nav link 
 const NavLinkItem = ({ href, label }) => (
     <NavLink
         to={href}
@@ -98,7 +43,7 @@ const PagesDropdown = ({ isOpen }) => (
         className="
       absolute top-[calc(100%+12px)] left-4/4 -translate-x-1/2
       bg-bg-main border border-border-light rounded-2xl
-      p-6 w-[580px] shadow-2xl shadow-black/60
+      p-6 w-145 shadow-2xl shadow-black/60
       grid grid-cols-3 gap-6
     "
     >
@@ -323,13 +268,13 @@ const Navbar = ({ ContactBtn }) => {
                     }
         `}
             >
-                <div className="max-w-[1420px]  mx-auto px-6 lg:px-10">
+                <div className="max-w-355  mx-auto px-6 lg:px-10">
                     <div className="flex items-center justify-between">
 
                         {/* ── Logo ── */}
                         <NavLink
                             to="/"
-                            className="flex-shrink-0 z-10"
+                            className="shrink-0 z-10"
                             aria-label="Kenzo home"
                         >
                             {/*

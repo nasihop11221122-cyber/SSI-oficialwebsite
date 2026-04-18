@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ChevronsUp } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
@@ -28,7 +28,7 @@ export const BackToTop = () => {
         hover:border-secondary
       "
         >
-            <ArrowUp size={16} />
+            <ChevronsUp size={20} />
         </button>
     );
 };

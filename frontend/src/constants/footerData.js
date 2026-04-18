@@ -1,39 +1,45 @@
 // FOOTER SECTION
-export const FooterData = {
+
+export const NAV_COLUMNS = [
+    {
+        heading: "Navigation",
+        links: [
+            { label: "Home", href: "/" },
+            { label: "About us", href: "/about" },
+            { label: "Blogs", href: "/blogs" },
+            { label: "Projects", href: "/projects" },
+            { label: "Services", href: "/services" },
+        ],
+    },
+    {
+        heading: "Company",
+        links: [
+            { label: "Team", href: "/team" },
+            { label: "Careers", href: "/career" },
+            { label: "Contact", href: "/contact" },
+            { label: "404", href: "/404" },
+        ],
+    },
+    {
+        heading: "Resources",
+        links: [
+            { label: "Style Guide", href: "/style-guide" },
+            { label: "Licenses", href: "/licenses" },
+            { label: "Changelog", href: "/changelog" },
+            { label: "401", href: "/401" },
+        ],
+    },
+];
+
+
+
+export const FooterLists = {
     brand: {
         name: "SSIB",
         description:
             "A creative studio crafting bold, user-focused digital experiences.",
         logo: "logo.svg",
     },
-
-    links: [
-        {
-            title: "Pages",
-            items: [
-                { label: "Home", link: "/" },
-                { label: "About", link: "/about" },
-                { label: "Projects", link: "/projects" },
-                { label: "Contact", link: "/contact" },
-            ],
-        },
-        {
-            title: "Services",
-            items: [
-                { label: "Web Design", link: "/services/web-design" },
-                { label: "Development", link: "/services/development" },
-                { label: "Branding", link: "/services/branding" },
-                { label: "UI/UX", link: "/services/uiux" },
-            ],
-        },
-    ],
-
-    social: [
-        { platform: "Facebook", link: "#" },
-        { platform: "Instagram", link: "#" },
-        { platform: "Twitter", link: "#" },
-        { platform: "LinkedIn", link: "#" },
-    ],
 
     newsletter: {
         heading: "Subscribe to our newsletter",

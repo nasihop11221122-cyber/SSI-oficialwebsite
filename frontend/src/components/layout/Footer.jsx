@@ -1,47 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 import { ArrowUp, ArrowRight } from "lucide-react";
-import { BackToTop } from "../common/BackToTop";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper";
 
-const NAV_COLUMNS = [
-  {
-    heading: "Navigation",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "About us", href: "/about" },
-      { label: "Blogs", href: "/blogs" },
-      { label: "Projects", href: "/projects" },
-      { label: "Services", href: "/services" },
-    ],
-  },
-  {
-    heading: "Company",
-    links: [
-      { label: "Team", href: "/team" },
-      { label: "Careers", href: "/career" },
-      { label: "Contact", href: "/contact" },
-      { label: "404", href: "/404" },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
-      { label: "Style Guide", href: "/style-guide" },
-      { label: "Licenses", href: "/licenses" },
-      { label: "Changelog", href: "/changelog" },
-      { label: "401", href: "/401" },
-    ],
-  },
-];
+// importing footer data
+import { NAV_COLUMNS } from "../../constants/footerData.js";
+import { FooterLists } from "../../constants/footerData.js";
+import { socialLinks } from "../../constants/socialLinks.js";
 
-const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://www.facebook.com/", Icon: FaFacebookF },
-  { label: "Twitter", href: "https://x.com/", Icon: FaTwitter },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", Icon: FaLinkedinIn },
-  { label: "Instagram", href: "https://www.instagram.com/", Icon: FaInstagram },
-];
 
 // ─── SocialIcon ───────────────────────────────────────────────────────────────
 // White icon default → dark bg white icon on hover
@@ -162,7 +128,7 @@ const NewsletterForm = () => {
 const Footer = () => (
   <section className="bg-bg-card lg:pt-20 px-0">
 
-    <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
+    <div className="max-w-330 mx-auto px-6 lg:px-10">
 
       <UseInViewWrapper distance={30} duration={600} delay={100} className="w-full">
         <div className="
@@ -174,9 +140,9 @@ const Footer = () => (
           {/* LEFT BLOCK */}
           <div className="space-y-6 md:space-y-0 order-1">
             {/* Logo */}
-            <Link to="/" aria-label="Kenzo home" className="flex-shrink-0">
+            <Link to="/" aria-label="ssib home" className="shrink-0">
               <span className="text-text-primary font-bold text-8xl tracking-wide leading-10">
-                Kenzo
+                {FooterLists.brand.name}
               </span>
             </Link>
           </div>
@@ -232,7 +198,7 @@ const Footer = () => (
 
             {/* Social icons row */}
             <div className="flex items-center">
-              {SOCIAL_LINKS.map((s) => (
+              {socialLinks.map((s) => (
                 <SocialIcon key={s.label} {...s} />
               ))}
             </div>
@@ -253,7 +219,7 @@ const Footer = () => (
 
           {/* Copyright */}
           <p className="text-text-muted text-sm">
-            2025 ©Kenzo. All rights reserved.
+            {FooterLists.copyright.text}
           </p>
 
           {/* Attribution + Back to top */}
@@ -280,12 +246,12 @@ const Footer = () => (
               <span className="text-text-label">|</span>
               <span>Power by</span>
               <a
-                href="https://webflow.com/"
+                href="https://ssibannu.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-text-primary hover:text-text-muted transition-colors duration-200"
               >
-                Webflow
+                SSIB TEAM
               </a>
             </p>
 

@@ -15,18 +15,24 @@ export const HeroData = {
 export const AboutData = {
     heading: "Results for every project",
     highlight: "with a focus on design and functionality",
-    description:
-        "No fluff, just results. Thoughtful design and tools that make your work easier.",
+    description: {
+        strong: "No fluff, just results.",
+        span1: "Thoughtful design and",
+        span2: "tools that make your work easier. We focus on smart",
+        span3: "design and useful features, project after project.",
+    },
+
     stats: {
         projectsCompleted: "50+",
         note: "We’ve delivered projects that help companies generate real results.",
     },
     clientsMarquee: ["client1.png", "client2.png", "client3.png"],
-    image: "about-image.jpg",
+    image: '/images/team/munib.webp',
 };
 
 // PROJECTS SECTION
 export const ProjectsData = {
+    topHead: 'Worked With',
     heading: "Our works across industries",
     description:
         "Check out our awesome projects that are sure to grab attention.",
@@ -63,54 +69,60 @@ export const ProjectsData = {
 };
 
 // SERVICES SECTION
-export const SERVICES = [
-    {
-        id: 1,
-        number: "(01)",
-        title: "Web Design & Development",
-        href: "/services/web-design-development",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd8ca09d11e7ccc05c541_Service-Image-1.webp",
-        // First 4 shown as tags, rest collapsed into +N
-        tags: ["Web Design", "Web development", "No code", "Web flow", "Style guide"],
-        extraCount: 6,
-    },
-    {
-        id: 2,
-        number: "(02)",
-        title: "UX Strategy & Research",
-        href: "/services/ux-strategy-research",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd881b6d8d84393b67a33_Service-Image-2.webp",
-        tags: ["UI/UX", "Desk research", "User journey", "User flow", "Mood boarding"],
-        extraCount: 6,
-    },
-    {
-        id: 3,
-        number: "(03)",
-        title: "Mobile App Design",
-        href: "/services/mobile-app-design",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd8406681071a446eeb15_Service-Image-3.webp",
-        tags: ["SaaS", "Mobile app", "UI/UX", "Product design", "Design system"],
-        extraCount: 6,
-    },
-    {
-        id: 4,
-        number: "(04)",
-        title: "Branding & Identity",
-        href: "/services/branding-identity",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd7c764503b3bbf4471da_Service-Image-4.webp",
-        tags: ["Branding", "Logo Design", "Rebranding", "Typography", "Guidelines"],
-        extraCount: 6,
-    },
-];
+export const ServicesData = {
+    Title: "See our all services",
+
+    ServicesList: [
+        {
+            id: 1,
+            number: "(01)",
+            title: "Web Design & Development",
+            href: "/services/web-design-development",
+            image:
+                "/images/services/web-design.webp",
+            // First 4 shown as tags, rest collapsed into +N
+            tags: ["Web Design", "Web development", "No code", "Web flow", "Style guide"],
+            extraCount: 6,
+        },
+        {
+            id: 2,
+            number: "(02)",
+            title: "UX Strategy & Research",
+            href: "/services/ux-strategy-research",
+            image:
+                "/images/services/app-ui.webp",
+            tags: ["UI/UX", "Desk research", "User journey", "User flow", "Mood boarding"],
+            extraCount: 6,
+        },
+        {
+            id: 3,
+            number: "(03)",
+            title: "Mobile App Design",
+            href: "/services/mobile-app-design",
+            image:
+                "/images/services/UI-UX.webp",
+            tags: ["SaaS", "Mobile app", "UI/UX", "Product design", "Design system"],
+            extraCount: 6,
+        },
+        {
+            id: 4,
+            number: "(04)",
+            title: "Branding & Identity",
+            href: "/services/branding-identity",
+            image:
+                "/images/services/branding.webp",
+            tags: ["Branding", "Logo Design", "Rebranding", "Typography", "Guidelines"],
+            extraCount: 6,
+        },
+    ],
+}
+
 
 // TEAM SECTION
 export const TeamData = {
     heading: "Meet the experts",
-    members: [
+    subtitle: "behind gence",
+    Members: [
         {
             id: 1,
             name: "Syed Muneeb",
@@ -153,8 +165,31 @@ export const TeamData = {
             image: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-6_s9hoce.webp",
             hoverImage: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-6_s9hoce.webp",
         },
-    ],
+        // {
+        //     id: 7,
+        //     name: "Mason Clark",
+        //     role: "Product Operations Director",
+        //     image: "images/team/team-7.webp",
+        //     hoverImage: "images/team/team-7.webp",
+        // },
+        // {
+        //     id: 8,
+        //     name: "Isabella Lewis",
+        //     role: "Product QA Lead",
+        //     image: "/images/team/team-1.webp",
+        //     hoverImage: "/images/team/team-1.webp",
+        // },
+        // {
+        //     id: 9,
+        //     name: "Ethan Walker",
+        //     role: "Product Strategy Consultant",
+        //     image: "/images/team/team-3.webp",
+        //     hoverImage: "/images/team/team-3.webp",
+        // },
+    ]
 };
+
+
 
 // PRICING SECTION
 export const PricingData = {
@@ -187,6 +222,9 @@ export const PricingData = {
     ],
 };
 
+
+
+
 // TESTIMONIALS SECTION
 export const successStoryData = {
     heading: "Success Stories",
@@ -209,9 +247,13 @@ export const successStoryData = {
     ],
 };
 
+
+
+
 // FAQ SECTION
 export const FAQData = {
     heading: "Frequently Asked Questions",
+    subtitle: "Got questions? I'm here for you 24/7, no matter where you are, ready to provide support and answers anytime.",
     items: [
         {
             id: 1,
@@ -258,6 +300,9 @@ export const FAQData = {
     ],
 };
 
+
+
+
 // CTA SECTION
 export const CTAData = {
     heading: "Let’s Build something meaningful",
@@ -267,4 +312,19 @@ export const CTAData = {
         label: "Book a call now",
         link: "/contact",
     },
+
+    SliderImages: [
+        "https://images.unsplash.com/photo-1540968221243-29f5d70540bf?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1596135187959-562c650d98bc?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1628944682084-831f35256163?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1590013330451-3946e83e0392?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1590421959604-741d0eec0a2e?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1572613000712-eadc57acbecd?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1570097192570-4b49a6736f9f?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1620789550663-2b10e0080354?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1617775623669-20bff4ffaa5c?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1548600916-dc8492f8e845?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1573824969595-a76d4365a2e6?w=800&auto=format&fit=crop&q=60",
+        "https://images.unsplash.com/photo-1633936929709-59991b5fdd72?w=800&auto=format&fit=crop&q=60",
+    ]
 };

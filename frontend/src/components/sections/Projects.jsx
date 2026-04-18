@@ -4,23 +4,21 @@ import { ArrowBtn } from "../UI/ArrowBtn";
 import { SecHeading } from "../UI/Secheading";
 import useInView from "../../hooks/useInView";
 import ScrollReveal from "../../hooks/ScrollReveal";
-// import { ClientLogos } from "../../constants/Clients.js";
-import { FaReact } from "react-icons/fa6";
-import { FaCss } from "react-icons/fa6";
-import { BsFiletypeHtml } from "react-icons/bs";
-import { IoLogoJavascript } from "react-icons/io5";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper";
 import Marquee from "../UI/Marquee";
 import { PROJECTS } from "../../constants/Projectsdata";
 import { IkArrowButton } from "../UI/IkArrowButton";
+import { ClientLogos } from "../../constants/Clients";
 
 
 
-export const logos = [<FaReact />, <FaCss />, <BsFiletypeHtml />, <IoLogoJavascript />]
+// For the marquee, we only need the logo URLs
+// const logos = ClientLogos.map(client => client.logo);
 
 
-// ─── Projects Data ────────────────────────────────────────────────────────────
-// Exact names, images and hrefs from Kenzo website
+// ─── Projects Data ────────────
+import { ProjectsData } from "../../constants/HomeData";
+
 
 
 
@@ -93,6 +91,7 @@ const ProjectCard = ({ project, animDelay }) => {
   );
 };
 
+
 // ─── ProjectsSection ─────────────────────────────────────────────────────────
 const ProjectsSection = () => (
   <section className="bg-bg-card py-20 lg:py-28">
@@ -100,18 +99,24 @@ const ProjectsSection = () => (
 
 
       <div className="mx-auto grid justify-center items-center">
-        <h3 className="text-text-primary font-semibold text-center text-2xl my-6">Worked With</h3>
+        <h3 className="text-text-primary font-semibold text-center text-2xl my-6">{ProjectsData.topHead}</h3>
 
-        <div className="mb-20">
+        <div className="mb-20 overflow-hidden">
           {/* Marquee animation */}
           <Marquee
             axis="x"
             speed={5}
             gap="3rem"
-            items={logos}
-            pauseOnHover={false}
-            className="text-text-muted text-5xl mx-4"
-
+            items={ClientLogos.map((client) => (
+              <img
+                key={client.id}
+                src={client.logo}
+                alt={client.name}
+                className="w-20 h-20 object-contain grayscale"
+              />
+            ))}
+            overlayColor="#0a0a0a"   // ← match the page background
+            overlayWidth="8rem"
           />
         </div>
       </div>
@@ -135,7 +140,7 @@ const ProjectsSection = () => (
         <UseInViewWrapper delay={900}>
           <div className="mb-4">
             <SecHeading
-              title="Our works across industries"
+              title={ProjectsData.heading}
               text="text-text-primary"
             />
           </div>
@@ -143,7 +148,7 @@ const ProjectsSection = () => (
 
           {/* Subtitle — right side on desktop */}
           <p className="text-text-muted md:max-w-xl font-medium text-xl leading-relaxed">
-            Check out our awesome projects that are sure to grab attention on Instagram!
+            {ProjectsData.description}
           </p>
         </UseInViewWrapper>
       </div>
@@ -151,7 +156,7 @@ const ProjectsSection = () => (
       {/*
         ── Projects grid ───────────────────────────────────────────────────
         1 col mobile → 2 col tablet → 3 col desktop
-        gap-5 matches Kenzo's card spacing
+        gap-5
       */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((project, idx) => (

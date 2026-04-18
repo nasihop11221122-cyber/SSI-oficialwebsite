@@ -2,21 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowBtn } from "../UI/ArrowBtn"; // your existing component
 import ImageSlider3D from "../UI/ImageSlider3D";
 import { IkArrowButton } from "../UI/IkArrowButton";
+import { CTAData } from "../../constants/HomeData";
 
-const images = [
-    "https://images.unsplash.com/photo-1540968221243-29f5d70540bf?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1596135187959-562c650d98bc?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1628944682084-831f35256163?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1590013330451-3946e83e0392?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1590421959604-741d0eec0a2e?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1572613000712-eadc57acbecd?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1570097192570-4b49a6736f9f?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1620789550663-2b10e0080354?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1617775623669-20bff4ffaa5c?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1548600916-dc8492f8e845?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1573824969595-a76d4365a2e6?w=800&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1633936929709-59991b5fdd72?w=800&auto=format&fit=crop&q=60",
-];
 
 
 
@@ -36,16 +23,16 @@ const CTASection = () => (
                             Let's Build <br /> something meaningful
                         </h2>
 
-                        <p className="text-text-muted text-lg leading-relaxed max-w-[600px]">
-                            Check out our awesome projects that are sure to grab attention on Instagram!
+                        <p className="text-text-muted text-lg leading-relaxed max-w-150">
+                            {CTAData.description}
                         </p>
 
                         <ArrowBtn
-                            label="Book a call now"
+                            label={CTAData.button.label}
                             onClick={() => { }}
                             btnBg="bg-secondary"
                             iconBg="bg-primary"
-                            border="border-border-light"
+                            border="group-hover:border-border-light"
                             iconColor="text-text-primary"
                             padding="px-2.5 py-2.5"
                             textColor="text-text-secondary font-medium"
@@ -55,7 +42,7 @@ const CTASection = () => (
                             hoverTextColor="group-hover:text-text-primary"
                         />
 
-                        {/* <IkArrowButton label={"Book a call now"} color="black" arrowSide="right" /> */}
+                        {/* <IkArrowButton label={"Book a call now"} color="white" arrowSide="right" /> */}
                     </div>
 
                     {/* ── Slider Section ── */}

@@ -70,15 +70,14 @@ const FAQ = () => {
                 <div className="mx-auto grid justify-center items-center gap-8 lg:gap-10">
 
                     <UseInViewWrapper>
-                        <div className="header flex flex-col items-center text-center gap-5 max-w-[700px] mx-auto">
+                        <div className="header flex flex-col items-center text-center gap-5 max-w-175 mx-auto">
 
                             {/* Heading */}
-                            <SecHeading title="Have Any Questions?" />
+                            <SecHeading title={FAQData.heading} />
 
                             {/* Subtitle */}
-                            <p className="text-text-muted text-sm md:text-base leading-relaxed max-w-[600px]">
-                                Got questions? I'm here for you 24/7, no matter where you are,
-                                ready to provide support and answers anytime.
+                            <p className="text-gray-500 text-sm md:text-base leading-relaxed max-w-150">
+                                {FAQData.subtitle}
                             </p>
 
                             {/* Button */}
@@ -108,7 +107,7 @@ const FAQ = () => {
                     {/* FAQ quesitons */}
                     <div className="*:my-2">
                         {FAQData.items.map((item, idx) => (
-                            <UseInViewWrapper delay={800}>
+                            <UseInViewWrapper delay={800} key={idx}>
                                 <FaqItem
                                     key={idx}
                                     item={item}

@@ -3,91 +3,21 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArrowBtn } from '../UI/ArrowBtn.jsx'
 import { SecHeading } from '../UI/Secheading'
 import { TeamCard } from '../UI/TeamCard'
-import { TEAM } from "../../constants/teamdata.js";
+import { TeamData } from "../../constants/HomeData.js";
 import { IkArrowButton } from "../UI/IkArrowButton.jsx";
+import { SliderArrow } from "../common/SliderArrow.jsx";
 
 
 
 const CARDS_PER_VIEW = 4; // desktop default — slider scrolls 1 card at a time
 
 
-// ─── Arrow Button ─────────────────────────────────────────────────────────────
-const SliderArrow = ({ direction, onClick, disabled }) => (
-    <button
-        onClick={onClick}
-        disabled={disabled}
-        aria-label={direction === "left" ? "Previous" : "Next"}
-        className={`
-            relative flex items-center justify-center
-            w-12 h-12 rounded-lg border-2 overflow-hidden group
-            transition-all duration-300
-            ${disabled
-                ? "border-border-light text-text-dark cursor-not-allowed"
-                : "border-border-light text-text-dark cursor-pointer"
-            }
-        `}
-    >
-        {/* Background Swipe */}
-        {!disabled && (
-            <span
-                className="
-                    absolute inset-0
-                    bg-btn-dark-bg
-                    translate-x-full
-                    group-hover:translate-x-0
-                    transition-transform duration-500 ease-in-out
-                "
-            />
-        )}
-
-        {/* Arrow Container */}
-        <span className="relative z-10 w-5 h-5 overflow-hidden">
-
-            {/* Default Arrow */}
-            <span
-                className="
-                    absolute inset-0
-                    flex items-center justify-center
-                    transition-all duration-500
-                    group-hover:-translate-x-full
-                    group-hover:opacity-0
-                "
-            >
-                {direction === "left"
-                    ? <ArrowLeft size={20} />
-                    : <ArrowRight size={20} />
-                }
-            </span>
-
-            {/* Hover Arrow */}
-            <span
-                className="
-                    absolute inset-0
-                    flex items-center justify-center
-                    text-btn-light-bg
-                    translate-x-full
-                    opacity-0
-                    transition-all duration-500
-                    group-hover:translate-x-0
-                    group-hover:opacity-100
-                "
-            >
-                {direction === "left"
-                    ? <ArrowLeft size={20} />
-                    : <ArrowRight size={20} />
-                }
-            </span>
-
-        </span>
-    </button>
-);
-
 // ───------------ TeamSection ──────────────────────
 const TeamSection = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const sliderRef = useRef(null);
 
-    const maxIndex = TEAM.length - CARDS_PER_VIEW;
+    const maxIndex = TeamData.Members.length - CARDS_PER_VIEW;
 
     const goTo = (index) => {
         const clamped = Math.max(0, Math.min(index, maxIndex));
@@ -125,8 +55,8 @@ const TeamSection = () => {
                 <div className="mt-6 mb-12 flex items-center justify-between gap-4">
                     <div className="w-full text-center lg:text-left">
                         <SecHeading
-                            title="Meet the experts"
-                            subtitle="behind gence"
+                            title={TeamData.heading}
+                            subtitle={TeamData.subtitle}
                         />
                     </div>
 
@@ -158,7 +88,7 @@ const TeamSection = () => {
                                 "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
                         }}
                     >
-                        {TEAM.map((member, idx) => (
+                        {TeamData.Members.map((member, idx) => (
                             <TeamCard
                                 key={member.id}
                                 member={member}

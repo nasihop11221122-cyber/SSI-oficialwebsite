@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowBtn } from "../UI/ArrowBtn";
 import { SecHeading } from "../UI/Secheading";
-import { SERVICES } from "../../constants/HomeData.js";
+import { ServicesData } from "../../constants/HomeData.js";
 
 const VISIBLE_TAGS = 3;
 
@@ -91,11 +91,11 @@ const ServiceRow = ({
 
 
                     {/* IMAGE */}
-                    <div className="w-[220px] h-[110px] rounded-xl overflow-hidden">
+                    <div className="w-55 h-27.5 rounded-xl overflow-hidden">
                         <img
                             src={service.image}
                             alt={service.title}
-                            className="w-full h-full object-cover"
+                            className="w-full object-cover"
                             loading="lazy"
                         />
                     </div>
@@ -148,7 +148,7 @@ const Services = () => {
 
     return (
         <section className="bg-bg-dark py-20 lg:py-28 px-4">
-            <div className="max-w-[1320px] mx-auto">
+            <div className="max-w-330 mx-auto">
 
                 {/* HEADER */}
                 <div className="mb-10">
@@ -165,12 +165,12 @@ const Services = () => {
                 </div>
 
                 <div className="mb-12">
-                    <SecHeading title={["See our all services"]} />
+                    <SecHeading title={ServicesData.Title} />
                 </div>
 
                 {/* SERVICES LIST */}
                 <div className="w-full">
-                    {SERVICES.map((service) => (
+                    {ServicesData.ServicesList.map((service) => (
                         <ServiceRow
                             key={service.id}
                             service={service}
