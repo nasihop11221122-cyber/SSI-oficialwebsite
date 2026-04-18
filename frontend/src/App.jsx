@@ -8,9 +8,9 @@ const App = () => {
   return (
     <>
       <AppRoutes />
-      
+
       {/* Back to top */}
-          <BackToTop />
+      <BackToTop />
     </>
   )
 }

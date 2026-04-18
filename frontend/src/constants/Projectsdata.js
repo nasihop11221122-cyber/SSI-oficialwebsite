@@ -1,9 +1,75 @@
+export const PROJECTS = [
+    {
+        id: 1,
+        name: "Forma",
+        href: "/projects/forma",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687ce01b7d1362f24d22c0dd_Project-Image-4.webp",
+    },
+    {
+        id: 2,
+        name: "Oko",
+        href: "/projects/oko",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687ce0287d1362f24d22c7d2_Project-Image-5.webp",
+    },
+    {
+        id: 3,
+        name: "Aren",
+        href: "/projects/aren",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687ce03579d0938ac1c53f1d_Project-Image-6.webp",
+    },
+    {
+        id: 4,
+        name: "Lune",
+        href: "/projects/lune",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cdfe307919ce4d260c6ed_Project-Image-1.webp",
+    },
+    {
+        id: 5,
+        name: "Arin",
+        href: "/projects/arin",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cdff2125bac143a112714_Project-Image-2.webp",
+    },
+    {
+        id: 6,
+        name: "Oura",
+        href: "/projects/oura",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687ce0085c43a806fd3a5781_Project-Image-3.webp",
+    },
+    {
+        id: 7,
+        name: "Mosaicly",
+        href: "/projects/mosaicly",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/6884f1d9ec7ffc8165a451be_Project-Image-9.webp",
+    },
+    {
+        id: 8,
+        name: "Neonpeak",
+        href: "/projects/neonpeak",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/6884f2541edcf2430c0c1825_Project-Image-8.webp",
+    },
+    {
+        id: 9,
+        name: "Aeronest",
+        href: "/projects/aeronest",
+        image:
+            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/6884f0470572ae9a7e1510d1_Project-Image-7.webp",
+    },
+];
+
 export const projects = [
     {
         img: "/images/Projects/project-1.webp",
         name: "Lune",
         desc: "App Visual Design",
-        link:"/projectlayout"
+        link: "/projectlayout"
     },
 
     {

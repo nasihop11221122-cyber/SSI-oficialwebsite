@@ -398,7 +398,7 @@ const Navbar = ({ ContactBtn }) => {
 
                             {/* ContactUsBtn — your component, hidden on mobile */}
                             <div className="hidden lg:block">
-                                {/* <ArrowBtn
+                                <ArrowBtn
                                     onClick={() => Navigate('/contacts')}
                                     label="Contact Us"
                                     btnBg="bg-black"
@@ -410,8 +410,8 @@ const Navbar = ({ ContactBtn }) => {
                                     hoverBtnBg="hover:bg-white"
                                     hoverIconBg="group-hover:bg-black"
                                     hoverTextColor="group-hover:text-black"
-                                /> */}
-                                <IkArrowButton label={"Contact Us"} arrowSide="left" color="black" />
+                                />
+                                {/* <IkArrowButton label={"Contact Us"} arrowSide="left" color="black" /> */}
                             </div>
 
                             {/* Hamburger — mobile only */}

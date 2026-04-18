@@ -1,51 +1,7 @@
-
-const SERVICES = [
-    {
-        id: 1,
-        number: "(01)",
-        title: "Web Design & Development",
-        href: "/services/web-design-development",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd8ca09d11e7ccc05c541_Service-Image-1.webp",
-        // First 4 shown as tags, rest collapsed into +N
-        tags: ["Web Design", "Web development", "No code", "Web flow", "Style guide"],
-        extraCount: 6,
-    },
-    {
-        id: 2,
-        number: "(02)",
-        title: "UX Strategy & Research",
-        href: "/services/ux-strategy-research",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd881b6d8d84393b67a33_Service-Image-2.webp",
-        tags: ["UI/UX", "Desk research", "User journey", "User flow", "Mood boarding"],
-        extraCount: 6,
-    },
-    {
-        id: 3,
-        number: "(03)",
-        title: "Mobile App Design",
-        href: "/services/mobile-app-design",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd8406681071a446eeb15_Service-Image-3.webp",
-        tags: ["SaaS", "Mobile app", "UI/UX", "Product design", "Design system"],
-        extraCount: 6,
-    },
-    {
-        id: 4,
-        number: "(04)",
-        title: "Branding & Identity",
-        href: "/services/branding-identity",
-        image:
-            "https://cdn.prod.website-files.com/687ccf19e1fe8d45c8712872/687cd7c764503b3bbf4471da_Service-Image-4.webp",
-        tags: ["Branding", "Logo Design", "Rebranding", "Typography", "Guidelines"],
-        extraCount: 6,
-    },
-];
-
 import { useState } from "react";
 import { ArrowBtn } from "../UI/ArrowBtn";
 import { SecHeading } from "../UI/Secheading";
+import { SERVICES } from "../../constants/HomeData.js";
 
 const VISIBLE_TAGS = 3;
 
@@ -191,7 +147,7 @@ const Services = () => {
         hoveredId === id || activeId === id;
 
     return (
-        <section className="bg-bg-dark py-20 lg:py-28">
+        <section className="bg-bg-dark py-20 lg:py-28 px-4">
             <div className="max-w-[1320px] mx-auto">
 
                 {/* HEADER */}

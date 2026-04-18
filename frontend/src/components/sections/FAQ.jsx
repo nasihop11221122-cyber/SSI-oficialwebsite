@@ -6,40 +6,7 @@ import { Link, Navigate } from "react-router-dom";
 import { SecHeading } from "../UI/Secheading";
 import { ArrowBtn } from "../UI/ArrowBtn"; // your existing ArrowBtn component
 import { UseInViewWrapper } from '../UI/UseInViewWrapper';
-
-// ─── FAQ Data — exact copy from Kenzo website ─────────────────────────────────
-const FAQS = [
-    {
-        id: 1,
-        question: "What services do you offer?",
-        answer:
-            "I offer UI/UX design, web development, and branding to craft stunning digital experiences.",
-    },
-    {
-        id: 2,
-        question: "What tools and technologies do you use?",
-        answer:
-            "I leverage design tools, web technologies, and branding strategies to build engaging and innovative digital experiences.",
-    },
-    {
-        id: 3,
-        question: "Can I see more of your work?",
-        answer:
-            "Yes, I'd be happy to share more of my portfolio. Feel free to check out my past projects, showcasing my design and development expertise!",
-    },
-    {
-        id: 4,
-        question: "Do you offer consultations?",
-        answer:
-            "Absolutely! I offer consultations to understand your goals and provide tailored solutions for your design and web development needs.",
-    },
-    {
-        id: 5,
-        question: "What's your design process like?",
-        answer:
-            "My process is collaborative, focusing on research, wireframing, and testing for optimal results.",
-    },
-];
+import { FAQData } from '../../constants/HomeData.js';
 
 const FaqItem = ({ item, isOpen, onToggle }) => (
     <div className="bg-[#f5f5f5] rounded-2xl px-6 md:px-8 py-6 transition-all duration-300">
@@ -140,13 +107,15 @@ const FAQ = () => {
 
                     {/* FAQ quesitons */}
                     <div className="*:my-2">
-                        {FAQS.map((item) => (
-                            <FaqItem
-                                key={item.id}
-                                item={item}
-                                isOpen={openId === item.id}
-                                onToggle={() => handleToggle(item.id)}
-                            />
+                        {FAQData.items.map((item, idx) => (
+                            <UseInViewWrapper delay={800}>
+                                <FaqItem
+                                    key={idx}
+                                    item={item}
+                                    isOpen={openId === item.id}
+                                    onToggle={() => handleToggle(item.id)}
+                                />
+                            </UseInViewWrapper>
                         ))}
                     </div>
 

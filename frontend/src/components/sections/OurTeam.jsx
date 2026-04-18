@@ -4,6 +4,7 @@ import { ArrowBtn } from '../UI/ArrowBtn.jsx'
 import { SecHeading } from '../UI/Secheading'
 import { TeamCard } from '../UI/TeamCard'
 import { TEAM } from "../../constants/teamdata.js";
+import { IkArrowButton } from "../UI/IkArrowButton.jsx";
 
 
 
@@ -113,6 +114,11 @@ const TeamSection = () => {
                         hoverIconBg="group-hover:bg-black"
                         hoverTextColor="group-hover:text-black"
                     />
+
+                    {/* <IkArrowButton
+                        label={'Our Team'}
+                        color="white"
+                    /> */}
                 </div>
 
                 {/* Heading + Desktop Arrows */}

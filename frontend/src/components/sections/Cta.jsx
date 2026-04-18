@@ -40,7 +40,7 @@ const CTASection = () => (
                             Check out our awesome projects that are sure to grab attention on Instagram!
                         </p>
 
-                        {/* <ArrowBtn
+                        <ArrowBtn
                             label="Book a call now"
                             onClick={() => { }}
                             btnBg="bg-secondary"
@@ -53,15 +53,17 @@ const CTASection = () => (
                             hoverIconBg="group-hover:bg-secondary"
                             hoverIconColor="group-hover:text-text-dark"
                             hoverTextColor="group-hover:text-text-primary"
-                        /> */}
-                        <IkArrowButton label={"Book a call now"} color="black" arrowSide="right" />
+                        />
+
+                        {/* <IkArrowButton label={"Book a call now"} color="black" arrowSide="right" /> */}
                     </div>
 
                     {/* ── Slider Section ── */}
                     {/* <div className="perspective-[1200px]">
                         <ImageSlider3D images={images} />
                     </div> */}
-                    <div className="w-full h-1 bg-zinc-700"></div>
+
+                    {/* <div className="w-full h-1 bg-zinc-700"></div> */}
 
                 </div>
             </div>

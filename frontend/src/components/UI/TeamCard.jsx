@@ -15,11 +15,11 @@ export const TeamCard = ({ member, animDelay }) => {
                 transform: isInView ? "translateY(0)" : "translateY(40px)",
                 transition: `opacity 0.6s ease ${animDelay}ms, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${animDelay}ms`,
             }}
-            className="flex-shrink-0 w-[260px] md:w-[280px] group cursor-pointer"
+            className="shrink-0 w-65 md:w-70 group cursor-pointer"
         >
 
             {/* Image container — crossfade hover effect */}
-            <div className="relative overflow-hidden rounded-2xl aspect-[3/4] mb-4 group">
+            <div className="relative overflow-hidden rounded-2xl aspect-3/4 mb-4 group">
 
                 {/* Base Image */}
                 <img
@@ -51,7 +51,7 @@ export const TeamCard = ({ member, animDelay }) => {
                 w-full h-full
                 object-cover
                 transition-all
-                duration-[1200ms]
+                duration-1200
                 ease-[cubic-bezier(0.22,1,0.36,1)]
 
                 scale-110
@@ -84,7 +84,7 @@ export const TeamCard = ({ member, animDelay }) => {
 
             {/* Info */}
             <div>
-                <h3 className="text-text-secondary font-medium text-3xl leading-snug">
+                <h3 className="text-text-secondary font-medium text-3xl tracking-tight">
                     {member.name}
                 </h3>
                 <p className="text-text-muted text-normal mt-1">{member.role}</p>

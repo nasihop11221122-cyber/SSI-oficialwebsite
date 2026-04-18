@@ -120,10 +120,19 @@ const About = () => {
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row items-start mb-6 md:mb-9">
           <div ref={buttonRef} className="w-full sm:w-55 shrink-0 pt-1 mb-4 sm:mb-0 flex sm:block justify-center">
-            <IkArrowButton label="About us" arrowSide='left' color='white' />
+            <ArrowBtn
+              label="About Us"
+              iconBg="bg-black"
+              iconColor="text-white"
+              textColor="text-black"
+              padding="px-2 py-2"
+              hoverBtnBg="hover:bg-white"
+              hoverIconBg="group-hover:bg-black"
+              hoverTextColor="group-hover:text-black"
+            />
           </div>
 
-          <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-30 py-2 md:py-10 leading-tight">
+          <h1 ref={headingRef} className="flex-1 text-6.5 sm:text-[34px] md:text-[44px] tracking-tighter text-center sm:text-left sm:px-6 md:px-34 py-2 md:py-10 leading-tight">
             {letters.map((item, i) => {
               if (item.char === '\n') return <br key={i} />;
               if (item.char === ' ') {

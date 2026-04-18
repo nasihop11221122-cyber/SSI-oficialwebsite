@@ -2,7 +2,7 @@ import { ArrowBtn } from "../UI/ArrowBtn.jsx";
 import AnimatedNumber from "../UI/AnimatedNumber"; // ← your own CountUp component
 import { SecHeading } from "../UI/Secheading.jsx";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper.jsx"; // ← your own useInView hook   
-
+import { successStoryData } from "../../constants/HomeData.js";
 
 // ─── Star rating ──────────────────────────────────────────────────────────────
 // 5 filled stars — rendered as unicode to avoid an extra import
@@ -30,7 +30,7 @@ const StarRating = () => (
 // ─── SuccessSection ───────────────────────────────────────────────────────────
 const SuccessStory = () => (
     <section className="bg-bg-main py-20 lg:py-28">
-        <div className="max-w-[1320px] mx-auto px-6 lg:px-0">
+        <div className="max-w-330 mx-auto px-6 lg:px-0">
 
             {/* GRID */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 *:text-lg gap-6">
@@ -44,7 +44,7 @@ const SuccessStory = () => (
                         <div>
                             <SecHeading
                                 title="SSIB"
-                                subtitle="Success Stories"
+                                subtitle={successStoryData.heading}
 
                             />
                         </div>
@@ -52,7 +52,7 @@ const SuccessStory = () => (
                         {/* Bottom Right */}
                         <div className="self-end text-right">
                             <p className="text-text-label text-sm max-w-[250px]">
-                                We've delivered 50+ projects that help companies generate real results.
+                                {successStoryData.description}
                             </p>
                         </div>
 
@@ -63,11 +63,11 @@ const SuccessStory = () => (
 
                 {/* ───────── CARD 2 (MATCHED DESIGN) ───────── */}
                 {/* <UseInViewWrapper delay={700}> */}
-                <div className="relative rounded-2xl overflow-hidden p-2 min-h-[280px] sm:min-h-[320px] md:min-h-[380px] lg:min-h-[500px]">
+                <div className="relative rounded-2xl overflow-hidden p-2 min-h-70 sm:min-h-80 md:min-h-95 lg:min-h-125">
 
                     {/* Background Image */}
                     <img
-                        src="/images/team/test.webp"
+                        src={successStoryData.image}
                         alt="testimonial-image"
                         className="absolute inset-0 w-full h-full object-cover"
                     />
@@ -80,16 +80,15 @@ const SuccessStory = () => (
 
                         <div className="max-w-[90%]">
                             <p className="text-text-dark text-base md:text-lg leading-relaxed">
-                                Kenzo’s Webflow development skills are unmatched! They built a fast,
-                                interactive, and visually stunning website
+                                {successStoryData.list[0].feedback}
                             </p>
 
                             <div className="mt-6">
                                 <p className="text-text-dark font-semibold text-base">
-                                    Liam Carter
+                                    {successStoryData.list[0].name}
                                 </p>
                                 <p className="text-text-label text-sm">
-                                    Head of Product at FlowTech
+                                    {successStoryData.list[0].role}
                                 </p>
                             </div>
                         </div>
@@ -108,35 +107,49 @@ const SuccessStory = () => (
                             <StarRating />
 
                             <p className="text-text-dark text-lg font-medium">
-                                Kenzo's Webflow development skills are unmatched! They built a fast,
-                                interactive, and visually stunning website
+                                {successStoryData.list[1].feedback}
                             </p>
                         </div>
 
                         {/* BOTTOM */}
+                        {/* BOTTOM */}
                         <div className="flex flex-col gap-6 mt-6">
 
                             {/* Stats */}
-                            <div className="flex items-center gap-8 pt-4">
-
-                                <div className="p-4">
-                                    <p className="text-5xl font-medium tracking-wide">
+                            <div className="flex items-center gap-8">
+                                <div>
+                                    <p className="text-5xl font-medium tracking-wide flex items-end gap-0.5">
                                         <AnimatedNumber steps={45} number={35} />
+                                        <span className="text-4xl mb-1">+</span>
                                     </p>
-                                    <p className="text-xs text-text-label mt-1">
-                                        + Presence in Countries
-                                    </p>
+                                    <p className="text-xs text-text-label mt-1">Presence in countries.</p>
                                 </div>
 
-                                <div className="p-4">
-                                    <p className="text-5xl font-medium tracking-wide">
+                                <div>
+                                    <p className="text-5xl font-medium tracking-wide flex items-end gap-0.5">
                                         <AnimatedNumber steps={45} number={20} />
+                                        <span className="text-4xl mb-1">+</span>
                                     </p>
-                                    <p className="text-xs text-text-label mt-1">
-                                        + Experience
+                                    <p className="text-xs text-text-label mt-1">Experience</p>
+                                </div>
+                            </div>
+
+
+                            {/* Testimonial Person */}
+                            <div className="flex items-center gap-3">
+                                <img
+                                    src={successStoryData.list[1].avatar}
+                                    alt={successStoryData.list[1].name}
+                                    className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                                />
+                                <div>
+                                    <p className="text-sm font-semibold text-text-dark">
+                                        {successStoryData.list[1].name}
+                                    </p>
+                                    <p className="text-xs text-text-label">
+                                        {successStoryData.list[1].role}
                                     </p>
                                 </div>
-
                             </div>
 
                         </div>
