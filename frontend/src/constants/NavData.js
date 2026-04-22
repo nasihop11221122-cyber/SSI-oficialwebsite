@@ -1,6 +1,7 @@
 // Primary links shown directly in the navbar
 export const PRIMARY_LINKS = [
     { label: "About Us", href: "/about" },
+    { label: "Services", href: "/services" },
     { label: "Blogs", href: "/blogs" },
     { label: "Projects", href: "/projects" },
 ];

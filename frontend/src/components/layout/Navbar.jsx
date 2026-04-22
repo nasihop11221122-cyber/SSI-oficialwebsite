@@ -291,8 +291,6 @@ const Navbar = ({ ContactBtn }) => {
                         <nav className="hidden w-[40%] max-w-[65%] p-6 lg:flex items-center lg:justify-between gap-8">
 
 
-
-
                             <SwapEffect>
                                 <NavLinkItem href="/" label="Home" />
                             </SwapEffect>
@@ -303,6 +301,13 @@ const Navbar = ({ ContactBtn }) => {
                             <SwapEffect>
                                 <NavLinkItem href="/about" label="About Us" />
                             </SwapEffect>
+
+                            {/* Services — direct link */}
+                            <SwapEffect>
+                                <NavLinkItem href="/services" label="Services" />
+                            </SwapEffect>
+
+
 
                             {/* Pages — dropdown */}
                             {/* <div ref={dropdownRef} className="relative">

@@ -1,29 +1,36 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import Home from '../pages/Home'
 import { Route, Routes } from 'react-router-dom'
 import About from '../pages/About'
-import Projects from '../pages/Projects'
 import ProjectLayout from '../pages/ProjectLayout'
-import Navbar from '../components/layout/Navbar'
-import Footer from '../components/layout/Footer'
+import Layout from '../components/layout/layout.jsx'
+
+const ServicesPage = React.lazy(() => import('../pages/ServicesPage'))
+const Projects = React.lazy(() => import('../pages/Projects'))
+const ServiceDetails = React.lazy(() => import('../pages/ServiceDetails'))
+
+
 
 const AppRoutes = () => {
 
 
     return (
-        <div className=''>
+        <>
 
-        <Navbar/>
-        
             <Routes>
-                <Route path='/' element={<Home/>}/>
-                <Route path='/about' element={<About/>}/>
-                <Route path='/projects' element={<Projects/>}/>
-                <Route path='/projectlayout' element={<ProjectLayout/>}/>
+                <Route element={<Layout />}>
+
+                    <Route path='/' element={<Home />} />
+                    <Route path='/about' element={<About />} />
+                    <Route path='/projects' element={<Projects />} />
+                    <Route path='/projectlayout' element={<ProjectLayout />} />
+                    <Route path='/services' element={<ServicesPage />} />
+                    <Route path='/services/:id' element={<ServiceDetails />} />
+
+                </Route>
             </Routes>
 
-            <Footer/>
-        </div>
+        </>
     )
 }
 

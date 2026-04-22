@@ -5,6 +5,7 @@ import FAQ from '../components/sections/FAQ'
 import Cta from '../components/sections/Cta'
 import Services from '../components/sections/Services'
 import Projects from '../components/sections/Projects'
+import HeroSection from '../components/sections/Hero'
 
 
 
@@ -15,12 +16,14 @@ const Home = () => {
         <>
             <main className='min-h-auto w-full'>
 
+                <HeroSection />
+
                 <About />
 
                 <Projects />
 
                 <Services />
-                
+
                 <OurTeam />
 
                 <FAQ />
