@@ -1,37 +1,4 @@
-// ── Page Sections (top → bottom) ─────────────────────────────────────────────
-//
-//  1. DetailHero          (bg-bg-dark)
-//     Large service title + subtitle
-//
-//  2. HeroImages          (bg-bg-light)
-//     Two images displayed side by side — full container width
-//
-//  3. AboutSection        (bg-bg-light)
-//     Two-column split:
-//       Left  (sticky) → "About This Service?" heading + 2 paragraphs
-//       Right          → Benefits list (4 items: bold title + body)
-//
-//  4. TuningSection       (bg-bg-light)
-//     "Tuning in to what really matters?" heading + 2 paragraphs
-//
-//  5. RichImage           (bg-bg-light)
-//     Full-width single image
-//
-//  6. WhySection          (bg-bg-light)
-//     "why you should take the service" heading + 3 paragraphs
-//
-//  7. CTASection          (already built — imported)
-//
-// ── Data (from ServicePageData.js) ───────────────────────────────────────────
-//  getServiceBySlug(slug)   → service title, subtitle, heroImages, richImage
-//  getServiceBenefits()     → 4 benefit items
-//  getServiceBodyContent()  → all headings + paragraphs
-//
-// ── Routing ──────────────────────────────────────────────────────────────────
-//  <Route path="/services/:slug" element={<ServiceDetailPage />} />
-//  useParams() → slug → getServiceBySlug(slug)
-//
-// ── Sub-components (file-scoped) ─────────────────────────────────────────────
+// ── Sub-components ────────────────────
 //  DetailHero     → hero with title + subtitle
 //  HeroImages     → two side-by-side images
 //  AboutSection   → 2-col split: about text + benefits
@@ -39,6 +6,7 @@
 //  TuningSection  → full-width text block
 //  RichImage      → full-width image
 //  WhySection     → full-width text block
+
 import React, { memo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -87,7 +55,6 @@ const DetailHero = ({ title, subtitle }) => (
 
 // ─────────────────────────────────────────────────────────────────────────────
 // HeroImages
-//
 // Two images displayed side by side directly below the hero.
 // Full container width, equal columns, rounded corners.
 // Scroll-triggered fade in.
@@ -128,7 +95,6 @@ const HeroImages = ({ images }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BenefitItem
-//
 // Single benefit row — bold title + body text.
 // Scroll-triggered stagger on each item.
 //
@@ -161,7 +127,6 @@ const BenefitItem = ({ benefit, animDelay }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AboutSection
-//
 // Two-column layout:
 //   Left  (sticky on desktop): "About This Service?" + 2 paragraphs
 //   Right:                      Benefits list (4 items)
@@ -227,7 +192,6 @@ const AboutSection = ({ content, benefits }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TuningSection
-//
 // Full-width text block — heading + 2 paragraphs.
 // Simple scroll-triggered fade.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -272,7 +236,6 @@ const TuningSection = ({ content }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // RichImage
-//
 // Full-width single image between tuning and why sections.
 // Scroll-triggered reveal.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -305,7 +268,6 @@ const RichImage = ({ src }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // WhySection
-//
 // "why you should take the service" — heading + 3 paragraphs.
 // Last content block before the CTA.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -353,7 +315,6 @@ const WhySection = ({ content }) => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // NotFound (inline fallback)
-//
 // Shown when slug doesn't match any service in the data.
 // ─────────────────────────────────────────────────────────────────────────────
 const NotFound = () => (
@@ -372,7 +333,6 @@ const NotFound = () => (
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ServiceDetailPage  (default export)
-//
 // Reads :slug from URL → looks up service → renders all sections.
 // If slug is invalid → renders NotFound.
 // ─────────────────────────────────────────────────────────────────────────────

@@ -8,6 +8,8 @@ import Layout from '../components/layout/layout.jsx'
 const ServicesPage = React.lazy(() => import('../pages/ServicesPage'))
 const Projects = React.lazy(() => import('../pages/Projects'))
 const ServiceDetails = React.lazy(() => import('../pages/ServiceDetails'))
+const CoursesPage = React.lazy(() => import('../pages/CoursesPage'))
+const CourseDetails = React.lazy(() => import('../pages/CourseDetails'))
 
 
 
@@ -26,6 +28,8 @@ const AppRoutes = () => {
                     <Route path='/projectlayout' element={<ProjectLayout />} />
                     <Route path='/services' element={<ServicesPage />} />
                     <Route path='/services/:id' element={<ServiceDetails />} />
+                    <Route path='/courses' element={<CoursesPage />} />
+                    <Route path='/courses/:slug' element={<CourseDetails />} />
 
                 </Route>
             </Routes>

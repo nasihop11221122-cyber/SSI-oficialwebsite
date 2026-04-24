@@ -25,18 +25,7 @@ const STYLES = `
     width: max-content;
     animation: marquee 60s linear infinite;
   }
-  
-  .marquee-content:hover {
-    animation-play-state: paused;
-  }
-  
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 0.4; transform: scale(1); }
-    50% { opacity: 0.7; transform: scale(1.05); }
-  }
-  .ambient-glow {
-    animation: pulseGlow 8s ease-in-out infinite;
-  }
+
 `;
 
 // ─── Combined Marquee Data ───────────────────────────────────────────────────
@@ -111,23 +100,6 @@ const ParticleBackground = () => {
     return <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-60" />;
 };
 
-// ─── Floating Background Badges ───────────────────────────────────────────────
-const FloatingBadge = ({ Icon, initialX, initialY, delay, duration }) => (
-    <motion.div
-        className="absolute z-0 pointer-events-none hidden lg:flex items-center justify-center w-16 h-16 xl:w-20 xl:h-20 rounded-3xl bg-white/20 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)]"
-        initial={{ left: initialX, top: initialY, opacity: 0 }}
-        animate={{
-            y: [0, -30, 20, 0],
-            x: [0, 20, -10, 0],
-            opacity: [0.4, 0.8, 0.4],
-            rotate: [0, 10, -10, 0],
-        }}
-        transition={{ duration, repeat: Infinity, ease: "easeInOut", delay }}
-    >
-        <Icon className="text-text-primary/30 w-7 h-7 xl:w-10 xl:h-10" />
-    </motion.div>
-);
-
 // ─── Modern MarqueeTag ────────────────────────────────────────────────────────
 const MarqueeTag = ({ label, Icon }) => (
     <div
@@ -192,13 +164,6 @@ const HeroSection = () => {
 
                 {/* ── Background Particles ── */}
                 <ParticleBackground />
-
-                {/* ── Floating Badges ── */}
-                <FloatingBadge Icon={Code} initialX="10vw" initialY="20vh" delay={0} duration={12} />
-                <FloatingBadge Icon={Sparkles} initialX="85vw" initialY="15vh" delay={2} duration={15} />
-                <FloatingBadge Icon={Layout} initialX="80vw" initialY="65vh" delay={1} duration={14} />
-                <FloatingBadge Icon={ShieldCheck} initialX="12vw" initialY="75vh" delay={3} duration={18} />
-
 
                 {/* ── Navbar spacer ── */}
                 <div className="h-16 md:h-24 shrink-0" />

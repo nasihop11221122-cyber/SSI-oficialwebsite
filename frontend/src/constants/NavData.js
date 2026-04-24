@@ -2,7 +2,7 @@
 export const PRIMARY_LINKS = [
     { label: "About Us", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Blogs", href: "/blogs" },
+    { label: "Courses", href: "/courses" },
     { label: "Projects", href: "/projects" },
 ];
 
@@ -50,7 +50,7 @@ export const MOBILE_LINKS = [
     { label: "About Us", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
-    { label: "Blogs", href: "/blogs" },
+    { label: "Courses", href: "/courses" },
     { label: "Team", href: "/team" },
     { label: "Career", href: "/career" },
     { label: "Contact", href: "/contact" },

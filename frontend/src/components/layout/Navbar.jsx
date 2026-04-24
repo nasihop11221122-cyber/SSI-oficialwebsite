@@ -125,7 +125,7 @@ const MobileMenu = ({ isOpen, onClose, ContactBtn }) => (
         {/* Menu panel — slides down from top */}
         <div
             className={`
-        fixed top-1 left-0 right-0 z-50 h-auto 
+        fixed top-0 left-0 right-0 z-50 h-auto 
         bg-bg-dark border-b border-white/10
         transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
         ${isOpen ? "translate-y-0" : "-translate-y-full"}
@@ -134,14 +134,14 @@ const MobileMenu = ({ isOpen, onClose, ContactBtn }) => (
             {/* Menu top bar — logo + close */}
             <div className="flex items-center justify-between px-6 py-5">
                 <NavLink to="/" onClick={onClose}>
-                    <span className="text-text-dark font-bold text-2xl tracking-wide">Kenzo</span>
+                    <span className="text-text-dark font-bold text-2xl tracking-wide">SSIBannu</span>
                 </NavLink>
                 <MenuToggleBtn isOpen={true}
                     onClick={onClose} />
             </div>
 
             {/* Links — staggered fade-in */}
-            <nav className="px-6 py-6 flex flex-col">
+            <nav className="relative px-6 py-6 flex flex-col">
 
                 {/* Pages — dropdown */}
                 {/* <div ref={dropdownRef} className="relative">
@@ -171,7 +171,7 @@ const MobileMenu = ({ isOpen, onClose, ContactBtn }) => (
                         className={({ isActive }) =>
                             `text-lg py-3 border-b border-white/5
                transition-colors duration-200
-               ${isActive ? "text-text-primary" : " hover:text-text-dark"}`
+               ${isActive ? "text-text-dark" : " hover:text-text-dark"}`
                         }
                         style={{
                             opacity: isOpen ? 1 : 0,
@@ -275,7 +275,7 @@ const Navbar = ({ ContactBtn }) => {
                         <NavLink
                             to="/"
                             className="shrink-0 z-10"
-                            aria-label="Kenzo home"
+                            aria-label="ssi home"
                         >
                             {/*
                 Replace this with your actual SVG logo or <img>.
@@ -294,7 +294,6 @@ const Navbar = ({ ContactBtn }) => {
                             <SwapEffect>
                                 <NavLinkItem href="/" label="Home" />
                             </SwapEffect>
-
 
 
                             {/* About Us — direct link */}
@@ -331,9 +330,9 @@ const Navbar = ({ ContactBtn }) => {
 
 
                             {/* Blogs */}
-                            {/* <SwapEffect>
-                                <NavLinkItem href="/blogs" label="Blogs" />
-                            </SwapEffect> */}
+                            <SwapEffect>
+                                <NavLinkItem href="/courses" label="Courses" />
+                            </SwapEffect>
 
                             {/* Projects */}
                             <SwapEffect>

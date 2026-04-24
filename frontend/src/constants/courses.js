@@ -1,239 +1,221 @@
-import {
-  Code, Monitor, PenTool, Box, Terminal,
-} from 'lucide-react';
-
-
-export const Courses = [
+export const COURSES_DATA = [
   {
-    id: "cit",
-    title: "CIT",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0030_j4tsiz.jpg&w=256&q=75",
-    desc: "An ideal course for beginners to build a strong foundation in computer usage and essential applications.",
-    price: "6000 ruppees",
-    duration: "2 months",
-    category: "Desktop",
-  },
-  {
-    id: "cpp-language",
-    title: "C++ Language",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751616547%2F1920x1080-thumbnail-clean-modern-soft-ui_8GI4U2vcQXO1YkeawKkYBw_wT8QZhpsS4GT0nMqJVM2Eg_nedww8.jpg&w=256&q=75",
-    desc: "A complete guide to learning programming fundamentals using C++.",
-    price: "6000 ruppees",
-    duration: "3 months",
-    category: "Web",
-  },
-  {
-    id: "game-development",
-    title: "Game Development",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0028_cwlbj2.jpg&w=256&q=75",
-    desc: "Learn to create 2D and 3D games from scratch using industry-standard game engines.",
-    price: "15000 ruppees",
-    duration: "3 months",
-    category: "3D Modeling",
-  },
-  {
-    id: "3d-modeling",
-    title: "3D Modeling",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617092%2Ffreepik__the-style-is-candid-image-photography-with-natural__40442_kmn2kf.jpg&w=256&q=75",
-    desc: "Master 3D modeling, rendering, and animation for games, videos, and more.",
-    price: "15000 ruppees",
-    duration: "3 months",
-    category: "3D",
-  },
-  {
-    id: "autocad",
-    title: "AutoCAD",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0033_l1kmsf.jpg&w=256&q=75",
-    desc: "Professional design and drafting course for engineers, architects, and designers.",
-    price: "15000 ruppees",
-    duration: "3 months",
-    category: "Desktop",
-  },
-  {
-    id: "graphic-designing",
+    id: "1",
+    slug: "graphic-designing",
+    category: "Design",
     title: "Graphic Designing",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0027_uwcihy.jpg&w=256&q=75",
-    desc: "Learn Photoshop, Illustrator to design logos, posters, and social media content.",
-    price: "9000 ruppees",
-    duration: "3 months",
-    category: "Graphic",
+    description: "Master Adobe Photoshop, Illustrator & InDesign. Build logos, posters, brand identities and print-ready designs from scratch.",
+    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=500&fit=crop",
+    level: "Beginner",
+    duration: "3 Months",
+    students: "2.4k",
+    featured: true,
   },
   {
-    id: "web-development",
+    id: "2",
+    slug: "web-development",
+    category: "Development",
     title: "Web Development",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617833%2F1500x800-thumbnail-flat-2d-soft-ui-style_cN7-VzoRQIOMzes4EIPifw_K_Al7-owSF-2PI46B482_Q_iuvpru.jpg&w=256&q=75",
-    desc: "Build professional and responsive websites using modern front-end and back-end technologies.",
-    price: "15000 ruppees",
-    duration: "3 months",
-    category: "Web",
+    description: "HTML, CSS, JavaScript, React and Node.js. Build fully functional full-stack websites and deploy them live.",
+    image: "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=800&h=500&fit=crop",
+    level: "Intermediate",
+    duration: "6 Months",
+    students: "3.1k",
+    featured: false,
   },
   {
-    id: "ms-office",
-    title: "MS Office",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617248%2FMicrosoft365_n7auzb.png&w=256&q=75",
-    desc: "Advanced Microsoft Word, Excel, and PowerPoint for office and business use.",
-    price: "6000 ruppees",
-    duration: "2 months",
-    category: "MS Office",
+    id: "3",
+    slug: "3d-modeling",
+    category: "3D Modeling",
+    title: "3D Modeling & Animation",
+    description: "Learn Blender from zero to professional. Create 3D models, rigged characters, product renders and cinematic animations.",
+    image: "https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=800&h=500&fit=crop",
+    level: "Intermediate",
+    duration: "4 Months",
+    students: "980",
+    featured: false,
   },
   {
-    id: "video-editing",
+    id: "4",
+    slug: "ui-ux-design",
+    category: "Design",
+    title: "UI/UX Design",
+    description: "Design beautiful, user-centred interfaces using Figma. Learn wireframing, prototyping, design systems and user research.",
+    image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=500&fit=crop",
+    level: "Beginner",
+    duration: "3 Months",
+    students: "1.8k",
+    featured: false,
+  },
+  {
+    id: "5",
+    slug: "digital-marketing",
+    category: "Marketing",
+    title: "Digital Marketing",
+    description: "SEO, social media strategy, Google Ads, email campaigns and analytics. Grow any business online from Bannu to global.",
+    image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=500&fit=crop",
+    level: "Beginner",
+    duration: "2 Months",
+    students: "1.4k",
+    featured: false,
+  },
+  {
+    id: "6",
+    slug: "video-editing",
+    category: "Video Editing",
     title: "Video Editing",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613266%2FIMG-20250704-WA0014_hjlkyh.jpg&w=256&q=75",
-    desc: "Professional video editing to create content for YouTube and social media.",
-    price: "5000 ruppees",
-    duration: "2 months",
-    category: "Graphic",
+    description: "Adobe Premiere Pro & After Effects. Edit reels, YouTube content, cinematic films and motion graphics professionally.",
+    image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=500&fit=crop",
+    level: "Beginner",
+    duration: "2 Months",
+    students: "1.1k",
+    featured: false,
   },
   {
-    id: "typing-master",
-    title: "Typing Master",
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613265%2FIMG-20250704-WA0018_p5wke8.jpg&w=256&q=75",
-    desc: "Improve typing speed and accuracy with structured practice sessions.",
-    price: "5000 ruppees",
-    duration: "2 months",
-    category: "Desktop",
+    id: "7",
+    slug: "computer-it",
+    category: "CIT",
+    title: "Computer IT Fundamentals",
+    description: "Hardware, networking, MS Office, operating systems and basic programming. Your foundation for every tech career.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop",
+    level: "Beginner",
+    duration: "2 Months",
+    students: "2.0k",
+    featured: false,
+  },
+  {
+    id: "8",
+    slug: "cpp-programming",
+    category: "Development",
+    title: "C++ Programming",
+    description: "Core programming concepts, OOP, data structures and algorithms using C++. The most solid foundation for any developer.",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
+    level: "Intermediate",
+    duration: "3 Months",
+    students: "860",
+    featured: false,
+  },
+  {
+    id: "9",
+    slug: "cybersecurity",
+    category: "CIT",
+    title: "Cybersecurity Basics",
+    description: "Network security, ethical hacking fundamentals, threat detection and system hardening. Protect digital infrastructure.",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=500&fit=crop",
+    level: "Advanced",
+    duration: "4 Months",
+    students: "720",
+    featured: false,
   },
 ];
 
-export const referredByOptions = [
-  "Friend",
-  "SSI Student",
-  "College",
-  "Seminar",
-];
 
+// Data fucntions 
 
-export const frontCourses = [
-  {
-    id: 1,
-    courseImg: './images/web-img.webp',
-    courseName: 'Web development',
-    duration: '06 Months',
-    level: 'Basic to Advance',
-    Fees: '15000',
-  },
-  {
-    id: 2,
-    courseImg: './images/3dMod-img.webp',
-    courseName: '3D Modeling',
-    duration: '05 Months',
-    level: 'Basic to Advance',
-    Fees: '20000',
-  },
-  {
-    id: 3,
-    courseImg: './images/CIT.webp',
-    courseName: 'CIT',
-    duration: '3 Months',
-    level: 'Basic to Advance',
-    Fees: '10000',
-  }
-]
+// "What You'll Learn" — 4 outcome items shown in the right column.
+export function getCourseOutcomes() {
+  return [
+    {
+      title: "Industry-Ready Skills",
+      body: "Every lesson is built around real tools and real workflows used by professionals in the field today.",
+    },
+    {
+      title: "Project-Based Learning",
+      body: "You won't just watch — you'll build. Every module ends with a hands-on project added to your portfolio.",
+    },
+    {
+      title: "Mentor Support",
+      body: "Get direct guidance from experienced instructors who review your work and answer questions.",
+    },
+    {
+      title: "Certificate of Completion",
+      body: "Receive a verified certificate recognized by local and international employers upon finishing the course.",
+    },
+  ];
+}
 
+// Course curriculum — 5 modules. Shared across all courses.
+// Replace with per-slug curriculum data when backend is ready.
+export function getCourseCurriculum() {
+  return [
+    {
+      id: 1,
+      number: "(01)",
+      title: "Getting Started & Foundations",
+      topics: [
+        "Course overview and setup",
+        "Understanding the core tools",
+        "Industry standards and best practices",
+        "Your first hands-on exercise",
+      ],
+    },
+    {
+      id: 2,
+      number: "(02)",
+      title: "Core Concepts & Techniques",
+      topics: [
+        "Deep dive into fundamental concepts",
+        "Step-by-step technique walkthroughs",
+        "Common mistakes and how to avoid them",
+        "Mini project: applying what you've learned",
+      ],
+    },
+    {
+      id: 3,
+      number: "(03)",
+      title: "Intermediate Skills & Workflows",
+      topics: [
+        "Professional workflow setup",
+        "Advanced techniques in practice",
+        "Speed and efficiency tips",
+        "Real-world case study breakdown",
+      ],
+    },
+    {
+      id: 4,
+      number: "(04)",
+      title: "Advanced Applications",
+      topics: [
+        "Complex real-world scenarios",
+        "Problem-solving strategies",
+        "Polish and quality refinement",
+        "Portfolio project: full brief",
+      ],
+    },
+    {
+      id: 5,
+      number: "(05)",
+      title: "Career, Freelancing & Next Steps",
+      topics: [
+        "Building your portfolio",
+        "Freelancing and client acquisition",
+        "Job market guidance",
+        "Course graduation & certification",
+      ],
+    },
+  ];
+}
 
-export const coursesData = [
-  {
-    id: 'web-dev',
-    title: 'Full Stack Web Development',
-    category: 'Web Dev',
-    level: 'Advanced',
-    duration: '6 Months',
-    students: 120,
-    rating: 4.8,
-    price: 'PKR 25,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617833%2F1500x800-thumbnail-flat-2d-soft-ui-style_cN7-VzoRQIOMzes4EIPifw_K_Al7-owSF-2PI46B482_Q_iuvpru.jpg&w=256&q=75",
-    desc: "Build professional and responsive websites using modern front-end and back-end technologies.",
-    // Icon: <Code className="w-10 h-10 text-blue-400" />,
-    tags: ['MERN', 'React', 'Node']
-  },
-  {
-    id: '3d-modeling',
-    title: '3D Modeling with Blender',
-    category: '3D Modeling',
-    level: 'Intermediate',
-    duration: '4 Months',
-    students: 85,
-    rating: 4.9,
-    price: 'PKR 20,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617092%2Ffreepik__the-style-is-candid-image-photography-with-natural__40442_kmn2kf.jpg&w=256&q=75",
-    desc: "Master 3D modeling, rendering, and animation for games, videos, and more.",
-    // Icon: <Box className="w-10 h-10 text-amber-400" />,
-    tags: ['Blender', 'Animation', 'Rendering']
-  },
-  {
-    id: 'graphic-design',
-    title: 'Graphic Design Mastery',
-    category: 'Graphics',
-    level: 'Beginner',
-    duration: '3 Months',
-    students: 200,
-    rating: 4.7,
-    price: 'PKR 15,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0027_uwcihy.jpg&w=256&q=75",
-    desc: "Learn Photoshop, Illustrator to design logos, posters, and social media content.",
-    // Icon: <PenTool className="w-10 h-10 text-purple-400" />,
-    tags: ['Photoshop', 'Illustrator', 'Branding']
-  },
-  {
-    id: 'ms-office',
-    title: 'Office Automation & CIT',
-    category: 'Office',
-    level: 'Beginner',
-    duration: '3 Months',
-    students: 350,
-    rating: 4.6,
-    price: 'PKR 10,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751617248%2FMicrosoft365_n7auzb.png&w=256&q=75",
-    desc: "Advanced Microsoft Word, Excel, and PowerPoint for office and business use.",
-    // Icon: <Monitor className="w-10 h-10 text-emerald-400" />,
-    tags: ['Word', 'Excel', 'Typing']
-  },
-  {
-    id: 'python-program',
-    title: 'Python Programming',
-    category: 'Web Dev',
-    level: 'Intermediate',
-    duration: '4 Months',
-    students: 90,
-    rating: 4.9,
-    price: 'PKR 22,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0028_cwlbj2.jpg&w=256&q=75",
-    desc: 'Learn create and deploy advanced python apps and tools in AI field',
-    // Icon: <Terminal className="w-10 h-10 text-yellow-400" />,
-    tags: ['Python', 'Django', 'Data']
-  },
-  {
-    id: 'ui-ux-design',
-    title: 'UI/UX Design',
-    category: 'Graphics',
-    level: 'Intermediate',
-    duration: '3 Months',
-    students: 60,
-    rating: 4.8,
-    price: 'PKR 18,000',
-    image:
-      "https://ssiofficial.vercel.app/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzo12ba3f%2Fimage%2Fupload%2Fv1751613264%2FIMG-20250704-WA0030_j4tsiz.jpg&w=256&q=75",
-    desc: "An ideal course for beginners to build a strong foundation in UI & UX and essential applications.",
-    price: "6000 ruppees",
-    // Icon: <PenTool className="w-10 h-10 text-pink-400" />,
-    tags: ['Figma', 'Prototyping', 'Research']
-  }
-];
+// Body content — about + enroll paragraphs.
+export function getCourseBodyContent() {
+  return {
+    aboutHeading: "About This Course",
 
+    aboutParagraph1:
+      "This course is built around one goal: getting you job-ready as fast as possible without cutting corners on quality. Every lesson is hands-on, every project is real, and every concept is taught the way professionals actually use it in the field.",
 
+    aboutParagraph2:
+      "Whether you're a complete beginner or looking to level up existing skills, this course gives you the practical foundation, portfolio pieces, and confidence to start working professionally.",
+
+    enrollHeading: "Why Enroll in This Course?",
+
+    enrollParagraph1:
+      "Most courses teach theory. This one teaches practice. You'll spend the majority of your time building real projects, solving real problems, and developing the kind of intuition that only comes from doing the work.",
+
+    enrollParagraph2:
+      "Our instructors are active professionals — not just teachers. They bring current industry knowledge into every lesson, ensuring what you learn is relevant and in-demand right now.",
+
+    enrollParagraph3:
+      "Enroll today. Your career starts here.",
+  };
+}

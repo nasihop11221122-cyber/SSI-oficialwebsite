@@ -174,70 +174,74 @@ const About = () => {
             </ScrollReveal>
           </div>
 
+
           {/* Stats Section */}
-          <div className="w-full flex-1 flex flex-col gap-2 pt-2 md:px-2 md:py-4 font-thin mr-6">
-            <p ref={descRef} className="text-[14px] sm:text-[15px] md:text-[20px] text-text-muted flex flex-col tracking-tighter leading-relaxed pb-12">
-              <span className='md:ml-30'>
-                <strong className="text-text-dark font-thin">{AboutData.description.strong}</strong>{' '}
-                <span>{AboutData.description.span1}</span>
-              </span>
-              <span>{AboutData.description.span2}</span>
-              <span>{AboutData.description.span3}</span>
-            </p>
+          <div className="w-full grid justify-center items-center lg:justify-start gap-2 pt-2 md:px-2 md:py-4 font-thin mr-6">
 
-            <div ref={statsCardRef}>
-              <div className="bg-[#f9f9f9]">
-                <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-1">
-                  {/* Left Column */}
-                  <div className="flex flex-col gap-1">
-                    <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
-                      <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
-                        <AnimatedNumber number={50} />
-                        <span>+</span>
-                      </span>
-                      <span className="text-text-muted text-sm font-mono">01</span>
-                    </div>
-                    <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-84">
+            <div className='mx-auto lg:mx-0'>
+              <p ref={descRef} className="text-[14px] sm:text-[15px] md:text-[20px] text-text-muted flex flex-col tracking-tighter leading-relaxed pb-12">
+                <span className='md:ml-30'>
+                  <strong className="text-text-dark font-thin">{AboutData.description.strong}</strong>{' '}
+                  <span>{AboutData.description.span1}</span>
+                </span>
+                <span>{AboutData.description.span2}</span>
+                <span>{AboutData.description.span3}</span>
+              </p>
+            </div>
 
-                      <div className="text-right">
-                        <h3 className="text-xl font-medium text-gray-800 leading-tight">Success project <br /> completed</h3>
-                      </div>
-                      <p className="text-gray-500 text-sm max-w-50">
-                        {AboutData.stats.note}
-                      </p>
-                    </div>
+
+            <div ref={statsCardRef} className='grid lg:grid-cols-2 gap-2 bg-bg-white max-w-full'>
+
+              {/* Left Column */}
+              <div className="flex flex-col gap-1 overflow-hidden">
+                <div className="bg-white rounded-2xl px-4 py-2 flex justify-between h-22">
+                  <span className="text-4xl font-medium text-gray-800 flex items-center gap-0.5">
+                    <AnimatedNumber number={50} />
+                    <span className=''>+</span>
+                  </span>
+                  <span className="text-text-muted text-sm font-mono">01</span>
+                </div>
+
+                <div className="bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-full">
+                  <div className="text-right">
+                    <h3 className="text-xl font-medium text-gray-800 leading-tight">Success project <br /> completed</h3>
                   </div>
+                  <p className="text-gray-500 text-sm max-w-50">
+                    {AboutData.stats.note}
+                  </p>
+                </div>
+              </div>
 
-                  {/* Right Column */}
-                  <div className="flex flex-col gap-1">
-                    <div className="bg-white rounded-2xl px-3 py-2 flex justify-between items-start h-20">
-                      <span className="text-5xl font-medium text-gray-800 flex items-baseline gap-0.5">
-                        <AnimatedNumber number={95} />
-                        <span>%</span>
-                      </span>
-                      <span className="text-gray-400 text-sm font-mono">02</span>
-                    </div>
-                    <div className=" bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-84">
+              {/* Right Column */}
+              <div className="flex flex-col gap-1 overflow-hidden">
+                <div className="bg-white rounded-2xl px-4 py-2 flex justify-between h-22">
+                  <p className="text-4xl font-medium text-gray-800 flex items-center gap-0.5">
+                    <AnimatedNumber number={95} />
+                    <span>%</span>
+                  </p>
+                  <span className="text-gray-400 text-sm font-mono">02</span>
+                </div>
 
-                      <div className="text-right">
-                        <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
-                      </div>
-                      <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative w-full">
-                        <div
-                          className="marquee-content flex items-center w-max"
-                          style={{ animation: 'marquee 5s linear infinite' }}
-                        >
-                          {[...logos, ...logos].map((logo, i) => (
-                            <div key={i} className=" inline-block mr-8 text-xl sm:text-4xl text-[#888] font-medium tracking-tight whitespace-nowrap">
-                              {logo}
-                            </div>
-                          ))}
+                <div className=" cards bg-white rounded-2xl p-8 flex flex-col justify-between h-80 w-full">
+                  <div className="text-right">
+                    <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
+                  </div>
+                  <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative">
+                    <div
+                      className="marquee-content flex items-center w-max"
+                      style={{ animation: 'marquee 5s linear infinite' }}
+                    >
+                      {[...logos, ...logos].map((logo, i) => (
+                        <div key={i} className=" inline-block mr-8 text-xl sm:text-4xl text-[#888] font-medium tracking-tight whitespace-nowrap">
+                          {logo}
                         </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
                 </div>
               </div>
+
+
             </div>
           </div>
         </div>
