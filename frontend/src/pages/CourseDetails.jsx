@@ -28,6 +28,8 @@ import CTASection from "../components/sections/Cta";
 import useInView from "../hooks/useInView";
 import { COURSES_DATA } from "../constants/courses";
 import { getCourseBodyContent, getCourseOutcomes, getCourseCurriculum } from "../constants/courses";
+import { EnrollmentModal } from "../components/common/EnrollmentModel";
+
 
 
 // Look up a course by URL slug. Returns null if not found.
@@ -485,7 +487,9 @@ const NotFound = () => (
 // Reads :slug from URL → looks up course → renders all sections.
 // If slug is invalid → renders NotFound.
 // ─────────────────────────────────────────────────────────────────────────────
-const CourseDetails = () => {
+const CourseDetails = ({ toggleEnrollModal }) => {
+  const [isEnrollModalOpen, setIsEnrollModalOpen] = useState(false);
+
   const { slug } = useParams();
   const course = getCourseBySlug(slug);
   const outcomes = getCourseOutcomes();
@@ -495,11 +499,19 @@ const CourseDetails = () => {
   // Unknown slug — 404-style fallback
   if (!course) return <NotFound />;
 
+
   return (
     <main>
 
+
+
       {/* 1. Hero — title + subtitle + meta badges */}
       <CourseHero course={course} />
+
+      <button className="text-black bg-white p-2 rounded-md hover:text-blue flex items-center transition-colors text-sm animate-fade-in-up"
+        onClick={() => setIsEnrollModalOpen(true)}  >
+        Enroll Now
+      </button>
 
       {/* 2. Full-width cover image */}
       <HeroImage src={course.image} alt={course.title} />
@@ -519,6 +531,13 @@ const CourseDetails = () => {
       {/* 7. CTA */}
       <CTASection />
 
+
+      {/* apply form */}
+      <EnrollmentModal
+        isOpen={isEnrollModalOpen}
+        onClose={() => setIsEnrollModalOpen(false)}
+        course={course?.title}
+      />
     </main>
   );
 };
