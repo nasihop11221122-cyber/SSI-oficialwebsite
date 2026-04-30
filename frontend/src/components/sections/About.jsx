@@ -11,6 +11,7 @@ import { ArrowBtn } from '../UI/ArrowBtn';
 // importing about data...
 import { AboutData } from '../../constants/HomeData';
 import { ClientLogos } from '../../constants/Clients.js'
+import InfiniteScroller from '../common/InfiniteScroller.jsx';
 
 
 //header scrollable text lines...
@@ -231,11 +232,13 @@ const About = () => {
                       className="marquee-content flex items-center w-max"
                       style={{ animation: 'marquee 5s linear infinite' }}
                     >
-                      {[...logos, ...logos].map((logo, i) => (
+                      <InfiniteScroller dataArray={ClientLogos.map((logo) => logo.logo)}/>
+
+                      {/* {[...logos].map((logo, i) => (
                         <div key={i} className=" inline-block mr-8 text-xl sm:text-4xl text-[#888] font-medium tracking-tight whitespace-nowrap">
-                          {logo}
+                          <img src={logo.logo} alt={logo.name} className="h-8 sm:h-12 object-contain" />
                         </div>
-                      ))}
+                      ))} */}
                     </div>
                   </div>
                 </div>

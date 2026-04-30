@@ -1,5 +1,5 @@
 import React from 'react'
-import { projects } from "../../../constants/Projectsdata.js"
+import { projects, ProjectsFullData } from "../../../constants/Projectsdata.js"
 import ScrollReveal from '../../../hooks/ScrollReveal.jsx';
 import { Link } from 'react-router-dom';
 import { ArrowBtn } from '../../UI/ArrowBtn.jsx';
@@ -10,17 +10,17 @@ const ProjectDetails = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        {projects.map((item, index) => (
+        {ProjectsFullData.map((item, index) => (
           <Link
             key={index}
-            to={item.link}
+            to={`/projectDetails/${item.id}`}
             className="w-full"
           >
 
             {/* Image */}
             <ScrollReveal className="rounded-3xl overflow-hidden bg-gray-100">
               <img
-                src={item.img}
+                src={item.thumbnailImage}
                 alt={item.name}
                 className="w-full h-auto object-cover transition duration-500 hover:scale-105"
               />
@@ -32,7 +32,7 @@ const ProjectDetails = () => {
                 {item.name}
               </h2>
               <p className="text-gray-500 text-sm mt-1">
-                {item.desc}
+                {item.description}
               </p>
             </div>
 

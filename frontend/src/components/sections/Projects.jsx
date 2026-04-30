@@ -6,7 +6,7 @@ import useInView from "../../hooks/useInView";
 import ScrollReveal from "../../hooks/ScrollReveal";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper";
 import Marquee from "../UI/Marquee";
-import { PROJECTS } from "../../constants/Projectsdata";
+import { PROJECTS, ProjectsFullData } from "../../constants/Projectsdata";
 import { IkArrowButton } from "../UI/IkArrowButton";
 import { ClientLogos } from "../../constants/Clients";
 
@@ -18,6 +18,7 @@ import { ClientLogos } from "../../constants/Clients";
 
 // ─── Projects Data ────────────
 import { ProjectsData } from "../../constants/HomeData";
+import InfiniteScroller from "../common/InfiniteScroller";
 
 
 
@@ -36,7 +37,7 @@ const ProjectCard = ({ project, animDelay }) => {
 
     <div className={`transition-transform duration-300 ${project.offset ? OFFSET_CLASS[project.offset] : ""}`}>
       <Link
-        to={project.href}
+        to={`/projectDetails/${project.id}`}
         className="block relative overflow-hidden rounded-lg group aspect-4/3"
       >
         {/* ── Project image ──
@@ -44,7 +45,7 @@ const ProjectCard = ({ project, animDelay }) => {
             Also scales slightly on hover.
         */}
         <img
-          src={project.image}
+          src={project.thumbnailImage}
           alt={project.name}
           className="
             w-full h-full object-cover
@@ -101,9 +102,9 @@ const ProjectsSection = () => (
       <div className="mx-auto grid justify-center items-center">
         <h3 className="text-text-primary font-semibold text-center text-2xl my-6">{ProjectsData.topHead}</h3>
 
-        <div className="mb-20 overflow-hidden">
+        <div className="mb-20 overflow-hidden bg-blend-overlay">
           {/* Marquee animation */}
-          <Marquee
+          {/* <Marquee
             axis="x"
             speed={5}
             gap="3rem"
@@ -117,7 +118,8 @@ const ProjectsSection = () => (
             ))}
             overlayColor="#0a0a0a"   // ← match the page background
             overlayWidth="8rem"
-          />
+          /> */}
+          <InfiniteScroller dataArray={ClientLogos.map((logo) => logo.logo)} />
         </div>
       </div>
 
@@ -159,7 +161,7 @@ const ProjectsSection = () => (
         gap-5
       */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PROJECTS.map((project, idx) => (
+        {ProjectsFullData.slice(0, 6).map((project, idx) => (
           <ScrollReveal key={idx}>
             <ProjectCard
               key={project.id}

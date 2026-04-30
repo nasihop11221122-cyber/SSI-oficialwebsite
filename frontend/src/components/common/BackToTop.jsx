@@ -18,19 +18,20 @@ export const BackToTop = () => {
     };
 
     return (
-        <button
-            onClick={scrollToTop}
-            className="
-        fixed bottom-10 right-10 z-40
-        w-12 h-12 rounded-lg
-        border border-white/50
-        grid place-items-center
-        bg-primary text-white
-        transition-all duration-300
-        hover:border-secondary
-      "
-        >
-            <ChevronsUp size={20} />
-        </button>
+    //     <button
+    //         onClick={scrollToTop}
+    //         className="
+    //     fixed bottom-10 right-10 z-40
+    //     w-12 h-12 rounded-lg
+    //     border border-white/50
+    //     grid place-items-center
+    //     bg-primary text-white
+    //     transition-all duration-300
+    //     hover:border-secondary
+    //   "
+    //     >
+    //         <ChevronsUp size={20} />
+    //     </button>
+    <></>
     );
 };

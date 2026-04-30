@@ -1,240 +1,375 @@
+
+import { Link } from "react-router-dom";
 import React, { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
-import {
-    Code,
-    Layout,
-    Video,
-    ShieldCheck,
-    Sparkles,
-    Database,
-    Terminal,
-    ArrowUpRight,
-} from "lucide-react";
-import { IkArrowButton } from '../UI/IkArrowButton'
+import { blenderSvg, premierProSvg, reactSvg, shopifySvg } from "../../constants/icons";
 
-// ─── CSS Variables & Modern Keyframes ──────────────
-const STYLES = `
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  
-  .marquee-content {
-    display: flex;
-    width: max-content;
-    animation: marquee 60s linear infinite;
-  }
-
-`;
-
-// ─── Combined Marquee Data ───────────────────────────────────────────────────
-const COMBINED_ITEMS = [
-    { label: "Web Development", Icon: Code },
-    { label: "UI/UX Design", Icon: Layout },
-    { label: "Video Editing", Icon: Video },
-    { label: "Cybersecurity", Icon: ShieldCheck },
-    { label: "Digital Marketing", Icon: Sparkles },
-    { label: "React.js", Icon: Database },
-    { label: "C++ Language", Icon: Terminal },
-    { label: "App Dev", Icon: Code },
-    { label: "Graphic Design", Icon: Layout },
-    { label: "3D Modeling", Icon: Sparkles },
+const MARQUEE_ITEMS = [
+    { label: "Web Development", icon: "💻" },
+    { label: "UI/UX Design", icon: "🎨" },
+    { label: "Video Editing", icon: "🎬" },
+    { label: "Cybersecurity", icon: "🛡️" },
+    { label: "Digital Marketing", icon: "✨" },
+    { label: "React.js", icon: "⚛️" },
+    { label: "C++ Language", icon: "⌨️" },
+    { label: "App Development", icon: "📱" },
+    { label: "Graphic Design", icon: "🖌️" },
+    { label: "3D Modeling", icon: "🧊" },
 ];
 
-// ─── Optimized Particle Background ────────────────────────────────────────────
+const FLOAT_ICONS = [
+    {
+        id: "blender",
+        side: "left",
+        top: "12%",
+        offset: "10%",
+        rotation: -6,
+        bobDuration: "4s",
+        delay: 0.3,
+        svg:blenderSvg,
+    },
+    {
+        id: "code",
+        side: "left",
+        top: "58%",
+        offset: "12%",
+        rotation: 8,
+        bobDuration: "5s",
+        delay: 0.6,
+        svg: reactSvg,
+    },
+    {
+        id: "premier Pro",
+        side: "right",
+        top: "12%",
+        offset: "10%",
+        rotation: 7,
+        bobDuration: "4.5s",
+        delay: 0.5,
+        svg: premierProSvg,
+    },
+    {
+        id: "shopify",
+        side: "right",
+        top: "58%",
+        offset: "12%",
+        rotation: -5,
+        bobDuration: "3.8s",
+        delay: 0.8,
+        svg: shopifySvg,
+    },
+];
+
+// ─── Particle canvas ──────────────────────────────────────────────────────────
 const ParticleBackground = () => {
     const canvasRef = useRef(null);
+
     useEffect(() => {
         const canvas = canvasRef.current;
         const ctx = canvas.getContext("2d");
         let particles = [];
-        let animationFrameId;
+        let rafId;
+
         const resize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
         };
+
         class Particle {
-            constructor() {
+            constructor() { this.reset(); }
+            reset() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.5;
-                this.speedX = Math.random() * 0.4 - 0.2;
-                this.speedY = Math.random() * 0.4 - 0.2;
-                this.opacity = Math.random() * 0.5 + 0.1;
+                this.size = Math.random() * 1.5 + 0.4;
+                this.vx = Math.random() * 0.35 - 0.175;
+                this.vy = Math.random() * 0.35 - 0.175;
+                this.opacity = Math.random() * 0.4 + 0.1;
             }
             update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
             }
             draw() {
-                ctx.fillStyle = `rgba(150, 150, 150, ${this.opacity})`;
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = "#9ca3af";
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
+
         const init = () => {
             resize();
             particles = [];
-            const particleCount = Math.min(window.innerWidth / 15, 80);
-            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            const count = Math.min(Math.floor(canvas.width / 14), 90);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
         };
+
         const animate = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p) => { p.update(); p.draw(); });
-            animationFrameId = requestAnimationFrame(animate);
+            ctx.globalAlpha = 1;
+            particles.forEach(p => { p.update(); p.draw(); });
+            rafId = requestAnimationFrame(animate);
         };
-        window.addEventListener("resize", init);
+
+        const ro = new ResizeObserver(init);
+        ro.observe(canvas);
         init();
         animate();
-        return () => {
-            window.removeEventListener("resize", init);
-            cancelAnimationFrame(animationFrameId);
-        };
+
+        return () => { ro.disconnect(); cancelAnimationFrame(rafId); };
     }, []);
-    return <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-60" />;
-};
-
-// ─── Modern MarqueeTag ────────────────────────────────────────────────────────
-const MarqueeTag = ({ label, Icon }) => (
-    <div
-        className="
-      inline-flex items-center gap-3 md:gap-5
-      px-5 py-2.5 md:px-8 md:py-4 mx-3 md:mx-6 rounded-full
-      bg-white/40 backdrop-blur-md shadow-sm
-      text-text-muted text-xs md:text-lg font-semibold tracking-wide uppercase
-      cursor-default whitespace-nowrap
-      transition-all duration-400 ease-out
-      hover:-translate-y-1 hover:shadow-lg
-      hover:text-text-dark hover:bg-white/90
-      group
-    "
-    >
-        <Icon
-            strokeWidth={2.2}
-            className="w-4 h-4 md:w-7 md:h-7 text-text-label group-hover:text-text-dark transition-colors duration-400 shrink-0"
-        />
-        {label}
-    </div>
-);
-
-// ─── useTyping Hook ───────────────────────────────────────────────────────────
-const useTyping = (text, speed = 80) => {
-    const [displayed, setDisplayed] = useState("");
-    useEffect(() => {
-        let i = 0;
-        const interval = setInterval(() => {
-            setDisplayed(text.slice(0, i + 1));
-            i++;
-            if (i === text.length) clearInterval(interval);
-        }, speed);
-        return () => clearInterval(interval);
-    }, [text, speed]);
-    return displayed;
-};
-
-// ─── Framer Motion Variants ───────────────────────────────────────────────────
-const container = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
-};
-const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { type: "spring", stiffness: 80, damping: 20 },
-    },
-};
-
-// ─── HeroSection Component ────────────────────────────────────────────────────
-const HeroSection = () => {
-    const typedText = useTyping("Institute Bannu.", 80);
 
     return (
-        <>
-            <style dangerouslySetInnerHTML={{ __html: STYLES }} />
+        <canvas
+            ref={canvasRef}
+            className="absolute inset-0 w-full h-full pointer-events-none opacity-55 z-0"
+        />
+    );
+};
 
-            <section className="relative min-h-screen w-full bg-bg-light flex flex-col overflow-hidden selection:bg-text-primary selection:text-white">
+const FloatIcon = ({ icon }) => {
+    const [phase, setPhase] = useState("hidden");
+    const [isLg, setIsLg] = useState(() => window.innerWidth >= 1024);
 
-                {/* ── Background Particles ── */}
-                <ParticleBackground />
+    useEffect(() => {
+        const handleResize = () => setIsLg(window.innerWidth >= 1024);
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
-                {/* ── Navbar spacer ── */}
-                <div className="h-16 md:h-24 shrink-0" />
+    useEffect(() => {
+        const t1 = setTimeout(() => setPhase("sliding"), icon.delay * 1000 + 600);
+        const t2 = setTimeout(() => setPhase("bobbing"), icon.delay * 1000 + 600 + 750);
+        return () => { clearTimeout(t1); clearTimeout(t2); };
+    }, [icon.delay]);
 
-                {/* ── Hero Content ── */}
-                <div className="relative z-10 flex-1 flex items-center justify-center px-5 sm:px-8 py-12">
-                    <motion.div
-                        className="flex flex-col items-center text-center w-full max-w-4xl mx-auto"
-                        variants={container}
-                        initial="hidden"
-                        animate="visible"
+    if (!isLg) return null;
+
+    const posStyle = icon.side === "left"
+        ? { top: icon.top, left: icon.offset }
+        : { top: icon.top, right: icon.offset };
+
+    // Auto-detect: push it exactly one full icon width (56px = w-14) beyond the screen edge
+    const slideFrom = icon.side === "left"
+        ? `calc(-${icon.offset} - 56px)`
+        : `calc(${icon.offset} + 56px)`;
+
+    const getTransform = () => {
+        if (phase === "hidden") return `translateX(${slideFrom}) rotate(${icon.rotation}deg)`;
+        if (phase === "sliding") return `translateX(0px) rotate(${icon.rotation}deg)`;
+        return undefined;
+    };
+
+    return (
+        <div
+            className="absolute flex items-center justify-center w-20 h-20 rounded-2xl 
+         bg-white/75 border border-black/[0.07] backdrop-blur-lg p-2
+            "
+            style={{
+                ...posStyle,
+                transform: phase !== "bobbing" ? getTransform() : undefined,
+                transition: phase === "sliding" ? "transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)" : "none",
+                animation: phase === "bobbing" ? `floatBob ${icon.bobDuration} ease-in-out infinite` : "none",
+                "--rot": `${icon.rotation}deg`,
+                zIndex: 4,
+
+            }}
+        >
+            {/* bg-white/75 border border-black/[0.07] backdrop-blur-lg */}
+            <img src={icon.svg} />
+        </div>
+    );
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ─── Infinite Marquee ─────────────────────────────────────────────────────────
+const InfiniteMarquee = ({ items, speed = 40 }) => {
+    const tripled = [...items, ...items, ...items];
+
+    return (
+        <div className="relative w-full overflow-hidden py-4">
+            {/* fade left */}
+            <div
+                className="absolute left-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
+                style={{ background: "linear-gradient(to right, #eff6ff, transparent)" }}
+            />
+            {/* fade right */}
+            <div
+                className="absolute right-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
+                style={{ background: "linear-gradient(to left, #eff6ff, transparent)" }}
+            />
+
+            <div
+                className="flex w-max"
+                style={{ animation: `marqueeRTL ${speed}s linear infinite` }}
+            >
+                {tripled.map((item, i) => (
+                    <div
+                        key={i}
+                        className="inline-flex items-center gap-2 px-5 py-2 mx-2 rounded-full border border-black/[0.07] backdrop-blur-md text-xs font-semibold tracking-widest uppercase whitespace-nowrap cursor-default transition-all duration-300 hover:-translate-y-1 bg-white/55 text-gray-500 hover:bg-white hover:text-gray-900"
                     >
-                        <motion.div variants={fadeUp} className="mb-6 sm:mb-8">
-                            <span className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/50 backdrop-blur-sm border border-border-dark/60 shadow-sm text-text-label text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
-                                <span className="relative flex h-2 w-2 shrink-0">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-text-primary opacity-40" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-text-primary" />
-                                </span>
-                                Admissions 2026 Open
-                            </span>
-                        </motion.div>
-
-                        <motion.h1
-                            variants={fadeUp}
-                            className="text-text-dark font-bold leading-[1.1] tracking-tight mb-5 sm:mb-7 text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[86px]"
-                        >
-                            Syed Software
-                            <br />
-                            <span className="text-text-dark relative">
-                                {typedText}
-                                <span className="absolute -bottom-2 left-0 w-full h-[30%] bg-gradient-to-r from-transparent via-text-primary/10 to-transparent blur-md -z-10" />
-                            </span>
-                            <span className="inline-block align-baseline ml-1 w-[2px] sm:w-[4px] bg-text-primary animate-pulse" style={{ height: "0.8em" }} />
-                        </motion.h1>
-
-                        <motion.p
-                            variants={fadeUp}
-                            className="text-text-muted text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed tracking-wide max-w-xs sm:max-w-md md:max-w-2xl mb-10 sm:mb-12"
-                        >
-                            Master the future of technology. Hands-on training designed
-                            to build global careers directly from <span className="text-text-dark font-semibold">Bannu</span>.
-                        </motion.p>
-
-                        <motion.div variants={fadeUp}>
-                            <IkArrowButton label='Explore Courses' color="white" />
-                        </motion.div>
-                    </motion.div>
-                </div>
-
-                {/* ── Single Line Marquee Section with Overlays ── */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.2, duration: 1 }}
-                    className="relative z-10 w-full py-12 md:py-20"
-                >
-                    {/* Glass Gradient Overlays */}
-                    <div className="absolute inset-y-0 left-0 w-24 md:w-64 z-20 pointer-events-none bg-gradient-to-r from-bg-light via-bg-light/80 to-transparent" />
-                    <div className="absolute inset-y-0 right-0 w-24 md:w-64 z-20 pointer-events-none bg-gradient-to-l from-bg-light via-bg-light/80 to-transparent" />
-
-                    <div className="flex overflow-hidden">
-                        <div className="marquee-content">
-                            {[...COMBINED_ITEMS, ...COMBINED_ITEMS, ...COMBINED_ITEMS].map((item, i) => (
-                                <MarqueeTag key={i} label={item.label} Icon={item.Icon} />
-                            ))}
-                        </div>
+                        <span className="text-sm">{item.icon}</span>
+                        {item.label}
                     </div>
-                </motion.div>
+                ))}
+            </div>
+        </div>
+    );
+};
 
-            </section>
-        </>
+// ─── HeroSection ──────────────────────────────────────────────────────────────
+const HeroSection = () => {
+    const [bodyVisible, setBodyVisible] = useState(false);
+
+    useEffect(() => {
+        const t = setTimeout(() => setBodyVisible(true), 200);
+        return () => clearTimeout(t);
+    }, []);
+
+    return (
+        <section className="relative h-screen w-full flex flex-col pb-36 mt-14   overflow-hidden">
+
+            <style>{`
+        @keyframes marqueeRTL {
+          from { transform: translateX(-33.333%); }
+          to   { transform: translateX(0); }
+        }
+        @keyframes floatBob {
+          0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+          50%       { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+        }
+        @keyframes pingAnim {
+          0%   { transform: scale(1); opacity: 0.4; }
+          100% { transform: scale(2.4); opacity: 0; }
+        }
+      `}</style>
+
+            <ParticleBackground />
+
+            {/* Floating icons */}
+            <div className="absolute inset-0 z-20 pointer-events-none">
+                {FLOAT_ICONS.map((icon, idx) => (
+                    <FloatIcon
+                        key={idx}
+                        icon={icon}
+                    />
+                ))}
+            </div>
+
+            {/* Main content */}
+            <div
+                className="flex-1 flex items-center justify-center relative z-10 px-6 pt-0 transition-all duration-[800ms] ease-[ease]"
+                style={{
+                    opacity: bodyVisible ? 1 : 0,
+                    transform: bodyVisible ? "translateY(0)" : "translateY(24px)",
+                }}
+            >
+                <div className="relative flex flex-col items-center text-center w-full ">
+
+                    {/* Background decorative layer — masked, separate from content */}
+                    <div
+                        className="absolute inset-0 rounded-3xl pointer-events-none backdrop-blur-xl border border-blue-200/30"
+                        style={{
+                            background: "rgba(219, 234, 254, 0.35)",
+                            maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+                            WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+                            zIndex: 0,
+                        }}
+                    />
+
+                    {/* Content */}
+                    <div className="relative z-10 px-10 py-10 flex flex-col items-center">
+
+                        {/* Badge */}
+                        <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full text-indigo-600 text-[0.68rem] font-bold tracking-[0.18em] uppercase border border-indigo-200/50 bg-white/60 backdrop-blur-md">
+                            <span className="relative inline-block w-2 h-2">
+                                <span
+                                    className="absolute inset-0 rounded-full bg-indigo-500 opacity-40"
+                                    style={{ animation: "pingAnim 1.5s ease-in-out infinite" }}
+                                />
+                                <span className="absolute inset-0 rounded-full bg-indigo-500" />
+                            </span>
+                            Admissions {new Date().getFullYear()} Open
+                        </div>
+
+                        {/* Heading */}
+                        {/* font-size uses clamp() which has no Tailwind equivalent — stays inline */}
+                        <h1
+                            className="font-bold leading-tight tracking-tight text-gray-700 mb-4"
+                            style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", letterSpacing: "-0.025em" }}
+                        >
+                            <span
+                                className="block"
+                                style={{
+                                    background: "linear-gradient(to right, #404040 25%, #0e7490 100%)",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent",
+                                    backgroundClip: "text",
+                                }}
+                            >
+                                Learn In Demand Tech Skills And
+                            </span>
+                            <span
+                                className="block"
+                                style={{
+                                    background: "linear-gradient(to right, #404040 25%, #0e7490 100%)",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent",
+                                    backgroundClip: "text",
+                                }}
+                            >
+                                Start Your IT Career In SSI Bannu.
+                            </span>
+                        </h1>
+
+                        {/* Subtitle */}
+                        {/* font-size uses clamp() — stays inline */}
+                        <p
+                            className="leading-relaxed max-w-2xl mb-8 text-[#404040]"
+                            style={{ fontSize: "clamp(0.88rem, 2vw, 1.05rem)" }}
+                        >
+                            Join top-tier courses in coding, design and modern tech. Build real-world projects,
+                            master in-demand skills, and get ready for high-paying remote jobs and freelancing
+                            — all from <strong className="text-gray-900 font-semibold">Bannu</strong>.
+                        </p>
+
+                        {/* Buttons */}
+                        <div className="flex gap-3 flex-wrap justify-center">
+                            <button className="bg-gray-900 text-white px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-85 border-none">
+                                Enroll Now
+                            </button>
+                            <Link to="/courses">
+                                <button className="bg-transparent text-gray-900 px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-all duration-200 hover:bg-gray-900 hover:text-white border-[1.5px] border-gray-900">
+                                    View Courses
+                                </button>
+                            </Link>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {/* Marquee */}
+            <div className="relative z-10 pb-3">
+                <InfiniteMarquee items={MARQUEE_ITEMS} speed={40} />
+            </div>
+
+        </section>
     );
 };
 
