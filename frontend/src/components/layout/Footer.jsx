@@ -168,8 +168,8 @@ const Footer = () => (
                 <ul className="flex flex-col gap-3">
                   {col.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        to={link.href}
+                      <a
+                        href={link.href}
                         className="
                       text-text-muted
                       transition-colors duration-200 font-thin
@@ -177,7 +177,7 @@ const Footer = () => (
                     "
                       >
                         {link.label}
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -186,7 +186,7 @@ const Footer = () => (
             ))}
           </div>
 
-          {/* NEWSLETTER + SOCIAL (MOVE BELOW NAV ON MOBILE) */}
+          {/* NEWSLETTER + SOCIAL */}
           <div className="
             order-3
             md:order-2
@@ -194,7 +194,7 @@ const Footer = () => (
           ">
 
             {/* Newsletter form */}
-            <NewsletterForm />
+            {/* <NewsletterForm /> */}
 
             {/* Social icons row */}
             <div className="flex items-center">
@@ -222,7 +222,7 @@ const Footer = () => (
             {FooterLists.copyright.text}
           </p>
 
-          {/* Attribution + Back to top */}
+          {/* Attributions*/}
           <div className="flex items-center gap-4 flex-wrap justify-center md:justify-end">
 
             {/* Attribution links */}
@@ -237,13 +237,15 @@ const Footer = () => (
                 Hasnain & Saud
               </a>
               <span className="text-text-label">|</span>
-              <Link
+
+              {/* <Link
                 to="/licenses"
                 className="text-text-primary hover:text-text-muted transition-colors duration-200"
               >
                 License
-              </Link>
-              <span className="text-text-label">|</span>
+              </Link> */}
+              {/* <span className="text-text-label">|</span> */}
+
               <span>Power by</span>
               <a
                 href="https://ssibannu.com/"

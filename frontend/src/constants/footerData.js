@@ -6,29 +6,31 @@ export const NAV_COLUMNS = [
         links: [
             { label: "Home", href: "/" },
             { label: "About us", href: "/about" },
-            { label: "Blogs", href: "/blogs" },
+            // { label: "Blogs", href: "/blogs" },
             { label: "Projects", href: "/projects" },
             { label: "Services", href: "/services" },
         ],
     },
+
     {
-        heading: "Company",
+        heading: "Institute",
         links: [
-            { label: "Team", href: "/team" },
-            { label: "Careers", href: "/career" },
             { label: "Contact", href: "/contact" },
-            { label: "404", href: "/404" },
+            { label: "Team", href: "#team" },
+            { label: "Careers", href: "/careers" },
+            { label: "Verify Certificate", href: "/certificate" },
         ],
     },
-    {
-        heading: "Resources",
-        links: [
-            { label: "Style Guide", href: "/style-guide" },
-            { label: "Licenses", href: "/licenses" },
-            { label: "Changelog", href: "/changelog" },
-            { label: "401", href: "/401" },
-        ],
-    },
+
+    // {
+    //     heading: "Resources",
+    //     links: [
+    //         { label: "Style Guide", href: "/style-guide" },
+    //         { label: "Licenses", href: "/licenses" },
+    //         { label: "Changelog", href: "/changelog" },
+    //         { label: "401", href: "/401" },
+    //     ],
+    // },
 ];
 
 

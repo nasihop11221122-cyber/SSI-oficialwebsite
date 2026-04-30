@@ -26,35 +26,41 @@ export const cardsData = [
   },
 ];
 
+
 export const testimonials = [
   {
-    img: "/images/About/about-6.webp",
-    h1: "Our reach grew fast like nothing we ever saw before — donations  are up!",
-    name: "David K - Nonprofit Director",
+    img: "/public/images/About/testim-img.webp",
+    h1: "Our academy admissions increased a lot after working with SSIB. We are getting consistent student inquiries every week.",
+    name: "Usman Khan - IT Academy Owner, Peshawar"
   },
 
   {
-    img: "/images/About/about-7.webp",
-    h1: " Kenzo skyrocketed our user signups. Game-changer.",
-    name: "Alicia M - Startup CEO"
+    img: "/public/images/About/testim-img-1.webp",
+    h1: "Before SSIB, our website had almost no traffic. Now we are getting clients from Islamabad and even outside Pakistan.",
+    name: "Fahad Ali - Software House Owner, Islamabad"
   },
 
   {
-    img: "/images/About/about-8.webp",
-    h1: " We’re fully booked every weekend now.  Thanks, Kenzo!",
-    name: "Carlos J - Restauranteur"
+    img: "/public/images/About/testim-img-2.webp",
+    h1: "Our restaurant bookings improved significantly. Weekends are now fully reserved thanks to better online presence.",
+    name: "Bilal Ahmad - Restaurant Owner, Bannu"
   },
 
   {
-    img: "/images/About/about-9.webp",
-    h1: "Sales doubled in 2 months. Kenzo  knows their stuff.",
-    name: "Jasmine R - Online Store Owner"
+    img: "/public/images/About/testim-img-3.webp",
+    h1: "Ecommerce sales doubled within 2 months. The strategy and design really helped us build trust with customers.",
+    name: "Hassan Raza - Online Store Owner, Rawalpindi"
   },
 
   {
-    img: "/images/About/about-10.webp",
-    h1: " Kenzo transformed our online presence by 200% in just three months!",
-    name: "Michael T - Retail Store Owner"
+    img: "/public/images/About/testim-img-4.webp",
+    h1: "SSIB improved our business visibility in Peshawar market. We are now getting more walk-in clients daily.",
+    name: "Zubair Shah - Real Estate Agent, Peshawar"
+  },
+
+  {
+    img: "/public/images/About/testim-img-5.webp",
+    h1: "Working with SSIB helped us scale internationally. Our leads increased and conversion rate improved noticeably.",
+    name: "Daniel Smith - Marketing Consultant, Dubai"
   }
-
-]
+];

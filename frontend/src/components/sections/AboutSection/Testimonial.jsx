@@ -58,7 +58,7 @@ const Testimonial = () => {
           <div className="h-80 sm:h-96 md:h-104 lg:h-120 w-full sm:w-auto">
             <img
               src={current.img}
-              className="rounded-[40px] w-full sm:w-80 md:w-90 lg:w-100 h-full object-cover shadow-2xl"
+              className="rounded-[40px] w-full sm:w-80 md:w-90 lg:w-100 h-full object-cover shadow-2xl grayscale"
               alt="testimonial"
             />
           </div>

@@ -5,9 +5,9 @@ import ScrollReveal from '../../../hooks/ScrollReveal';
 
 const AboutusComponent = () => {
     const stats = [
-        { value: "84", label: "Integrated with", name: "Web3 platforms" },
-        { value: "78", label: "Integrated with", name: "Webflow" },
-        { value: "92", label: "Integrated with", name: "Framer" },
+        { value: "85", label: "build Real", name: "Projects" },
+        { value: "90", label: "Clients", name: "Satisfaction" },
+        { value: "95", label: "Practical Training", name: "Approach" },
     ];
 
     const headerRef = useRef(null);
@@ -46,9 +46,10 @@ const AboutusComponent = () => {
                 {/* Image */}
                 <ScrollReveal className="mt-6 md:mt-8 lg:mt-12">
                     <img
-                        src="/images/About/about-2.webp"
+                        src="/images/About/about-banner.webp"
                         alt="About us"
-                        className="w-full h-auto object-cover rounded-lg"
+                        className="w-full h-auto object-cover rounded-lg grayscale"
+                        loading='lazy'
                     />
                 </ScrollReveal>
 

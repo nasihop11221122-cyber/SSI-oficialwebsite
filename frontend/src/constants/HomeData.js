@@ -229,20 +229,20 @@ export const PricingData = {
 export const successStoryData = {
     heading: "Success Stories",
     description: "We've delivered 50+ projects that help companies generate real results.",
-    image: "/images/team/test.webp",
+    image: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-1_ziuspi.webp",
     list: [
         {
-            name: "Mr Abdullah",
-            role: "Owner Saiban cafe&gym",
+            name: "Mr Syed Munib",
+            role: "Owner SSIB",
             feedback:
                 "SSIB built a fast, interactive, and visually stunning website.",
         },
         {
-            name: "M Ali",
-            role: "Travel Agency owner",
+            name: "Syed Munib",
+            role: "CEO of SSIB",
             feedback:
                 "SSIB development skills are unmatched! They built a fast, interactive, and visually stunning website",
-            avatar: "/images/team/test.webp",
+            avatar: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-1_ziuspi",
         },
     ],
 };

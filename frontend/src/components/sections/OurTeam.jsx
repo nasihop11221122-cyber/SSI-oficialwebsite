@@ -30,7 +30,7 @@ const TeamSection = () => {
 
     return (
         <section className="w-full bg-bg-dark py-16 lg:py-20 overflow-hidden">
-            <div className="max-w-330 mx-auto p-4">
+            <div className="max-w-330 mx-auto p-4" id='team'>
 
                 {/* ───────────────── HEADER SECTION ───────────────── */}
                 <div className="flex flex-col items-center text-center lg:items-start lg:text-left">

@@ -70,6 +70,7 @@ const SuccessStory = () => (
                         src={successStoryData.image}
                         alt="testimonial-image"
                         className="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
                     />
 
                     {/* Soft White Overlay (Full fade like screenshot) */}

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowBtn } from '../../UI/ArrowBtn';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,6 +8,8 @@ import ScrollReveal from '../../../hooks/ScrollReveal';
 gsap.registerPlugin(ScrollTrigger);
 
 const StoryComponent = () => {
+
+    const navigate = useNavigate();
 
     const sectionRef = useRef(null);
     const leftImg = useRef(null);
@@ -78,6 +81,7 @@ const StoryComponent = () => {
                         {/* Section Button */}
                         <div className="mb-3 sm:mb-4 md:mb-6">
                             <ArrowBtn
+                                onClick={() => navigate('/services')}
                                 label="Our Services"
                                 iconBg="bg-black"
                                 iconColor="text-white"
@@ -103,20 +107,19 @@ const StoryComponent = () => {
                         <div className="flex flex-col gap-5 sm:gap-5 gap-y-5 ">
 
                             <p className="sm:text-base md:text-lg text-gray-500 text-[16px] leading-relaxed tracking-tighter">
-                                Founded with a shared passion for design and technology, our agency began as a small team of creators driven to make intuitive, beautiful, and effective digital experiences. Today, we partner with global brands to build products that empower users and elevate businesses.
+                                SSIB IT Institute was started with a simple goal — to provide practical and skill-based education to students in our region. From a small setup, we have grown into a learning platform where students gain real-world knowledge in web development, graphic design, freelancing, and more.
                             </p>
 
                             <p className="sm:text-base md:text-lg text-gray-500 text-[16px] leading-relaxed tracking-tighter">
-                                Every pixel we craft is rooted in research, empathy, and functionality. Our cross-functional teams merge design thinking with real-world usability to create experiences that people remember — and rely on.
+                                Our focus is not just on theory, but on hands-on practice. Students work on real projects, build their portfolios, and learn how to earn online using modern tools and technologies. We aim to make every student confident and job-ready.
                             </p>
 
-                            <p className="sm:text-base md:text-lg text-gray-500 text-[16px] leading-relaxed tracking-tighter">
-                                We're committed to clarity, creativity, and measurable impact. Recognized for our user-first design approach, we take pride in creating tools that simplify life, spark joy, and grow with users.
-                            </p>
+                            {/* <p className="sm:text-base md:text-lg text-gray-500 text-[16px] leading-relaxed tracking-tighter">
+                                Along with training, we also provide IT services like web development, graphic designing, and app development. Our mission is to support both students and businesses by delivering quality skills and reliable digital solutions.
+                            </p> */}
 
                         </div>
                     </div>
-
                 </div>
             </div>
 
@@ -137,39 +140,21 @@ const StoryComponent = () => {
                 {/* DESKTOP (animated layered version) */}
                 <ScrollReveal className="relative w-full aspect-[16/9]">
 
-                    {/* <img
-                        ref={leftImg}
-                        src="/images/About/about-3.webp"
-                        className="absolute w-80 -left-19 rounded-2xl h-115 top-25"
-                    />
-
-                    <img
-                        ref={centerImg}
-                        src="/images/About/about-5.webp"
-                        className="absolute w-110 rounded-2xl left-68 top-25"
-                    />
-
-                    <img
-                        ref={rightImg}
-                        src="/images/About/about-4.webp"
-                        className="absolute w-150 min-h-160 right-1 rounded-2xl top-25"
-                    /> */}
-
                     <img
                         ref={leftImg}
-                        src="/images/About/about-3.webp"
+                        src="/images/About/about-img-1.webp"
                         className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 left-0"
                     />
 
                     <img
                         ref={centerImg}
-                        src="/images/About/about-5.webp"
+                        src="/images/About/about-img-2.webp"
                         className="absolute w-[38%] h-[90%] object-cover rounded-2xl top-[10%] left-1/2 -translate-x-1/2"
                     />
 
                     <img
                         ref={rightImg}
-                        src="/images/About/about-4.webp"
+                        src="/images/About/about-img-3.webp"
                         className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 right-0"
                     />
 

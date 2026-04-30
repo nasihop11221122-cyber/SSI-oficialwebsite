@@ -6,12 +6,14 @@ import ProjectLayout from '../pages/ProjectLayout'
 import Layout from '../components/layout/layout.jsx'
 import Certificate from '../pages/Certificate.jsx'
 import ProjectDetials from '../pages/ProjectDetials.jsx'
+import ContactPage from '../pages/Contact.jsx'
 
 const ServicesPage = React.lazy(() => import('../pages/ServicesPage'))
 const Projects = React.lazy(() => import('../pages/Projects'))
 const ServiceDetails = React.lazy(() => import('../pages/ServiceDetails'))
 const CoursesPage = React.lazy(() => import('../pages/CoursesPage'))
 const CourseDetails = React.lazy(() => import('../pages/CourseDetails'))
+const Careers = React.lazy(() => import('../pages/Careers'))
 
 
 
@@ -34,6 +36,8 @@ const AppRoutes = () => {
                     <Route path='/courses' element={<CoursesPage />} />
                     <Route path='/courses/:id' element={<CourseDetails />} />
                     <Route path='/certificate' element={<Certificate />} />
+                    <Route path='/careers' element={<Careers />} />
+                    <Route path='/contact' element={<ContactPage />} />
                 </Route>
             </Routes>
 

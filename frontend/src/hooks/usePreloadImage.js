@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const preloadImage = (url) =>
+export const preloadImage = (url) =>
   new Promise(resolve => {
     const img = new Image();
     img.onload  = () => resolve({ url, type: 'image', element: img });
