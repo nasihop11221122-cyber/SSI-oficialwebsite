@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 function Navbar2() {
   const navigate = useNavigate();
 
-  const [activeLink, setActiveLink]= useState("HOME");
+  const [activeLink, setActiveLink] = useState("HOME");
   const [menuOpen, setMenuOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(true);
   const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
@@ -79,7 +79,7 @@ function Navbar2() {
       >
         {/* Avatar */}
         <img
-          src="/images/About/about-2.webp"
+          src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1777612042/ssiLogo_xzv8qq.png"
           alt="Avatar"
           className="rounded-full object-cover border-2 border-white shadow-sm shrink-0"
           style={{
@@ -130,9 +130,8 @@ function Navbar2() {
             className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
           >
             <span
-              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                activeLink === "HOME" ? "text-gray-900" : "text-gray-500"
-              }`}
+              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "HOME" ? "text-gray-900" : "text-gray-500"
+                }`}
             >
               HOME
             </span>
@@ -150,9 +149,8 @@ function Navbar2() {
             className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
           >
             <span
-              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                activeLink === "ABOUT" ? "text-gray-900" : "text-gray-500"
-              }`}
+              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "ABOUT" ? "text-gray-900" : "text-gray-500"
+                }`}
             >
               ABOUT
             </span>
@@ -170,9 +168,8 @@ function Navbar2() {
             className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
           >
             <span
-              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                activeLink === "PROJECTS" ? "text-gray-900" : "text-gray-500"
-              }`}
+              className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "PROJECTS" ? "text-gray-900" : "text-gray-500"
+                }`}
             >
               COURSES
             </span>
@@ -189,9 +186,8 @@ function Navbar2() {
             >
               <span className="text-gray-500">PAGES</span>
               <svg
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  pagesDropdownOpen ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 transition-transform duration-200 ${pagesDropdownOpen ? "rotate-180" : ""
+                  }`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -266,19 +262,16 @@ function Navbar2() {
             className="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-gray-100"
           >
             <span
-              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-y-2" : ""
-              }`}
+              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""
+                }`}
             />
             <span
-              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${
-                menuOpen ? "opacity-0" : ""
-              }`}
+              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${menuOpen ? "opacity-0" : ""
+                }`}
             />
             <span
-              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-2" : ""
-              }`}
+              className={`w-5 h-0.5 bg-gray-800 rounded-full transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""
+                }`}
             />
           </button>
         </div>
@@ -310,11 +303,10 @@ function Navbar2() {
               className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
             >
               <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                  activeLink === "HOME"
+                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "HOME"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
-                }`}
+                  }`}
               >
                 HOME
               </span>
@@ -332,11 +324,10 @@ function Navbar2() {
               className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
             >
               <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                  activeLink === "ABOUT"
+                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "ABOUT"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
-                }`}
+                  }`}
               >
                 ABOUT
               </span>
@@ -354,11 +345,10 @@ function Navbar2() {
               className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
             >
               <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                  activeLink === "PROJECTS"
+                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "PROJECTS"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
-                }`}
+                  }`}
               >
                 PROJECTS
               </span>
@@ -376,11 +366,10 @@ function Navbar2() {
               className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
             >
               <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${
-                  activeLink === "TESTIMONIALS"
+                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "TESTIMONIALS"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
-                }`}
+                  }`}
               >
                 TESTIMONIALS
               </span>

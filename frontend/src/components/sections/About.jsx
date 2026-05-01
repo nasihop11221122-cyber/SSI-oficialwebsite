@@ -13,6 +13,7 @@ import { AboutData } from '../../constants/HomeData';
 import { ClientLogos } from '../../constants/Clients.js'
 import InfiniteScroller from '../common/InfiniteScroller.jsx';
 import { useNavigate } from 'react-router-dom';
+import Marquee from '../UI/Marquee.jsx';
 
 
 //header scrollable text lines...
@@ -268,11 +269,19 @@ const About = () => {
                   <div className="flex items-center mt-auto overflow-hidden relative">
                     <div className="w-full opacity-70 hover:opacity-100 transition duration-300">
 
-                      <InfiniteScroller
+                      {/* <InfiniteScroller
                         dataArray={logoUrls}
                         speed={60}
                         gap={40}
                         imgHeight={50}
+                      /> */}
+
+                      <Marquee
+                        items={logoUrls.map((url) => ({
+                          icon: <img src={url} alt="logo" className="w-6 h-6" />,
+                          label: "",
+                        }))}
+                        speed={60}
                       />
 
                     </div>

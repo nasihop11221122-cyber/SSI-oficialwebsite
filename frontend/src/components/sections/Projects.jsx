@@ -170,18 +170,27 @@ const ProjectsSection = () => (
         <h3 className="text-text-primary font-semibold text-center text-2xl my-6">{ProjectsData.topHead}</h3>
 
         <div className="mb-20 overflow-hidden bg-blend-overlay">
-          <div className="flex items-center mt-auto overflow-hidden relative">
-                    <div className="w-full opacity-70 hover:opacity-100 transition duration-300">
+          <div className="flex items-center justify-center mt-auto overflow-hidden relative">
+            <div className=" overflow-x-hidden opacity-70 hover:opacity-100 transition duration-300">
 
-                      <InfiniteScroller
+              {/* <InfiniteScroller
                         dataArray={logoUrls}
                         speed={60}
                         gap={40}
                         imgHeight={50}
-                      />
+                      /> */}
+              <Marquee
+                items={logoUrls.map((url) => ({
+                  icon: <img src={url} alt="logo" className="w-8 h-8" />,
+                  label: "",
+                }))}
+                speed={80}
+              />
 
-                    </div>
-                  </div>
+
+
+            </div>
+          </div>
 
         </div>
       </div>
