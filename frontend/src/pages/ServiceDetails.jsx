@@ -18,6 +18,7 @@ import {
     getServiceById,
     getServiceBenefits,
     getServiceBodyContent,
+    SSI_SERVICES,
 } from "../constants/servicesPageData.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -336,45 +337,127 @@ const NotFound = () => (
 // Reads :slug from URL → looks up service → renders all sections.
 // If slug is invalid → renders NotFound.
 // ─────────────────────────────────────────────────────────────────────────────
+// const ServiceDetails = () => {
+//     const { id } = useParams();
+//     const service = getServiceById(id);
+//     const benefits = getServiceBenefits();
+//     const body = getServiceBodyContent();
+
+//     console.log("The console from service detials, ", service)
+//     // Unknown id — 404-style fallback
+//     if (!service) return <NotFound />;
+
+//     return (
+//         <main>
+
+//             {/* 1. Hero — title + subtitle */}
+//             <DetailHero
+//                 title={service.title}
+//                 subtitle={service.subtitle}
+//             />
+
+//             {/* 2. Two hero images */}
+//             <HeroImages images={service.heroImages} />
+
+//             {/* 3. About + Benefits (two-column) */}
+//             <AboutSection content={body} benefits={benefits} />
+
+//             {/* 4. Tuning in section */}
+//             <TuningSection content={body} />
+
+//             {/* 5. Full-width rich image */}
+//             <RichImage src={service.richImage} />
+
+//             {/* 6. Why you should section */}
+//             <WhySection content={body} />
+
+//             {/* 7. CTA */}
+//             <CTASection />
+
+//         </main>
+//     );
+// };
+
+
+
 const ServiceDetails = () => {
     const { id } = useParams();
-    const service = getServiceById(id);
-    const benefits = getServiceBenefits();
-    const body = getServiceBodyContent();
 
-    console.log("The console from service detials, ", service)
-    // Unknown id — 404-style fallback
+    // ── Find matching subcategory + its parent category ──
+    let service = null;
+    let parentCategory = null;
+
+    for (const category of SSI_SERVICES) {
+        const matched = category.subCategories.find(sub => sub.id === id);
+        if (matched) {
+            service = matched;
+            parentCategory = category;
+            break;
+        }
+    }
+
     if (!service) return <NotFound />;
+
+    // ── Map data to what each section expects ──
+
+    // HeroImages expects: images[]
+    const heroImages = service.images.filter(Boolean); // removes empty strings
+
+    // AboutSection expects: content{} + benefits[]
+    const aboutContent = {
+        aboutHeading: ["About", "This Service"],      // SecHeading accepts array
+        aboutParagraph1: service.about,
+        aboutParagraph2: service.description,
+    };
+
+    const benefits = service.benefits.map(b => ({
+        title: b.title,
+        body: b.caption,
+    }));
+
+    // TuningSection expects: content{ tuningHeading, tuningParagraph1, tuningParagraph2 }
+    const tuningContent = {
+        tuningHeading: `${parentCategory.title} — ${service.title}`,
+        tuningParagraph1: service.description,
+        tuningParagraph2: service.about,
+    };
+
+    // RichImage expects: src
+    const richImageSrc = service.images.find(Boolean) ?? parentCategory.thumbnail;
+
+    // WhySection expects: content{ whyHeading, whyParagraph1, whyParagraph2, whyParagraph3 }
+    // whyTake is one paragraph — we split it into sentences for the 3 slots
+    const whySentences = service.whyTake.split(/(?<=\.)\s+/);
+    const third = Math.ceil(whySentences.length / 3);
+    const whyContent = {
+        whyHeading: "Why Choose This Service?",
+        whyParagraph1: whySentences.slice(0, third).join(" "),
+        whyParagraph2: whySentences.slice(third, third * 2).join(" "),
+        whyParagraph3: whySentences.slice(third * 2).join(" "),
+    };
 
     return (
         <main>
-
-            {/* 1. Hero — title + subtitle */}
             <DetailHero
                 title={service.title}
                 subtitle={service.subtitle}
             />
 
-            {/* 2. Two hero images */}
-            <HeroImages images={service.heroImages} />
+            <HeroImages images={heroImages} />
 
-            {/* 3. About + Benefits (two-column) */}
-            <AboutSection content={body} benefits={benefits} />
+            <AboutSection content={aboutContent} benefits={benefits} />
 
-            {/* 4. Tuning in section */}
-            <TuningSection content={body} />
+            <TuningSection content={tuningContent} />
 
-            {/* 5. Full-width rich image */}
-            <RichImage src={service.richImage} />
+            <RichImage src={richImageSrc} />
 
-            {/* 6. Why you should section */}
-            <WhySection content={body} />
+            <WhySection content={whyContent} />
 
-            {/* 7. CTA */}
             <CTASection />
-
         </main>
     );
 };
+
+
 
 export default React.memo(ServiceDetails);
