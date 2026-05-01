@@ -27,21 +27,23 @@ const CTASection = () => (
                             {CTAData.description}
                         </p>
 
-                        <ArrowBtn
-                            label={CTAData.button.label}
-                            onClick={() => { }}
-                            btnBg="bg-secondary"
-                            iconBg="bg-primary"
-                            border="group-hover:border-border-light"
-                            iconColor="text-text-primary"
-                            padding="px-2.5 py-2.5"
-                            textColor="text-text-secondary font-medium"
-                            hoverBtnBg="hover:bg-black"
-                            hoverIconBg="group-hover:bg-secondary"
-                            hoverIconColor="group-hover:text-text-dark"
-                            hoverTextColor="group-hover:text-text-primary"
-                        />
+                        <Link to="/contact">
+                            <ArrowBtn
+                                label={CTAData.button.label}
+                                onClick={() => { }}
+                                btnBg="bg-secondary"
+                                iconBg="bg-primary"
+                                border="group-hover:border-border-light"
+                                iconColor="text-text-primary"
+                                padding="px-2.5 py-2.5"
+                                textColor="text-text-secondary font-medium"
+                                hoverBtnBg="hover:bg-black"
+                                hoverIconBg="group-hover:bg-secondary"
+                                hoverIconColor="group-hover:text-text-dark"
+                                hoverTextColor="group-hover:text-text-primary"
+                            />
 
+                        </Link>
                         {/* <IkArrowButton label={"Book a call now"} color="white" arrowSide="right" /> */}
                     </div>
 

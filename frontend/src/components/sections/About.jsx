@@ -12,6 +12,7 @@ import { ArrowBtn } from '../UI/ArrowBtn';
 import { AboutData } from '../../constants/HomeData';
 import { ClientLogos } from '../../constants/Clients.js'
 import InfiniteScroller from '../common/InfiniteScroller.jsx';
+import { useNavigate } from 'react-router-dom';
 
 
 //header scrollable text lines...
@@ -19,10 +20,43 @@ const LINES = [`${AboutData.heading}`, `${AboutData.highlight}`];
 
 
 //Marquee logos
-const logos = ClientLogos.map((logo, i) => (
-  <img key={i} src={`/images/clients/${logo}`} alt={`Client ${i + 1}`} className="h-8 sm:h-12 object-contain" />
-));
+// const logos = ClientLogos.map((logo, i) => (
+//   <img key={i} src={`/images/clients/${logo}`} alt={`Client ${i + 1}`} className="h-8 sm:h-12 object-contain" />
+// ));
 
+const logos = [
+  {
+    name: "React",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  },
+  {
+    name: "HTML",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  },
+  {
+    name: "CSS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  },
+  {
+    name: "JavaScript",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  },
+  {
+    name: "Node.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  },
+  {
+    name: "Express",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+  },
+  {
+    name: "MongoDB",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  },
+];
+
+// ✅ convert to simple array (IMPORTANT)
+const logoUrls = logos.map(item => item.logo);
 
 
 const About = () => {
@@ -30,6 +64,8 @@ const About = () => {
   const [letters, setLetters] = useState([]);
   const letterEls = useRef([]);
   const animatedRef = useRef(false);
+
+  const navigate = useNavigate()
 
   // Refs for GSAP animations
   const buttonRef = useRef(null);
@@ -138,6 +174,7 @@ const About = () => {
               hoverBtnBg="hover:bg-white"
               hoverIconBg="group-hover:bg-black"
               hoverTextColor="group-hover:text-black"
+              onClick={() => navigate("/about")}
             />
           </div>
 
@@ -197,7 +234,7 @@ const About = () => {
               <div className="flex flex-col gap-1 overflow-hidden">
                 <div className="bg-white rounded-2xl px-4 py-2 flex justify-between h-22">
                   <span className="text-4xl font-medium text-gray-800 flex items-center gap-0.5">
-                    <AnimatedNumber number={50} />
+                    <AnimatedNumber number={27} />
                     <span className=''>+</span>
                   </span>
                   <span className="text-text-muted text-sm font-mono">01</span>
@@ -227,18 +264,17 @@ const About = () => {
                   <div className="text-right">
                     <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
                   </div>
-                  <div className="flex items-center opacity-60 grayscale mt-auto overflow-hidden relative">
-                    <div
-                      className="marquee-content flex items-center w-max"
-                      style={{ animation: 'marquee 5s linear infinite' }}
-                    >
-                      <InfiniteScroller dataArray={ClientLogos.map((logo) => logo.logo)}/>
 
-                      {/* {[...logos].map((logo, i) => (
-                        <div key={i} className=" inline-block mr-8 text-xl sm:text-4xl text-[#888] font-medium tracking-tight whitespace-nowrap">
-                          <img src={logo.logo} alt={logo.name} className="h-8 sm:h-12 object-contain" />
-                        </div>
-                      ))} */}
+                  <div className="flex items-center mt-auto overflow-hidden relative">
+                    <div className="w-full opacity-70 hover:opacity-100 transition duration-300">
+
+                      <InfiniteScroller
+                        dataArray={logoUrls}
+                        speed={60}
+                        gap={40}
+                        imgHeight={50}
+                      />
+
                     </div>
                   </div>
                 </div>

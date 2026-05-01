@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import React, { useEffect, useState, useRef } from "react";
 import { blenderSvg, premierProSvg, reactSvg, shopifySvg } from "../../constants/icons";
+import { EnrollmentModal } from "../common/EnrollmentModel.jsx";
 
 
 const MARQUEE_ITEMS = [
@@ -26,7 +27,7 @@ const FLOAT_ICONS = [
         rotation: -6,
         bobDuration: "4s",
         delay: 0.3,
-        svg:blenderSvg,
+        svg: blenderSvg,
     },
     {
         id: "code",
@@ -235,6 +236,7 @@ const InfiniteMarquee = ({ items, speed = 40 }) => {
 // ─── HeroSection ──────────────────────────────────────────────────────────────
 const HeroSection = () => {
     const [bodyVisible, setBodyVisible] = useState(false);
+    const [isEnrollModalOpen, setIsEnrollModalOpen] = useState(false);
 
     useEffect(() => {
         const t = setTimeout(() => setBodyVisible(true), 200);
@@ -350,7 +352,10 @@ const HeroSection = () => {
 
                         {/* Buttons */}
                         <div className="flex gap-3 flex-wrap justify-center">
-                            <button className="bg-gray-900 text-white px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-85 border-none">
+                            <button
+                                className="bg-gray-900 text-white px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-85 border-none"
+                                onClick={() => setIsEnrollModalOpen(true)}
+                            >
                                 Enroll Now
                             </button>
                             <Link to="/courses">
@@ -368,6 +373,12 @@ const HeroSection = () => {
             <div className="relative z-10 pb-3">
                 <InfiniteMarquee items={MARQUEE_ITEMS} speed={40} />
             </div>
+
+            <EnrollmentModal
+                isOpen={isEnrollModalOpen}
+                onClose={() => setIsEnrollModalOpen(false)}
+                course={"Enrollment Now"}
+            />
 
         </section>
     );

@@ -6,6 +6,7 @@ import { TeamCard } from '../UI/TeamCard'
 import { TeamData } from "../../constants/HomeData.js";
 import { IkArrowButton } from "../UI/IkArrowButton.jsx";
 import { SliderArrow } from "../common/SliderArrow.jsx";
+import { useNavigate } from "react-router-dom";
 
 
 

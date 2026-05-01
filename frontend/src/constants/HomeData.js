@@ -32,7 +32,7 @@ export const AboutData = {
 
 // PROJECTS SECTION
 export const ProjectsData = {
-    topHead: 'Worked With',
+    topHead: 'Used Technologies',
     heading: "Our works across industries",
     description:
         "Check out our awesome projects that are sure to grab attention.",
@@ -148,8 +148,8 @@ export const TeamData = {
             id: 4,
             name: "M Ibrahim Khan",
             role: "Senior Team Leader",
-            image: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-5_yqiu36.webp",
-            hoverImage: "https://res.cloudinary.com/dzblxtvh9/image/upload/v1776410358/image-5_yqiu36.webp",
+            image: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777549615/2e77f4b5-43de-4f10-b06f-9b20fca3d5ad_0_zyvqpg.webp",
+            hoverImage: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777549615/2e77f4b5-43de-4f10-b06f-9b20fca3d5ad_0_zyvqpg.webp",
         },
         {
             id: 5,

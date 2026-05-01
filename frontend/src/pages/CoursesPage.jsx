@@ -29,8 +29,8 @@ const CATEGORIES = [
 
 // Page-level hero stats
 const STATS = [
-  { value: "9+", label: "Courses Available" },
-  { value: "10k+", label: "Students Enrolled" },
+  { value: "10+", label: "Courses Available" },
+  { value: "849+", label: "Students Enrolled" },
   { value: "100%", label: "Hands-on Training" },
 ];
 
@@ -126,8 +126,8 @@ const CoursesHero = () => (
 //   onSelect       — (category: string) => void
 // ─────────────────────────────────────────────────────────────────────────────
 const FilterBar = ({ categories, activeCategory, onSelect }) => (
-  <div className="bg-bg-main">
-    <div className="max-w-330 mx-auto px-6 lg:px-10">
+  <div className="bg-bg-main grid place-items-center py-6">
+    <div className="mx-auto px-6 lg:px-10">
 
       {/*
         overflow-x-auto + scrollbar-hidden = horizontal scroll on mobile
@@ -145,11 +145,12 @@ const FilterBar = ({ categories, activeCategory, onSelect }) => (
               key={cat}
               onClick={() => onSelect(cat)}
               className={`
-                shrink-0 px-4 py-2 rounded-full border text-sm font-medium
-                transition-all duration-250 cursor-pointer
+                relative shrink-0 px-5 py-2.5 rounded-xl text-sm font-medium
+                transition-all duration-300 ease-out cursor-pointer
+                border backdrop-blur-md
                 ${isActive
-                  ? "bg-secondary text-text-dark border-secondary"
-                  : "bg-transparent text-text-muted border-border-dark hover:border-secondary hover:text-text-dark"
+                  ? "bg-black text-white scale-102"
+                  : "bg-transparent text-text-muted border-gray-400 hover:text-text-dark"
                 }
               `}
             >
