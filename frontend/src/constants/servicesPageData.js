@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ─────────────────────────────────────────────────────────────────────────────
 // SSI Services Data
 // Structure:
@@ -34,101 +17,102 @@ export const SSI_SERVICES = [
     thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777013952/My_Tech_Stack_pdtxis.png",
     subCategories: [
 
-      {
-        id: "1-1",
-        title: "Frontend Development",
-        subtitle: "Pixel-perfect, blazing-fast user interfaces.",
-        description: "We build responsive, accessible, and visually refined frontends using React, Next.js, and Tailwind CSS — turning designs into production-ready experiences.",
-        about: "SSI's frontend team specialises in translating Figma designs into living, breathing web interfaces. We focus on performance (Core Web Vitals), accessibility (WCAG 2.1), and maintainability. Every component is built with reusability in mind — your codebase stays clean as your product grows.",
-        images: [
-          "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=500&fit=crop",
-          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
-        ],
-        benefits: [
-          { title: "React & Next.js", caption: "Component-driven architecture with server-side rendering for SEO and speed." },
-          { title: "Responsive by Default", caption: "Every layout works flawlessly from 320px mobile to 4K widescreen." },
-          { title: "Performance Optimised", caption: "Lazy loading, code splitting, and image optimisation baked in from day one." },
-          { title: "Clean Codebase", caption: "Typed with TypeScript, linted, formatted, and documented for your team." },
-        ],
-        whyTake: "Your frontend is the first thing every user sees and interacts with. A slow, broken, or confusing interface loses customers before they ever reach your core value. SSI delivers frontends that load fast, look sharp, and convert — because great UI is not a luxury, it is a business requirement.",
-      },
-
-      {
-        id: "1-2",
-        title: "Backend Development",
-        subtitle: "Robust APIs and server logic that power your product.",
-        description: "From REST APIs to GraphQL, from authentication systems to complex business logic — SSI engineers build backends that are secure, scalable, and well-documented.",
-        about: "SSI's backend engineers design and build the server-side systems that make your product work. We architect databases, write business logic, handle authentication and authorisation, integrate third-party APIs, and ensure your system holds up under real traffic. We work with Node.js, Express, NestJS, and PostgreSQL/MongoDB depending on what your project needs.",
-        images: [
-          "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop",
-          "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=500&fit=crop",
-        ],
-        benefits: [
-          { title: "RESTful & GraphQL APIs", caption: "Well-structured, versioned, and documented APIs your frontend team will love." },
-          { title: "Secure Authentication", caption: "JWT, OAuth2, and role-based access control implemented correctly from the start." },
-          { title: "Database Design", caption: "Optimised schemas for PostgreSQL, MongoDB, or MySQL — normalised and indexed." },
-          { title: "Third-Party Integrations", caption: "Payment gateways, SMS/email services, maps, analytics — all wired in cleanly." },
-        ],
-        whyTake: "A beautiful frontend on top of a fragile backend is a house built on sand. SSI builds the server layer that keeps your product online, secure, and fast — even when your user base grows by 10x overnight. We write code that other engineers are happy to inherit.",
-      },
-
-      {
-        id: "1-3",
-        title: "Full-Stack Web Applications",
-        subtitle: "End-to-end web products, designed and built under one roof.",
-        description: "SSI takes your idea from wireframe to deployed, production-grade full-stack web application — handling frontend, backend, database, and DevOps as a single coordinated team.",
-        about: "Most projects suffer when design, frontend, backend, and deployment are handled by separate vendors who don't communicate. SSI eliminates that friction. Our full-stack team owns the entire delivery — from user interface to server infrastructure — ensuring every layer is designed to work together. We use the MERN/PERN stack and deploy on AWS, Vercel, or your preferred cloud.",
-        images: [
-          "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=500&fit=crop",
-          "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=500&fit=crop",
-        ],
-        benefits: [
-          { title: "Single Accountable Team", caption: "No finger-pointing between vendors — one team owns the entire product." },
-          { title: "Consistent Architecture", caption: "Frontend and backend are designed together, not bolted together after the fact." },
-          { title: "Faster Delivery", caption: "Parallel development across layers with shared context cuts delivery time significantly." },
-          { title: "Production-Ready", caption: "Deployed with CI/CD, environment configs, error monitoring, and documentation." },
-        ],
-        whyTake: "Building a web product is not just writing code — it is coordinating a complex system of moving parts. SSI gives you a single team that speaks the same language across every layer, ships faster, and builds things that actually work in production.",
-      },
-
-      {
-        id: "1-4",
-        title: "E-Commerce Development",
-        subtitle: "Online stores that convert visitors into customers.",
-        description: "Custom e-commerce platforms, Shopify builds, and WooCommerce setups — SSI builds online stores that are fast, secure, and optimised for sales.",
-        about: "SSI builds e-commerce experiences that prioritise conversion at every step. From product catalogue architecture to checkout flow, payment gateway integration, inventory management, and order tracking — we handle the full commerce journey. We work with Shopify, WooCommerce, and fully custom solutions depending on your scale and flexibility needs.",
-        images: [
-          "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
-          "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
-        ],
-        benefits: [
-          { title: "Conversion-Optimised Checkout", caption: "Minimal friction checkout flows that reduce cart abandonment and increase sales." },
-          { title: "Payment Gateway Integration", caption: "Stripe, PayPal, JazzCash, EasyPaisa — all major payment methods configured." },
-          { title: "Inventory & Order Management", caption: "Real-time stock tracking, order status, and admin dashboard built in." },
-          { title: "Mobile Commerce Ready", caption: "Fully responsive and touch-optimised for the majority of shoppers on mobile." },
-        ],
-        whyTake: "Your online store is your most important salesperson — and it works 24/7. SSI builds e-commerce platforms that are not just functional but optimised to sell. Every design decision, every interaction, every loading millisecond is tuned to turn more visitors into paying customers.",
-      },
-
-      {
-        id: "1-5",
-        title: "CMS & Website Development",
-        subtitle: "Content-managed websites your team can update without a developer.",
-        description: "WordPress, Webflow, and headless CMS solutions that give your marketing team full control over content while your engineering team maintains a clean codebase.",
-        about: "SSI builds CMS-powered websites that separate content from code — giving non-technical teams the ability to publish, update, and manage content independently. We work with WordPress (custom themes and plugins), Webflow, Sanity, and Contentful depending on your workflow needs. The result is a website your whole organisation can maintain.",
-        images: [
-          "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=500&fit=crop",
-          "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=500&fit=crop",
-        ],
-        benefits: [
-          { title: "No-Code Content Editing", caption: "Your marketing team publishes and edits pages without touching code." },
-          { title: "Custom Theme Development", caption: "Bespoke WordPress themes — no bloated page builders, no licensing fees." },
-          { title: "SEO Architecture", caption: "Proper heading structure, sitemap, schema markup, and performance built in." },
-          { title: "Ongoing Maintenance", caption: "Plugin updates, security patches, and performance monitoring on retainer." },
-        ],
-        whyTake: "A website your team cannot update is a liability, not an asset. SSI builds CMS solutions where your editors have full control over content and your developers are not bottlenecked by copy changes. Publish faster. Rank higher. Stay in control.",
-      },
+  {
+    id: "1-1",
+    title: "Frontend Development",
+    subtitle: "High-performance interfaces built for real users.",
+    description: "We design and develop modern, responsive user interfaces that deliver smooth, fast, and engaging user experiences across all devices.",
+    about: "At SSIB, our frontend team focuses on building production-ready interfaces that not only look good but perform exceptionally well. We transform designs into scalable web applications using modern frameworks, ensuring speed, accessibility, and long-term maintainability for your product.",
+    images: [
+      "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
     ],
+    benefits: [
+      { title: "Modern UI Development", caption: "Clean, responsive interfaces built with latest technologies." },
+      { title: "Mobile-First Approach", caption: "Optimised for all screen sizes and devices." },
+      { title: "Fast Performance", caption: "Optimised loading speed and smooth interactions." },
+      { title: "Scalable Code", caption: "Structured codebase ready for future growth." },
+    ],
+    whyTake: "Your frontend is the first impression of your business. We ensure it is fast, intuitive, and built to convert visitors into customers.",
+  },
+
+  {
+    id: "1-2",
+    title: "Backend Development",
+    subtitle: "Secure and scalable systems powering your business.",
+    description: "We build reliable backend systems, APIs, and databases that handle your business logic efficiently and securely.",
+    about: "SSIB develops strong backend infrastructures that support your applications at scale. From API development to database management, we ensure your system remains stable, secure, and ready to handle real-world traffic and business operations.",
+    images: [
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=500&fit=crop",
+    ],
+    benefits: [
+      { title: "API Development", caption: "Structured and scalable APIs for seamless integration." },
+      { title: "Secure Systems", caption: "Strong authentication and data protection." },
+      { title: "Database Management", caption: "Optimised and reliable data handling." },
+      { title: "System Integration", caption: "Third-party services integrated smoothly." },
+    ],
+    whyTake: "A strong backend ensures your application runs smoothly. We build systems that are secure, stable, and ready for growth.",
+  },
+
+  {
+    id: "1-3",
+    title: "Full-Stack Development",
+    subtitle: "Complete web solutions from idea to deployment.",
+    description: "We deliver end-to-end web applications, handling everything from frontend design to backend logic and deployment.",
+    about: "SSIB provides full-stack development services where a single expert team manages the entire product lifecycle. This ensures consistency, faster delivery, and a seamless experience across all layers of your application.",
+    images: [
+      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=500&fit=crop",
+    ],
+    benefits: [
+      { title: "End-to-End Development", caption: "From concept to live deployment." },
+      { title: "Unified Team", caption: "Single team handling frontend and backend." },
+      { title: "Faster Delivery", caption: "Efficient development workflow." },
+      { title: "Deployment Ready", caption: "Fully tested and production-ready solutions." },
+    ],
+    whyTake: "We simplify development by providing a complete solution under one roof — saving you time, cost, and coordination effort.",
+  },
+
+  {
+    id: "1-4",
+    title: "E-Commerce Solutions",
+    subtitle: "Online stores designed to drive sales.",
+    description: "We build secure and user-friendly e-commerce platforms that help businesses sell products efficiently online.",
+    about: "SSIB develops e-commerce systems focused on performance and conversion. From product listings to checkout and payment integration, we create a complete online shopping experience tailored to your business needs.",
+    images: [
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
+    ],
+    benefits: [
+      { title: "Secure Payments", caption: "Integration with trusted payment gateways." },
+      { title: "User-Friendly Design", caption: "Simple and smooth shopping experience." },
+      { title: "Order Management", caption: "Track orders and manage inventory easily." },
+      { title: "Mobile Optimised", caption: "Optimised for mobile users." },
+    ],
+    whyTake: "We build e-commerce platforms that not only look good but also increase your sales and customer satisfaction.",
+  },
+
+  {
+    id: "1-5",
+    title: "Website & CMS Development",
+    subtitle: "Easy-to-manage websites for growing businesses.",
+    description: "We create professional websites with CMS solutions that allow you to manage your content without technical skills.",
+    about: "SSIB builds modern websites with content management systems that give you full control over your content. Whether it's a business website or portfolio, we ensure it is easy to update, fast, and SEO-friendly.",
+    images: [
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=500&fit=crop",
+      "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=500&fit=crop",
+    ],
+    benefits: [
+      { title: "Easy Content Management", caption: "Update your website without coding." },
+      { title: "Custom Design", caption: "Professional and unique website layouts." },
+      { title: "SEO Friendly", caption: "Optimised for better search ranking." },
+      { title: "Maintenance Support", caption: "Ongoing updates and support available." },
+    ],
+    whyTake: "We build websites that are easy to manage, visually appealing, and designed to support your business growth.",
+  },
+
+]
   },
 
   // ═══════════════════════════════════════════════════════════════════════════

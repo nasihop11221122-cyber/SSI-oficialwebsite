@@ -13,6 +13,7 @@ import { ArrowLeft } from "lucide-react";
 import { SecHeading } from "../components/UI/Secheading.jsx";
 import CTASection from "../components/sections/Cta.jsx";
 import useInView from "../hooks/useInView";
+import HeroCarousel from "../components/common/Carousel.jsx";
 
 import {
     getServiceById,
@@ -64,7 +65,7 @@ const HeroImages = ({ images }) => {
     const [ref, isInView] = useInView({ threshold: 0.1 });
 
     return (
-        <section className="py-12 lg:py-16">
+        <section className="pt-12 lg:pt-16">
             <div className="max-w-330 mx-auto px-2">
                 <div
                     ref={ref}
@@ -89,6 +90,44 @@ const HeroImages = ({ images }) => {
                         </div>
                     ))}
                 </div>
+            </div>
+        </section>
+    );
+};
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CarouselSection  — wraps HeroCarousel with course images
+// ─────────────────────────────────────────────────────────────────────────────
+const CarouselSection = ({ service }) => {
+    // Build carousel data: one slide per image in course.images[]
+    // title  = category pill, subtitle = course title, href = undefined (no external link)
+    const carouselData = (service.images ?? [])
+        .filter((src) => typeof src === "string" && src.trim() !== "")
+        .map((src) => ({
+            image: src,
+            title: service.category ?? undefined,
+            subtitle: service.title ?? undefined,
+            href: undefined,
+        }));
+
+    // If no images at all, fall back to thumbnail as single slide
+    if (carouselData.length === 0 && service.thumbnail) {
+        carouselData.push({
+            image: service.thumbnail,
+            title: service.category ?? undefined,
+            subtitle: service.title ?? undefined,
+            href: undefined,
+        });
+    }
+
+    if (carouselData.length === 0) return null;
+
+
+    return (
+        <section className="bg-bg-light py-12 lg:py-16">
+            <div className="max-w-330 mx-auto px-6 lg:px-10">
+                <HeroCarousel data={carouselData} />
             </div>
         </section>
     );
@@ -436,6 +475,8 @@ const ServiceDetails = () => {
         whyParagraph3: whySentences.slice(third * 2).join(" "),
     };
 
+
+    
     return (
         <main>
             <DetailHero
@@ -443,7 +484,8 @@ const ServiceDetails = () => {
                 subtitle={service.subtitle}
             />
 
-            <HeroImages images={heroImages} />
+            {/* 2. Carousel — all course.images passed to HeroCarousel */}
+            <CarouselSection service={service} />
 
             <AboutSection content={aboutContent} benefits={benefits} />
 

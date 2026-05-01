@@ -860,30 +860,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ProjectsFullData } from "../constants/Projectsdata";

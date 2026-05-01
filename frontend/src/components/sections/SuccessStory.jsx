@@ -112,7 +112,7 @@ const SuccessStory = () => (
                             </p>
                         </div>
 
-                        {/* BOTTOM */}
+
                         {/* BOTTOM */}
                         <div className="flex flex-col gap-6 mt-6">
 
@@ -120,7 +120,7 @@ const SuccessStory = () => (
                             <div className="flex items-center gap-8">
                                 <div>
                                     <p className="text-5xl font-medium tracking-wide flex items-end gap-0.5">
-                                        <AnimatedNumber steps={45} number={35} />
+                                        <AnimatedNumber steps={45} number={7} />
                                         <span className="text-4xl mb-1">+</span>
                                     </p>
                                     <p className="text-xs text-text-label mt-1">Presence in countries.</p>
@@ -128,7 +128,7 @@ const SuccessStory = () => (
 
                                 <div>
                                     <p className="text-5xl font-medium tracking-wide flex items-end gap-0.5">
-                                        <AnimatedNumber steps={45} number={20} />
+                                        <AnimatedNumber steps={45} number={12} />
                                         <span className="text-4xl mb-1">+</span>
                                     </p>
                                     <p className="text-xs text-text-label mt-1">Experience</p>

@@ -2,11 +2,11 @@
 
 export const NAV_COLUMNS = [
     {
-        heading: "Navigation",
+        heading: "Navigations",
         links: [
             { label: "Home", href: "/" },
             { label: "About us", href: "/about" },
-            // { label: "Blogs", href: "/blogs" },
+            { label: "Courses", href: "/courses" },
             { label: "Projects", href: "/projects" },
             { label: "Services", href: "/services" },
         ],

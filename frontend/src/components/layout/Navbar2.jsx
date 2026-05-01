@@ -56,9 +56,9 @@ function Navbar2() {
   const pagesLinks = [
     { label: "Projects", href: "/projects" },
     { label: "Services", href: "/services" },
-    { label: "Team", href: "/team" },
+    { label: "Team", href: "#team" },
     { label: "Careers", href: "/careers" },
-    { label: "Verify Certificate", href: "/verify-certificate" },
+    { label: "Verify Certificate", href: "/certificate" },
   ];
 
   return (
@@ -127,7 +127,7 @@ function Navbar2() {
               setActiveLink("HOME");
               navigate("/");
             }}
-            className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
+            className="relative px-3 py-1.5 text-sm font-medium rounded-full group"
           >
             <span
               className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "HOME" ? "text-gray-900" : "text-gray-500"
@@ -146,7 +146,7 @@ function Navbar2() {
               setActiveLink("ABOUT");
               navigate("/about");
             }}
-            className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
+            className="relative px-3 py-1.5 text-sm font-medium rounded-full group"
           >
             <span
               className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "ABOUT" ? "text-gray-900" : "text-gray-500"
@@ -165,7 +165,7 @@ function Navbar2() {
               setActiveLink("PROJECTS");
               navigate("/courses");
             }}
-            className="relative px-3 py-1.5 text-sm font-semibold rounded-full group"
+            className="relative px-3 py-1.5 text-sm font-medium rounded-full group"
           >
             <span
               className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "PROJECTS" ? "text-gray-900" : "text-gray-500"
@@ -182,7 +182,7 @@ function Navbar2() {
           <div className="relative" ref={pagesDropdownRef}>
             <button
               onClick={() => setPagesDropdownOpen(!pagesDropdownOpen)}
-              className="relative px-3 py-1.5 text-sm font-semibold rounded-full group flex items-center gap-1"
+              className="relative px-3 py-1.5 text-sm font-medium rounded-full group flex items-center gap-1"
             >
               <span className="text-gray-500">PAGES</span>
               <svg
@@ -219,15 +219,15 @@ function Navbar2() {
               <ul className="flex flex-col gap-1.5">
                 {pagesLinks.map((link) => (
                   <li key={link.href}>
-                    <button
+                    <a
+                      href={link.href}
                       onClick={() => {
-                        navigate(link.href);
                         setPagesDropdownOpen(false);
                       }}
                       className="text-sm text-gray-700 hover:text-indigo-600 transition-colors duration-150 block w-full text-left py-2 px-3 rounded-lg hover:bg-gray-50"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -275,148 +275,150 @@ function Navbar2() {
             />
           </button>
         </div>
-      </nav>
+      </nav >
 
       {/* Mobile Menu */}
-      {menuOpen && (
-        <>
-          <div
-            className="fixed inset-0 bg-black/20 z-40 lg:hidden animate-fadeIn"
-            onClick={() => setMenuOpen(false)}
-          />
-          <div
-            className="fixed z-50 lg:hidden bg-white rounded-2xl border border-gray-200 shadow-xl p-4 flex flex-col gap-2 animate-slideDown"
-            style={{
-              top: "calc(70px + env(safe-area-inset-top))",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "calc(100% - 32px)",
-              maxWidth: "400px",
-            }}
-          >
-            <button
-              onClick={() => {
-                setActiveLink("HOME");
-                navigate("/");
-                setMenuOpen(false);
+      {
+        menuOpen && (
+          <>
+            <div
+              className="fixed inset-0 bg-black/20 z-40 lg:hidden animate-fadeIn"
+              onClick={() => setMenuOpen(false)}
+            />
+            <div
+              className="fixed z-50 lg:hidden bg-white rounded-2xl border border-gray-200 shadow-xl p-4 flex flex-col gap-2 animate-slideDown"
+              style={{
+                top: "calc(70px + env(safe-area-inset-top))",
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "calc(100% - 32px)",
+                maxWidth: "400px",
               }}
-              className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
             >
-              <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "HOME"
+              <button
+                onClick={() => {
+                  setActiveLink("HOME");
+                  navigate("/");
+                  setMenuOpen(false);
+                }}
+                className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
+              >
+                <span
+                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "HOME"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
-                  }`}
-              >
-                HOME
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
-                HOME
-              </span>
-            </button>
-
-            <button
-              onClick={() => {
-                setActiveLink("ABOUT");
-                navigate("/about");
-                setMenuOpen(false);
-              }}
-              className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
-            >
-              <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "ABOUT"
-                    ? "text-gray-900 font-medium"
-                    : "text-gray-600"
-                  }`}
-              >
-                ABOUT
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
-                ABOUT
-              </span>
-            </button>
-
-            <button
-              onClick={() => {
-                setActiveLink("PROJECTS");
-                navigate("/projects");
-                setMenuOpen(false);
-              }}
-              className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
-            >
-              <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "PROJECTS"
-                    ? "text-gray-900 font-medium"
-                    : "text-gray-600"
-                  }`}
-              >
-                PROJECTS
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
-                PROJECTS
-              </span>
-            </button>
-
-            <button
-              onClick={() => {
-                setActiveLink("TESTIMONIALS");
-                navigate("/testimonial");
-                setMenuOpen(false);
-              }}
-              className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
-            >
-              <span
-                className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "TESTIMONIALS"
-                    ? "text-gray-900 font-medium"
-                    : "text-gray-600"
-                  }`}
-              >
-                TESTIMONIALS
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
-                TESTIMONIALS
-              </span>
-            </button>
-
-            <div className="relative">
-              <button className="relative w-full py-3 text-center rounded-xl overflow-hidden group">
-                <span className="block text-gray-600">PAGES</span>
+                    }`}
+                >
+                  HOME
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
+                  HOME
+                </span>
               </button>
-              <div className="ml-4 mt-1 flex flex-col gap-1">
-                {pagesLinks.map((link) => (
-                  <button
-                    key={link.href}
-                    onClick={() => {
-                      navigate(link.href);
-                      setMenuOpen(false);
-                    }}
-                    className="py-2 text-center text-sm text-gray-600 hover:text-indigo-600 rounded-lg"
-                  >
-                    {link.label}
-                  </button>
-                ))}
+
+              <button
+                onClick={() => {
+                  setActiveLink("ABOUT");
+                  navigate("/about");
+                  setMenuOpen(false);
+                }}
+                className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
+              >
+                <span
+                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "ABOUT"
+                    ? "text-gray-900 font-medium"
+                    : "text-gray-600"
+                    }`}
+                >
+                  ABOUT
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
+                  ABOUT
+                </span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveLink("PROJECTS");
+                  navigate("/projects");
+                  setMenuOpen(false);
+                }}
+                className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
+              >
+                <span
+                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "PROJECTS"
+                    ? "text-gray-900 font-medium"
+                    : "text-gray-600"
+                    }`}
+                >
+                  PROJECTS
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
+                  PROJECTS
+                </span>
+              </button>
+
+              {/* <button
+                onClick={() => {
+                  setActiveLink("TESTIMONIALS");
+                  navigate("/testimonial");
+                  setMenuOpen(false);
+                }}
+                className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
+              >
+                <span
+                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "TESTIMONIALS"
+                    ? "text-gray-900 font-medium"
+                    : "text-gray-600"
+                    }`}
+                >
+                  TESTIMONIALS
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
+                  TESTIMONIALS
+                </span>
+              </button> */}
+
+              <div className="relative">
+                <button className="relative w-full py-3 text-center rounded-xl overflow-hidden group">
+                  <span className="block text-gray-600">PAGES</span>
+                </button>
+                <div className="ml-4 mt-1 flex flex-col gap-1">
+                  {pagesLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => {
+                        setMenuOpen(false);
+                      }}
+                      className="py-2 text-center text-sm text-gray-600 hover:text-indigo-600 rounded-lg"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
               </div>
+
+              <div className="h-px bg-gray-100 my-1" />
+
+              <button
+                onClick={() => {
+                  navigate("/contact");
+                  setMenuOpen(false);
+                }}
+                className="relative w-full py-3 text-center rounded-xl overflow-hidden group mt-1"
+              >
+                <span className="block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 bg-gray-900 text-white font-medium rounded-xl py-3">
+                  CONTACT
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-indigo-600 text-white font-medium rounded-xl">
+                  CONTACT
+                </span>
+              </button>
             </div>
-
-            <div className="h-px bg-gray-100 my-1" />
-
-            <button
-              onClick={() => {
-                navigate("/contact");
-                setMenuOpen(false);
-              }}
-              className="relative w-full py-3 text-center rounded-xl overflow-hidden group mt-1"
-            >
-              <span className="block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 bg-gray-900 text-white font-medium rounded-xl py-3">
-                CONTACT
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-indigo-600 text-white font-medium rounded-xl">
-                CONTACT
-              </span>
-            </button>
-          </div>
-        </>
-      )}
+          </>
+        )
+      }
 
       <style>{`
         @keyframes fadeIn {

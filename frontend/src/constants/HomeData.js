@@ -309,7 +309,7 @@ export const CTAData = {
     description:
         "Check out our awesome projects and start your journey today.",
     button: {
-        label: "Book a call now",
+        label: "Contact Us Now",
         link: "/contact",
     },
 

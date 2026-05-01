@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper";
 
 // importing footer data
@@ -10,8 +10,6 @@ import { socialLinks } from "../../constants/socialLinks.js";
 
 
 // ─── SocialIcon ───────────────────────────────────────────────────────────────
-// White icon default → dark bg white icon on hover
-// Matches Kenzo's dual-SVG swap pattern
 const SocialIcon = ({ href, label, Icon }) => (
   <a
     href={href}
@@ -20,28 +18,26 @@ const SocialIcon = ({ href, label, Icon }) => (
     aria-label={label}
     className="
       flex items-center
-      gap-4 mx-4
+      gap-4 mx-3
       text-text-muted
       transition-all duration-300
-       hover:text-text-primary
+      hover:text-white
     "
   >
     <Icon size={24} />
   </a>
 );
 
+
 // ─── NewsletterForm ───────────────────────────────────────────────────────────
-// Controlled form with success / error states.
-// Matches Kenzo's "Thank you!" / "Oops!" messages exactly.
 const NewsletterForm = () => {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle"); // "idle" | "success" | "error"
+  const [status, setStatus] = useState("idle");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Basic email validation
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
       setStatus("error");
       return;
@@ -50,9 +46,7 @@ const NewsletterForm = () => {
     setLoading(true);
 
     try {
-      // ── Replace this with your actual API call ──
-      // e.g. await axios.post("/api/newsletter", { email });
-      await new Promise((res) => setTimeout(res, 800)); // simulate request
+      await new Promise((res) => setTimeout(res, 800));
       setStatus("success");
       setEmail("");
     } catch {
@@ -64,33 +58,24 @@ const NewsletterForm = () => {
 
   return (
     <div className="max-w-xl flex gap-0 rounded-md p-2">
-      {/* Success message — exact Kenzo copy */}
       {status === "success" && (
         <p className="text-text-primary text-sm mb-3">
           Thank you! Your submission has been received!
         </p>
       )}
 
-      {/* Error message — exact Kenzo copy */}
-      {/* Note: add --color-error to your @theme in index.css for a true error red */}
       {status === "error" && (
         <p className="text-accent text-sm mb-3">
           Oops! Something went wrong while submitting the form.
         </p>
       )}
 
-      {/* Form row: input + button */}
-      <form
-        onSubmit={handleSubmit}
-        className="overflow-hidden"
-        noValidate
-      >
+      <form onSubmit={handleSubmit} className="overflow-hidden" noValidate>
         <input
           type="email"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
-            // Reset status when user starts typing again
             if (status !== "idle") setStatus("idle");
           }}
           placeholder="Subscribe Our NewsLetter"
@@ -98,7 +83,6 @@ const NewsletterForm = () => {
             flex-1 bg-transparent px-2 py-4 border-b-gray-600
             text-text-primary placeholder:text-text-label
             border-b border-text-muted outline-none
-            
           "
           required
         />
@@ -132,77 +116,60 @@ const Footer = () => (
 
       <UseInViewWrapper distance={30} duration={600} delay={100} className="w-full">
         <div className="
-        grid grid-cols-1 gap-8
-        md:grid-cols-2 md:justify-between
-        px-0 py-14 border-b border-border-dark
-      ">
+          grid grid-cols-1 gap-8
+          md:grid-cols-2 md:justify-between
+          px-0 py-14 border-b border-border-dark
+        ">
 
           {/* LEFT BLOCK */}
-          <div className="space-y-6 md:space-y-0 order-1">
-            {/* Logo */}
-            <Link to="/" aria-label="ssib home" className="shrink-0">
-              <span className="text-text-primary font-bold text-8xl tracking-wide leading-10">
+          <div className="space-y-3 order-1">
+            <Link to="/" aria-label="ssib home" className="shrink-0 mt-10">
+              <span className="text-text-primary font-bold text-8xl tracking-wide leading-10 ">
                 {FooterLists.brand.name}
               </span>
             </Link>
+
+            {/* Social icons under logo */}
+            <div className="max-w-md flex items-center my-6">
+              {socialLinks.map((s) => (
+                <SocialIcon key={s.label} {...s} />
+              ))}
+            </div>
           </div>
 
           {/* NAV LINKS */}
           <div className="
-        order-2
-        grid grid-cols-2 gap-8
-        md:grid-cols-3 md:text-lg
-      ">
+            order-2
+            grid grid-cols-2 gap-8 lg:place-self-end
+            md:grid-cols-3 md:text-lg
+          ">
             {NAV_COLUMNS.map((col) => (
               <div key={col.heading}>
-
-                {/* Column heading */}
                 <p className="
-              text-text-primary font-semibold
-              mb-5
-            ">
+                  text-text-primary font-semibold
+                  mb-5
+                ">
                   {col.heading}
                 </p>
 
-                {/* Links */}
                 <ul className="flex flex-col gap-3">
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
                         className="
-                      text-text-muted
-                      transition-colors duration-200 font-thin
-                      hover:text-text-primary
-                    "
+                          text-text-muted
+                          transition-colors duration-200 font-thin
+                          hover:text-text-primary
+                        "
                       >
                         {link.label}
                       </a>
                     </li>
                   ))}
                 </ul>
-
               </div>
             ))}
-          </div>
-
-          {/* NEWSLETTER + SOCIAL */}
-          <div className="
-            order-3
-            md:order-2
-            grid gap-5 md:w-[420px]
-          ">
-
-            {/* Newsletter form */}
-            {/* <NewsletterForm /> */}
-
-            {/* Social icons row */}
-            <div className="flex items-center">
-              {socialLinks.map((s) => (
-                <SocialIcon key={s.label} {...s} />
-              ))}
-            </div>
-
           </div>
 
         </div>
@@ -212,59 +179,17 @@ const Footer = () => (
       {/* ── BOTTOM BAR ───────────────────────────────────────────────────────*/}
       <UseInViewWrapper distance={30} duration={700} delay={250} className="w-full">
         <div className="
-        flex flex-col items-center gap-4 text-center
-        md:flex-row md:items-center md:justify-between md:text-left
-        py-10
-      ">
-
-          {/* Copyright */}
+          flex justify-center items-center text-center
+          py-10
+        ">
           <p className="text-text-muted text-sm">
             {FooterLists.copyright.text}
           </p>
-
-          {/* Attributions*/}
-          <div className="flex items-center gap-4 flex-wrap justify-center md:justify-end">
-
-            {/* Attribution links */}
-            <p className="text-text-muted text-sm flex items-center gap-1 flex-wrap justify-center">
-              <span>Design by</span>
-              <a
-                href="https://hasnainwali-official.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-primary hover:text-text-muted transition-colors duration-200"
-              >
-                Hasnain & Saud
-              </a>
-              <span className="text-text-label">|</span>
-
-              {/* <Link
-                to="/licenses"
-                className="text-text-primary hover:text-text-muted transition-colors duration-200"
-              >
-                License
-              </Link> */}
-              {/* <span className="text-text-label">|</span> */}
-
-              <span>Power by</span>
-              <a
-                href="https://ssibannu.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-primary hover:text-text-muted transition-colors duration-200"
-              >
-                SSIB TEAM
-              </a>
-            </p>
-
-          </div>
         </div>
       </UseInViewWrapper>
 
     </div>
   </section>
 );
-
-
 
 export default Footer;

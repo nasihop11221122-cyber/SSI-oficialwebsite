@@ -592,9 +592,9 @@ const CourseHero = ({ course, onEnroll }) => (
 
       <Link
         to="/courses"
-        className="inline-flex items-center gap-2 mb-10 text-text-muted text-sm hover:text-text-primary transition-colors duration-200 group"
+        className="inline-flex items-center p-2 gap-2 mb-10 text-text-muted text-sm rounded-lg transition-colors duration-200 group group-hover:translate-x-1"
       >
-        <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-1" />
+        <ArrowLeft size={16} className="transition-transform duration-200 text-text-muted group-hover:-translate-x-1 group-hover:text-text-dark" />
         All Courses
       </Link>
 

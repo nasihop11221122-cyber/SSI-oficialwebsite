@@ -2,10 +2,6 @@ import { citThumbnail, freelancingThumbnail, graphicDesignThumbnail, msOfficeThu
 
 
 
-
-
-
-
 export const coursesAllData = [
   // ─────────────────────────────────────────────
   // 1. GRAPHIC DESIGNING
@@ -163,13 +159,13 @@ export const coursesAllData = [
   {
     id: "3",
     slug: "3d-modeling",
-    category: "3D & Animation",
+    category: "3D Modeling",
     featured: false,
     title: "3D Modeling & Animation",
     subtitle: "Bring Imagination into Three Dimensions.",
     description:
       "Learn Blender from absolute zero and progress to professional-level 3D modeling, rendering, and animation. Create characters, product visualizations, architectural renders, and cinematic animations.",
-    thumbnail:threeDModellingThumbnail,
+    thumbnail: threeDModellingThumbnail,
     images: [
       "https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=800&h=500&fit=crop",
       "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=500&fit=crop",
@@ -394,7 +390,7 @@ export const coursesAllData = [
     subtitle: "Tell Stories Through the Screen.",
     description:
       "Adobe Premiere Pro and After Effects from beginner to professional. Edit YouTube videos, reels, wedding films, documentary content, and motion graphics for clients worldwide.",
-    thumbnail:videoEditingThumbnail,
+    thumbnail: videoEditingThumbnail,
     images: [
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=500&fit=crop",
       "https://images.unsplash.com/photo-1536240478700-b869ad10e2f5?w=800&h=500&fit=crop",
