@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ArrowBtn } from "../UI/ArrowBtn";
 import { SecHeading } from "../UI/Secheading";
@@ -15,6 +15,40 @@ import { ClientLogos } from "../../constants/Clients";
 // For the marquee, we only need the logo URLs
 // const logos = ClientLogos.map(client => client.logo);
 
+const logos = [
+  {
+    name: "React",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  },
+  {
+    name: "HTML",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  },
+  {
+    name: "CSS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  },
+  {
+    name: "JavaScript",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  },
+  {
+    name: "Node.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  },
+  {
+    name: "Express",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+  },
+  {
+    name: "MongoDB",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  },
+];
+
+// ✅ convert to simple array (IMPORTANT)
+const logoUrls = logos.map(item => item.logo);
+
 
 // ─── Projects Data ────────────
 import { ProjectsData } from "../../constants/HomeData";
@@ -28,10 +62,47 @@ const OFFSET_CLASS = {
   down: "lg:translate-y-10",  // card 2 row 3 — shifts 40px down on desktop
 }
 
+const InfiniteMarquee = ({ items, speed = 40 }) => {
+  const tripled = [...items, ...items, ...items];
+
+  return (
+    <div className="relative w-full overflow-hidden py-4">
+      {/* fade left */}
+      <div
+        className="absolute left-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
+        style={{ background: "linear-gradient(to right, #eff6ff, transparent)" }}
+      />
+      {/* fade right */}
+      <div
+        className="absolute right-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
+        style={{ background: "linear-gradient(to left, #eff6ff, transparent)" }}
+      />
+
+      <div
+        className="flex w-max"
+        style={{ animation: `marqueeRTL ${speed}s linear infinite` }}
+      >
+        {tripled.map((item, i) => (
+          <div
+            key={i}
+            className="inline-flex items-center gap-2 px-5 py-2 mx-2 rounded-full border border-black/[0.07] backdrop-blur-md text-xs font-semibold tracking-widest uppercase whitespace-nowrap cursor-default transition-all duration-300 hover:-translate-y-1 bg-white/55 text-gray-500 hover:bg-white hover:text-gray-900"
+          >
+            <span className="text-sm">{item.icon}</span>
+            {item.label}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 // ─── ProjectCard ──────────────────────────────────────────────────────────────
 // Single project card with hover overlay + scroll fade-in.
 const ProjectCard = ({ project, animDelay }) => {
   const [ref, isInView] = useInView({ threshold: 0.1 });
+
+  const navigate = useNavigate()
+
 
   return (
 
@@ -81,10 +152,6 @@ const ProjectCard = ({ project, animDelay }) => {
             hoverIconColor="group-hover:text-text-dark"
             hoverTextColor="group-hover:text-text-primary"
           />
-          {/* <IkArrowButton
-            label="View CaseStudy"
-            color="white"
-          /> */}
 
         </div>
       </Link>
@@ -103,23 +170,19 @@ const ProjectsSection = () => (
         <h3 className="text-text-primary font-semibold text-center text-2xl my-6">{ProjectsData.topHead}</h3>
 
         <div className="mb-20 overflow-hidden bg-blend-overlay">
-          {/* Marquee animation */}
-          {/* <Marquee
-            axis="x"
-            speed={5}
-            gap="3rem"
-            items={ClientLogos.map((client) => (
-              <img
-                key={client.id}
-                src={client.logo}
-                alt={client.name}
-                className="w-20 h-20 object-contain grayscale"
-              />
-            ))}
-            overlayColor="#0a0a0a"   // ← match the page background
-            overlayWidth="8rem"
-          /> */}
-          <InfiniteScroller dataArray={ClientLogos.map((logo) => logo.logo)} />
+          <div className="flex items-center mt-auto overflow-hidden relative">
+                    <div className="w-full opacity-70 hover:opacity-100 transition duration-300">
+
+                      <InfiniteScroller
+                        dataArray={logoUrls}
+                        speed={60}
+                        gap={40}
+                        imgHeight={50}
+                      />
+
+                    </div>
+                  </div>
+
         </div>
       </div>
 
@@ -127,15 +190,18 @@ const ProjectsSection = () => (
       <div className="flex flex-col items-center gap-4 text-center mb-10">
         {/* SectionBtn — light variant (light bg section) */}
         <UseInViewWrapper delay={700}>
-          <ArrowBtn
-            label="Our Projects"
-            iconBg="bg-secondary"
-            iconColor="text-text-dark"
-            textColor="text-text-primary"
-            padding="px-2 py-2"
-            hoverTextColor="text-text-primary"
-            hoverIconColor="group-hover:text-text-dark"
-          />
+          <Link to="/projects">
+            <ArrowBtn
+              label="Our Projects"
+              iconBg="bg-secondary"
+              iconColor="text-text-dark"
+              textColor="text-text-primary"
+              padding="px-2 py-2"
+              hoverTextColor="text-text-primary"
+              hoverIconColor="group-hover:text-text-dark"
+
+            />
+          </Link>
         </UseInViewWrapper>
 
         {/* ── Section heading ── */}

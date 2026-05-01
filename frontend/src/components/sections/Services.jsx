@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowBtn } from "../UI/ArrowBtn";
 import { SecHeading } from "../UI/Secheading";
 import { ServicesData } from "../../constants/HomeData.js";
+import { useNavigate } from "react-router-dom";
 
 const VISIBLE_TAGS = 3;
 
@@ -139,6 +140,8 @@ const Services = () => {
     const handleMouseEnter = (id) => setHoveredId(id);
     const handleMouseLeave = () => setHoveredId(null);
 
+      const navigate = useNavigate()
+
     const handleClick = (id) => {
         setActiveId((prev) => (prev === id ? null : id));
     };
@@ -161,6 +164,7 @@ const Services = () => {
                         hoverBtnBg="hover:bg-white"
                         hoverIconBg="group-hover:bg-black"
                         hoverTextColor="group-hover:text-black"
+                        onClick={() => navigate("/services")}
                     />
                 </div>
 

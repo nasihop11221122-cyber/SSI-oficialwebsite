@@ -31,7 +31,7 @@ export const SSI_SERVICES = [
   {
     id: 1,
     title: "Web Development",
-    thumbnail: "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=800&h=500&fit=crop",
+    thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777013952/My_Tech_Stack_pdtxis.png",
     subCategories: [
 
       {
@@ -137,7 +137,7 @@ export const SSI_SERVICES = [
   {
     id: 2,
     title: "UI/UX Design",
-    thumbnail: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=500&fit=crop",
+    thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777545289/Gemini_Generated_Image_9e6v669e6v669e6v_yuidlw.webp",
     subCategories: [
 
       {
@@ -330,7 +330,7 @@ export const SSI_SERVICES = [
   {
     id: 4,
     title: "Desktop Application Development",
-    thumbnail: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&h=500&fit=crop",
+    thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777545882/phototune.ai_1777545850_vmo2u7.webp",
     subCategories: [
 
       {
@@ -485,7 +485,7 @@ export const SSI_SERVICES = [
   {
     id: 6,
     title: "3D Modeling & Animation",
-    thumbnail: "https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=800&h=500&fit=crop",
+    thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777013956/Blender_for_tools_section_2_nahstt.png",
     subCategories: [
 
       {
@@ -572,7 +572,7 @@ export const SSI_SERVICES = [
   {
     id: 7,
     title: "Freelancing & Digital Services",
-    thumbnail: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=500&fit=crop",
+    thumbnail: "https://res.cloudinary.com/dizlbrnag/image/upload/v1777546347/phototune.ai_1777546324_btltlz.webp",
     subCategories: [
 
       {
