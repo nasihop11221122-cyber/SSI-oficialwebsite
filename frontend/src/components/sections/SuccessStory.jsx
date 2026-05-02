@@ -29,7 +29,7 @@ const StarRating = () => (
 
 // ─── SuccessSection ───────────────────────────────────────────────────────────
 const SuccessStory = () => (
-    <section className="bg-bg-main py-20 lg:py-28">
+    <section className="bg-bg-main py-10 md:py-20 lg:py-28">
         <div className="max-w-330 mx-auto px-6 lg:px-0">
 
             {/* GRID */}
@@ -63,7 +63,7 @@ const SuccessStory = () => (
 
                 {/* ───────── CARD 2 (MATCHED DESIGN) ───────── */}
                 {/* <UseInViewWrapper delay={700}> */}
-                <div className="relative rounded-2xl overflow-hidden p-2 min-h-70 sm:min-h-80 md:min-h-95 lg:min-h-125">
+                <div className="relative rounded-2xl overflow-hidden p-2 min-h-95 lg:min-h-125">
 
                     {/* Background Image */}
                     <img
@@ -84,7 +84,7 @@ const SuccessStory = () => (
                                 {successStoryData.list[0].feedback}
                             </p>
 
-                            <div className="mt-6">
+                            <div className="mt-4 md:mt-6">
                                 <p className="text-text-dark font-semibold text-base">
                                     {successStoryData.list[0].name}
                                 </p>
@@ -141,7 +141,7 @@ const SuccessStory = () => (
                                 <img
                                     src={successStoryData.list[1].avatar}
                                     alt={successStoryData.list[1].name}
-                                    className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                                    className="w-12 h-12 rounded-full object-cover shrink-0"
                                 />
                                 <div>
                                     <p className="text-sm font-semibold text-text-dark">

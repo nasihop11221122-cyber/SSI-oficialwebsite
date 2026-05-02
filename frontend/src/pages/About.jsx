@@ -9,7 +9,7 @@ import Testimonial from '../components/sections/AboutSection/Testimonial.jsx'
 const About = () => {
     return (
         <>
-            <main className='p-10'>
+            <main className='pt-4'>
                 <AboutusComponent />
                 <StoryComponent />
                 <ValuesComponent />

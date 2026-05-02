@@ -32,29 +32,28 @@ const ServiceRow = ({
         <div className="relative grid z-10 py-6 md:py-7">
 
             {/* ── TOP ROW ── */}
-            <div className="flex items-center justify-between gap-4 p-4">
+            <div className="flex items-center justify-between gap-2 sm:gap-4 px-3 py-4 sm:p-4">
 
-                {/* LEFT: NUMBER */}
-                <div className="flex gap-10">
-                    <div>
-                        <span className="text-xl font-medium shrink-0 p-6">
-                            {service.number}
-                        </span>
-                    </div>
+                {/* LEFT: NUMBER + TITLE */}
+                <div className="flex items-center gap-3 sm:gap-6 min-w-0">
 
-                    <div className="flex items-center min-w-0">
-                        <h3 className="text-xl md:text-2xl font-medium text-text-dark truncate">
-                            {service.title}
-                        </h3>
-                    </div>
+                    {/* NUMBER */}
+                    <span className="text-base sm:text-xl font-medium shrink-0">
+                        {service.number}
+                    </span>
+
+                    {/* TITLE */}
+                    <h3 className="text-base sm:text-xl md:text-2xl font-medium text-text-dark truncate">
+                        {service.title}
+                    </h3>
                 </div>
 
                 {/* RIGHT: ICON */}
-                <div className="relative shrink-0 w-8 h-8">
+                <div className="relative shrink-0 w-7 h-7 sm:w-8 sm:h-8">
 
                     {/* Default */}
                     <span
-                        className="absolute md:right-4 flex items-center justify-center transition-opacity duration-300"
+                        className="absolute right-0 sm:right-4 flex items-center justify-center transition-opacity duration-300"
                         style={{ opacity: isExpanded ? 0 : 1 }}
                     >
                         <ArrowBtn
@@ -65,7 +64,7 @@ const ServiceRow = ({
 
                     {/* Expanded */}
                     <span
-                        className="absolute md:right-4 flex items-center justify-end transition-opacity duration-300"
+                        className="absolute right-0 sm:right-4 flex items-center justify-end transition-opacity duration-300"
                         style={{ opacity: isExpanded ? 1 : 0 }}
                     >
                         <ArrowBtn
@@ -89,7 +88,6 @@ const ServiceRow = ({
                 <div
                     className="pt-5 flex items-center justify-center gap-4 md:flex-row lg:items-center"
                 >
-
 
                     {/* IMAGE */}
                     <div className="w-55 h-27.5 rounded-xl overflow-hidden">
@@ -140,7 +138,7 @@ const Services = () => {
     const handleMouseEnter = (id) => setHoveredId(id);
     const handleMouseLeave = () => setHoveredId(null);
 
-      const navigate = useNavigate()
+    const navigate = useNavigate()
 
     const handleClick = (id) => {
         setActiveId((prev) => (prev === id ? null : id));

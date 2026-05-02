@@ -29,18 +29,18 @@ const Testimonial = () => {
       duration: 0.3,
       ease: "power2.in"
     })
-    .set(contentRef.current, {
-      x: -80
-    })
-    .to(contentRef.current, {
-      opacity: 1,
-      x: 0,
-      duration: 0.6,
-      ease: "power3.out"
-    })
-    
+      .set(contentRef.current, {
+        x: -80
+      })
+      .to(contentRef.current, {
+        opacity: 1,
+        x: 0,
+        duration: 0.6,
+        ease: "power3.out"
+      })
+
     // Image animation
-    gsap.fromTo(imageRef.current, 
+    gsap.fromTo(imageRef.current,
       { opacity: 0, scale: 0.95 },
       { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", delay: 0.2 }
     )
@@ -49,10 +49,10 @@ const Testimonial = () => {
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen bg-[#171717] w-full flex justify-center items-center text-white py-12 md:py-16 lg:py-20 px-4 md:px-6 lg:px-8"
+      className="min-h-screen bg-[#171717] w-full flex justify-center items-center text-white pt-12 md:pt-16 lg:py-20 px-4 md:px-6 lg:px-8"
     >
       <div className="flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-15 items-center justify-center max-w-7xl mx-auto">
-        
+
         {/* Image Section */}
         <div ref={imageRef} className="w-full lg:w-auto flex justify-center">
           <div className="h-80 sm:h-96 md:h-104 lg:h-120 w-full sm:w-auto">
@@ -66,11 +66,11 @@ const Testimonial = () => {
 
         {/* Content Section */}
         <div ref={contentRef} className="w-full lg:w-[60%] flex justify-center flex-col gap-6 md:gap-8 lg:gap-10 text-center lg:text-left">
-          
+
           {/* Quote Icon */}
           <div className="flex justify-center lg:justify-start">
-            <img 
-              src="https://cdn.prod.website-files.com/686650baf173ca1d17762a9e/687dcb419b6c1bdf7f75347f_Testimonial-quote.svg" 
+            <img
+              src="https://cdn.prod.website-files.com/686650baf173ca1d17762a9e/687dcb419b6c1bdf7f75347f_Testimonial-quote.svg"
               className="w-10 md:w-12 lg:w-14 h-auto"
               alt="quote"
             />
@@ -97,9 +97,8 @@ const Testimonial = () => {
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === index ? "w-8 bg-white" : "w-2 bg-white/40"
-                }`}
+                className={`h-2 rounded-full transition-all duration-300 ${i === index ? "w-8 bg-white" : "w-2 bg-white/40"
+                  }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />
             ))}

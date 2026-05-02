@@ -61,7 +61,7 @@ const FLOAT_ICONS = [
     },
 ];
 
-// ─── Particle canvas ──────────────────────────────────────────────────────────
+// ─── Particle canvas ────────────────────────────────────
 const ParticleBackground = () => {
     const canvasRef = useRef(null);
 
@@ -186,20 +186,8 @@ const FloatIcon = ({ icon }) => {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 // ─── Infinite Marquee ─────────────────────────────────────────────────────────
-const InfiniteMarquee = ({ items, speed = 40 }) => {
+const InfiniteMarquee = ({ items, speed = 20 }) => {
     const tripled = [...items, ...items, ...items];
 
     return (
@@ -244,7 +232,7 @@ const HeroSection = () => {
     }, []);
 
     return (
-        <section className="relative h-screen w-full flex flex-col pb-36 mt-14   overflow-hidden">
+        <section className="relative h-screen w-full flex flex-col  lg:mt-10 overflow-hidden">
 
             <style>{`
         @keyframes marqueeRTL {
@@ -275,7 +263,7 @@ const HeroSection = () => {
 
             {/* Main content */}
             <div
-                className="flex-1 flex items-center justify-center relative z-10 px-6 pt-0 transition-all duration-[800ms] ease-[ease]"
+                className="flex-1 flex items-center justify-center relative z-10 px-2 lg:px-2 pt-0 transition-all duration-[800ms] ease-[ease]"
                 style={{
                     opacity: bodyVisible ? 1 : 0,
                     transform: bodyVisible ? "translateY(0)" : "translateY(24px)",
@@ -295,7 +283,7 @@ const HeroSection = () => {
                     />
 
                     {/* Content */}
-                    <div className="relative z-10 px-10 py-10 flex flex-col items-center">
+                    <div className="relative z-10 px-8 pt-10 flex flex-col items-center">
 
                         {/* Badge */}
                         <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full text-indigo-600 text-[0.68rem] font-bold tracking-[0.18em] uppercase border border-indigo-200/50 bg-white/60 backdrop-blur-md">
@@ -312,7 +300,7 @@ const HeroSection = () => {
                         {/* Heading */}
                         {/* font-size uses clamp() which has no Tailwind equivalent — stays inline */}
                         <h1
-                            className="font-bold leading-tight tracking-tight text-gray-700 mb-4"
+                            className="lg:max-w-7xl max-w-5xl font-bold leading-tight tracking-tight text-gray-700 mb-4"
                             style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", letterSpacing: "-0.025em" }}
                         >
                             <span
@@ -353,13 +341,13 @@ const HeroSection = () => {
                         {/* Buttons */}
                         <div className="flex gap-3 flex-wrap justify-center">
                             <button
-                                className="bg-gray-900 text-white px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-85 border-none"
+                                className="bg-gray-900 text-white px-8 py-2 rounded-full text-sm font-semibold cursor-pointer transition-opacity duration-200 hover:opacity-85 border-none"
                                 onClick={() => setIsEnrollModalOpen(true)}
                             >
                                 Enroll Now
                             </button>
                             <Link to="/courses">
-                                <button className="bg-transparent text-gray-900 px-8 py-3 rounded-full text-sm font-semibold cursor-pointer transition-all duration-200 hover:bg-gray-900 hover:text-white border-[1.5px] border-gray-900">
+                                <button className="bg-transparent text-gray-900 px-8 py-2 rounded-full text-sm font-semibold cursor-pointer transition-all duration-200 hover:bg-gray-900 hover:text-white border-[1.5px] border-gray-900">
                                     View Courses
                                 </button>
                             </Link>
@@ -370,8 +358,8 @@ const HeroSection = () => {
             </div>
 
             {/* Marquee */}
-            <div className="relative z-10 pb-3">
-                <InfiniteMarquee items={MARQUEE_ITEMS} speed={40} />
+            <div className="relative z-10 pb-3 lg:pb-6">
+                <InfiniteMarquee items={MARQUEE_ITEMS} speed={20} />
             </div>
 
             <EnrollmentModal

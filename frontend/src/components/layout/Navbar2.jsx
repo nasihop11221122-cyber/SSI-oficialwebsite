@@ -358,26 +358,26 @@ function Navbar2() {
                 </span>
               </button>
 
-              {/* <button
+              <button
                 onClick={() => {
-                  setActiveLink("TESTIMONIALS");
-                  navigate("/testimonial");
+                  setActiveLink("COURSES");
+                  navigate("/courses");
                   setMenuOpen(false);
                 }}
                 className="relative w-full py-3 text-center rounded-xl overflow-hidden group"
               >
                 <span
-                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "TESTIMONIALS"
+                  className={`block transition-all duration-300 group-hover:-translate-y-full group-hover:opacity-0 ${activeLink === "COURSES"
                     ? "text-gray-900 font-medium"
                     : "text-gray-600"
                     }`}
                 >
-                  TESTIMONIALS
+                  COURSES
                 </span>
                 <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-indigo-600 font-medium">
-                  TESTIMONIALS
+                  COURSES
                 </span>
-              </button> */}
+              </button>
 
               <div className="relative">
                 <button className="relative w-full py-3 text-center rounded-xl overflow-hidden group">

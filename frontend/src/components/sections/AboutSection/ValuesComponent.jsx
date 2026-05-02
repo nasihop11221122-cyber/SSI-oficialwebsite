@@ -8,7 +8,7 @@ const ValuesComponent = () => {
     const navigate = useNavigate()
 
     return (
-        <div className='min-h-screen bg-[#171717] w-full py-15 md:py-20 px-4 md:px-6 lg:px-8'>
+        <div className='min-h-screen bg-[#171717] w-full py-14 md:py-20 px-4 md:px-6 lg:px-8'>
             {/* Section Button */}
             <div className="w-full flex items-center justify-center pb-4 md:pb-5 ">
                 <ArrowBtn

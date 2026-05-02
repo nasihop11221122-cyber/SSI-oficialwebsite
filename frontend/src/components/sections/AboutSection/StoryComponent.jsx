@@ -70,9 +70,9 @@ const StoryComponent = () => {
     }, []);
 
     return (
-        <div className="w-full bg-white pt-30">
+        <div className="w-full bg-white pt-20">
 
-            <div className="mx-auto  px-3 ">
+            <div className="mx-auto  px-3">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-16">
 
                     {/* Left Section */}
@@ -114,10 +114,6 @@ const StoryComponent = () => {
                                 Our focus is not just on theory, but on hands-on practice. Students work on real projects, build their portfolios, and learn how to earn online using modern tools and technologies. We aim to make every student confident and job-ready.
                             </p>
 
-                            {/* <p className="sm:text-base md:text-lg text-gray-500 text-[16px] leading-relaxed tracking-tighter">
-                                Along with training, we also provide IT services like web development, graphic designing, and app development. Our mission is to support both students and businesses by delivering quality skills and reliable digital solutions.
-                            </p> */}
-
                         </div>
                     </div>
                 </div>
@@ -131,14 +127,15 @@ const StoryComponent = () => {
             >
 
                 {/* MOBILE + TABLET (normal grid) */}
-                <ScrollReveal className="grid grid-cols-1 sm:grid-cols-3 lg:hidden gap-4 p-3">
-                    <img src="/images/About/about-3.webp" className="w-full rounded-2xl object-cover" />
-                    <img src="/images/About/about-5.webp" className="w-full rounded-2xl object-cover" />
-                    <img src="/images/About/about-4.webp" className="w-full rounded-2xl object-cover" />
+                <ScrollReveal className="grid grid-cols-1 sm:grid-cols-3 md:hidden gap-4 p-3">
+                    <img src="/images/About/about-img-1.webp" className="w-full rounded-2xl object-cover" />
+                    <img src="/images/About/about-img-2.webp" className="w-full rounded-2xl object-cover" />
+                    <img src="/images/About/about-img-3.webp" className="w-full rounded-2xl object-cover" />
                 </ScrollReveal>
 
+                
                 {/* DESKTOP (animated layered version) */}
-                <ScrollReveal className="relative w-full aspect-[16/9]">
+                <ScrollReveal className="hidden md:grid relative w-full aspect-16/9">
 
                     <img
                         ref={leftImg}

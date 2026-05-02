@@ -20,15 +20,15 @@ const AboutusComponent = () => {
             { y: 100, opacity: 0 },
             { y: 0, opacity: 1, duration: 1 }
         )
-        .fromTo(statsRef.current,
-            { y: 100, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1 },
-            "-=0.3"
-        );
+            .fromTo(statsRef.current,
+                { y: 100, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1 },
+                "-=0.3"
+            );
     }, []);
 
     return (
-        <div className="w-full bg-white px-3 mt-30">
+        <div className="w-full bg-white px-2 mt-18">
             <div className="mx-auto">
                 {/* Header */}
                 <div ref={headerRef} className="flex flex-col lg:flex-row items-center justify-between gap-4 md:gap-6 lg:gap-20">

@@ -122,7 +122,7 @@ const Footer = () => (
         ">
 
           {/* LEFT BLOCK */}
-          <div className="space-y-3 order-1">
+          <div className="space-y-3 space-x-0 order-1 mx-auto md:mx-0">
             <Link to="/" aria-label="ssib home" className="shrink-0 mt-10">
               <span className="text-text-primary font-bold text-8xl tracking-wide leading-10 ">
                 {FooterLists.brand.name}
@@ -130,7 +130,7 @@ const Footer = () => (
             </Link>
 
             {/* Social icons under logo */}
-            <div className="max-w-md flex items-center my-6">
+            <div className="max-w-sm flex items-center my-6 mx-auto md:mx-0">
               {socialLinks.map((s) => (
                 <SocialIcon key={s.label} {...s} />
               ))}

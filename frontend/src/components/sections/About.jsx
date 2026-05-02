@@ -158,10 +158,10 @@ const About = () => {
   let letterIdx = 0;
 
   return (
-    <div className='flex items-center justify-center mt-26 pb-10'>
+    <div className='flex items-center justify-center mt-10 lg:mt-26 pb-10'>
       <section
         ref={sectionRef}
-        className="bg-bg-light w-[97%] min-h-screen px-4 sm:px-6 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
+        className="bg-bg-light w-[97%] min-h-screen px-2 md:px-10 pt-10 md:pt-15 pb-10 relative rounded-4xl"
       >
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row items-start md:flex-col md:items-center md:justify-center lg:flex-row lg:items-start mb-6 md:mb-9">
@@ -266,7 +266,7 @@ const About = () => {
                     <h3 className="text-xl font-medium text-gray-800 leading-tight">Customer <br /> satisfaction rate</h3>
                   </div>
 
-                  <div className="flex items-center mt-auto overflow-hidden relative">
+                  <div className="hidden md:flex items-center mt-auto overflow-hidden relative">
                     <div className="w-full opacity-70 hover:opacity-100 transition duration-300">
 
                       <Marquee
