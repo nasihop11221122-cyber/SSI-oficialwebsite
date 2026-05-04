@@ -1,4 +1,4 @@
-
+import { Code2, Palette, Film, ShieldCheck, Sparkles, Atom, Cpu, Smartphone, PenTool, Box } from "lucide-react";
 import { Link } from "react-router-dom";
 import React, { useEffect, useState, useRef } from "react";
 import { blenderSvg, premierProSvg, reactSvg, shopifySvg } from "../../constants/icons";
@@ -6,16 +6,16 @@ import { EnrollmentModal } from "../common/EnrollmentModel.jsx";
 
 
 const MARQUEE_ITEMS = [
-    { label: "Web Development", icon: "💻" },
-    { label: "UI/UX Design", icon: "🎨" },
-    { label: "Video Editing", icon: "🎬" },
-    { label: "Cybersecurity", icon: "🛡️" },
-    { label: "Digital Marketing", icon: "✨" },
-    { label: "React.js", icon: "⚛️" },
-    { label: "C++ Language", icon: "⌨️" },
-    { label: "App Development", icon: "📱" },
-    { label: "Graphic Design", icon: "🖌️" },
-    { label: "3D Modeling", icon: "🧊" },
+    { label: "Web Engineering", icon: Code2 },
+    { label: "UI/UX Craft", icon: Palette },
+    { label: "Motion Editing", icon: Film },
+    { label: "Cyber Security", icon: ShieldCheck },
+    { label: "Growth Marketing", icon: Sparkles },
+    { label: "React Development", icon: Atom },
+    { label: "C++ Systems", icon: Cpu },
+    { label: "Mobile Apps", icon: Smartphone },
+    { label: "Visual Design", icon: PenTool },
+    { label: "3D Experience", icon: Box },
 ];
 
 const FLOAT_ICONS = [
@@ -187,35 +187,55 @@ const FloatIcon = ({ icon }) => {
 
 
 // ─── Infinite Marquee ─────────────────────────────────────────────────────────
-const InfiniteMarquee = ({ items, speed = 20 }) => {
+const InfiniteMarquee = ({ items = [], speed = 20 }) => {
     const tripled = [...items, ...items, ...items];
 
     return (
         <div className="relative w-full overflow-hidden py-4">
+
             {/* fade left */}
             <div
                 className="absolute left-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
-                style={{ background: "linear-gradient(to right, #eff6ff, transparent)" }}
+                style={{
+                    background: "linear-gradient(to right, #eff6ff, transparent)",
+                }}
             />
+
             {/* fade right */}
             <div
                 className="absolute right-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
-                style={{ background: "linear-gradient(to left, #eff6ff, transparent)" }}
+                style={{
+                    background: "linear-gradient(to left, #eff6ff, transparent)",
+                }}
             />
 
+            {/* TRACK */}
             <div
-                className="flex w-max"
-                style={{ animation: `marqueeRTL ${speed}s linear infinite` }}
+                className="flex w-max gap-4"
+                style={{
+                    animation: `marqueeRTL ${speed}s linear infinite`,
+                }}
             >
-                {tripled.map((item, i) => (
-                    <div
-                        key={i}
-                        className="inline-flex items-center gap-2 px-5 py-2 mx-2 rounded-full border border-black/[0.07] backdrop-blur-md text-xs font-semibold tracking-widest uppercase whitespace-nowrap cursor-default transition-all duration-300 hover:-translate-y-1 bg-white/55 text-gray-500 hover:bg-white hover:text-gray-900"
-                    >
-                        <span className="text-sm">{item.icon}</span>
-                        {item.label}
-                    </div>
-                ))}
+                {tripled.map((item, i) => {
+                    const Icon = item.icon;
+
+                    return (
+                        <div
+                            key={i}
+                            className="
+                flex items-center gap-2
+                px-4 py-2 rounded-full
+                bg-white/5 backdrop-blur-md
+                border border-white/10
+                text-sm text-text-muted
+                shrink-0
+              "
+                        >
+                            <Icon size={16} className="text-primary" />
+                            <span>{item.label}</span>
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );
@@ -232,7 +252,7 @@ const HeroSection = () => {
     }, []);
 
     return (
-        <section className="relative h-screen w-full flex flex-col  lg:mt-10 overflow-hidden">
+        <section className="relative h-screen w-full flex flex-col mt-4 overflow-hidden">
 
             <style>{`
         @keyframes marqueeRTL {
@@ -263,7 +283,7 @@ const HeroSection = () => {
 
             {/* Main content */}
             <div
-                className="flex-1 flex items-center justify-center relative z-10 px-2 lg:px-2 pt-0 transition-all duration-[800ms] ease-[ease]"
+                className="flex-1 flex items-center justify-center relative z-10 px-2 lg:px-2 pt-0 transition-all duration-800 ease-[ease]"
                 style={{
                     opacity: bodyVisible ? 1 : 0,
                     transform: bodyVisible ? "translateY(0)" : "translateY(24px)",

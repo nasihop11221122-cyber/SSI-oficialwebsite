@@ -115,7 +115,6 @@ const CoursesHero = () => (
 
 // ─────────────────────────────────────────────────────────────────────────────
 // FilterBar
-//
 // Horizontal scrollable row of category pills.
 // Active pill: white bg + dark text (filled).
 // Inactive pill: transparent + border + muted text (ghost).
@@ -127,17 +126,10 @@ const CoursesHero = () => (
 // ─────────────────────────────────────────────────────────────────────────────
 const FilterBar = ({ categories, activeCategory, onSelect }) => (
   <div className="bg-bg-main grid place-items-center py-6">
-    <div className="mx-auto px-6 lg:px-10">
+    <div className="mx-auto px-6 lg:px-10 overflow-hidden">
 
-      {/*
-        overflow-x-auto + scrollbar-hidden = horizontal scroll on mobile
-        no-scrollbar utility (Tailwind v4: [scrollbar-width:none])
-      */}
-      <div className="
-        flex items-center gap-2 py-4
-        overflow-x-auto
-        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-      ">
+
+      <div className="max-w-225 mx-auto flex flex-wrap justify-center gap-2 py-4">
         {categories.map((cat) => {
           const isActive = cat === activeCategory;
           return (
@@ -275,7 +267,7 @@ const FilterBar = ({ categories, activeCategory, onSelect }) => (
 //             alt={course.title}
 //             className="
 //               w-full h-full object-cover
-              
+
 //               transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
 //               group-hover:scale-105
 //             "
@@ -401,7 +393,7 @@ const FeaturedCourse = ({ course }) => {
             src={course.thumbnail}
             alt={course.title}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-            // loading="eager"
+          // loading="eager"
           />
         </div>
 
@@ -543,42 +535,42 @@ const CourseCard = ({ course, animDelay }) => {
   const [ref, isInView] = useInView({ threshold: 0.1 });
 
   return (
-  <Link to={`/courses/${course.id}`}>
-    <div
-      ref={ref}
-      style={{
-        opacity: isInView ? 1 : 0,
-        transform: isInView ? "translateY(0)" : "translateY(36px)",
-        transition: `opacity 0.6s ease ${animDelay}ms, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${animDelay}ms`,
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-      className="flex flex-col border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300 rounded-2xl overflow-hidden group"
-    >
+    <Link to={`/courses/${course.id}`}>
+      <div
+        ref={ref}
+        style={{
+          opacity: isInView ? 1 : 0,
+          transform: isInView ? "translateY(0)" : "translateY(36px)",
+          transition: `opacity 0.6s ease ${animDelay}ms, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${animDelay}ms`,
+          fontFamily: "'DM Sans', sans-serif",
+        }}
+        className="flex flex-col border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300 rounded-2xl overflow-hidden group"
+      >
 
 
 
-      {/* ── Image area ── */}
-      <div className="relative overflow-hidden aspect-16/10 shrink-0">
+        {/* ── Image area ── */}
+        <div className="relative overflow-hidden aspect-16/10 shrink-0">
 
-        <img
-          src={course.thumbnail}
-          alt={course.title}
-          className="
+          <img
+            src={course.thumbnail}
+            alt={course.title}
+            className="
             w-full h-full object-cover
             
             transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
             group-hover:scale-105
           "
-          loading="lazy"
-        />
+            loading="lazy"
+          />
 
-        <div className="
+          <div className="
           absolute inset-0 bg-primary
           opacity-0 group-hover:opacity-50
           transition-opacity duration-400
         " />
 
-        {/* <div className="
+          {/* <div className="
           absolute inset-0 flex items-center justify-center
           opacity-0 group-hover:opacity-100
           translate-y-2 group-hover:translate-y-0
@@ -601,13 +593,13 @@ const CourseCard = ({ course, animDelay }) => {
           </Link>
         </div> */}
 
-      </div>
+        </div>
 
-      {/* ── Card body ── */}
-      <div className="flex flex-col gap-3 p-5 flex-1">
+        {/* ── Card body ── */}
+        <div className="flex flex-col gap-3 p-5 flex-1">
 
-        {/* Category + Level tags */}
-        {/* <div className="flex items-center gap-2 flex-wrap">
+          {/* Category + Level tags */}
+          {/* <div className="flex items-center gap-2 flex-wrap">
           <span
             className="px-2.5 py-0.5 rounded-full border border-border-dark text-text-label"
             style={{
@@ -634,71 +626,71 @@ const CourseCard = ({ course, animDelay }) => {
           </span>
         </div> */}
 
-        {/* Course title — DM Serif Display for authority + warmth */}
-        <h3
-          style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: "1.2rem",
-            fontWeight: 400,           // serif displays read best at 400
-            lineHeight: 1.28,
-            letterSpacing: "-0.01em",
-            color: "inherit",
-          }}
-        >
-          {course.title}
-        </h3>
-
-        {/* Description */}
-        <p
-          className="text-text-muted flex-1"
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: "13.5px",
-            fontWeight: 300,
-            lineHeight: 1.72,
-            letterSpacing: "0.008em",
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
-          {course.description}
-        </p>
-
-        {/* Divider */}
-        <div className="h-px bg-gray-200" />
-
-        {/* Meta row */}
-        <div className="flex items-center justify-between">
-          <span
-            className="flex items-center gap-1.5 text-text-muted"
+          {/* Course title — DM Serif Display for authority + warmth */}
+          <h3
             style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "12px",
-              fontWeight: 400,
-              letterSpacing: "0.02em",
+              fontFamily: "'DM Serif Display', serif",
+              fontSize: "1.2rem",
+              fontWeight: 400,           // serif displays read best at 400
+              lineHeight: 1.28,
+              letterSpacing: "-0.01em",
+              color: "inherit",
             }}
           >
-            <Clock size={12} className="text-text-label" />
-            {course.duration}
-          </span>
-          <span
-            className="flex items-center gap-1.5 text-text-muted"
+            {course.title}
+          </h3>
+
+          {/* Description */}
+          <p
+            className="text-text-muted flex-1"
             style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: "12px",
-              fontWeight: 400,
-              letterSpacing: "0.02em",
+              fontSize: "13.5px",
+              fontWeight: 300,
+              lineHeight: 1.72,
+              letterSpacing: "0.008em",
+              display: "-webkit-box",
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
             }}
           >
-            <Users size={12} className="text-text-label" />
-            {course.students} Students
-          </span>
+            {course.description}
+          </p>
+
+          {/* Divider */}
+          <div className="h-px bg-gray-200" />
+
+          {/* Meta row */}
+          <div className="flex items-center justify-between">
+            <span
+              className="flex items-center gap-1.5 text-text-muted"
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: "12px",
+                fontWeight: 400,
+                letterSpacing: "0.02em",
+              }}
+            >
+              <Clock size={12} className="text-text-label" />
+              {course.duration}
+            </span>
+            <span
+              className="flex items-center gap-1.5 text-text-muted"
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: "12px",
+                fontWeight: 400,
+                letterSpacing: "0.02em",
+              }}
+            >
+              <Users size={12} className="text-text-label" />
+              {course.students} Students
+            </span>
+          </div>
+
         </div>
-
       </div>
-    </div>
     </Link>
   );
 };

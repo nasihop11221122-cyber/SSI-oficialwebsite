@@ -90,9 +90,7 @@ const ContactForm = () => {
             <button
                 disabled={isLoading}
                 className="
-          px-8 py-3 rounded-full
-          bg-secondary text-text-dark
-          text-sm font-semibold
+          px-8 py-3 rounded-full border border-border-dark bg-secondary text-text-dark text-sm font-semibold
           hover:bg-accent transition
         "
             >

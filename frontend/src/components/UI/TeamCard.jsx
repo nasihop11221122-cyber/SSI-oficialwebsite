@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, forwardRef } from "react";
 import useInView from "../../hooks/useInView";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 

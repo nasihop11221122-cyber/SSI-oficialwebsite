@@ -17,7 +17,7 @@ const CTASection = () => (
                 <div className="flex flex-col gap-16">
 
                     {/* ── Center content ── */}
-                    <div className="flex flex-col items-center text-center gap-6 px-0 lg:px-8">
+                    <div className="flex flex-col items-center text-center gap-6 px-0 lg:px-8 pb-4">
 
                         <h2 className="text-text-primary text-4xl md:text-5xl font-medium tracking-tight">
                             Let's Build <br /> something meaningful
@@ -44,7 +44,7 @@ const CTASection = () => (
                             />
 
                         </Link>
-                        {/* <IkArrowButton label={"Book a call now"} color="white" arrowSide="right" /> */}
+                        
                     </div>
 
                     {/* ── Slider Section ── */}

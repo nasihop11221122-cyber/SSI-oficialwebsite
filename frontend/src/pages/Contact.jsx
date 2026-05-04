@@ -37,7 +37,7 @@ const ContactPage = () => {
                     <div className="rounded-2xl overflow-hidden border border-border-dark h-[300px] md:h-[350px]">
                         <iframe
                             title="Bannu Map"
-                            src="https://www.google.com/maps?q=Bannu&output=embed"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107096.64159926581!2d70.48658987237324!3d32.98346808626968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38d807d15d5dcb9f%3A0x594a45bd114db9!2sSYED%20SFOFTWARE%20HOUSE%20bANNU!5e0!3m2!1sen!2s!4v1777877680061!5m2!1sen!2s"
                             className="w-full h-full grayscale invert contrast-75"
                             loading="lazy"
                         />

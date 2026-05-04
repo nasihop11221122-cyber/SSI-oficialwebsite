@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 function Navbar2() {
   const navigate = useNavigate();
+  const [pagesOpen, setPagesOpen] = useState(false);
 
   const [activeLink, setActiveLink] = useState("HOME");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,6 +61,49 @@ function Navbar2() {
     { label: "Careers", href: "/careers" },
     { label: "Verify Certificate", href: "/certificate" },
   ];
+
+  const PagesDropdown = ({ isOpen }) => (
+    <div
+      aria-hidden={!isOpen}
+      style={{
+        opacity: isOpen ? 1 : 0,
+        transform: isOpen ? "translateY(0) scaleY(1)" : "translateY(-8px) scaleY(0.97)",
+        pointerEvents: isOpen ? "auto" : "none",
+        transformOrigin: "top",
+        transition: "opacity 0.25s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1)",
+      }}
+      className="
+      absolute top-[calc(100%+12px)] left-4/4 -translate-x-1/2
+      bg-bg-main border border-border-light rounded-2xl
+      p-6 w-145 shadow-2xl shadow-black/60
+      grid grid-cols-3 gap-6
+    "
+    >
+      {DROPDOWN_GROUPS.map((group) => (
+        <div key={group.heading}>
+          <ul className="flex flex-col gap-1.5">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <NavLink
+                  to={link.href}
+                  className={({ isActive }) =>
+                    `text-lg transition-colors duration-150 block py-0.5 p-3 rounded-lg
+                   ${isActive
+                      ? "text-text-label"
+                      : "text-text-label hover:bg-gray-50"
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+
 
   return (
     <>
@@ -277,6 +321,8 @@ function Navbar2() {
         </div>
       </nav >
 
+
+
       {/* Mobile Menu */}
       {
         menuOpen && (
@@ -379,25 +425,61 @@ function Navbar2() {
                 </span>
               </button>
 
-              <div className="relative">
-                <button className="relative w-full py-3 text-center rounded-xl overflow-hidden group">
-                  <span className="block text-gray-600">PAGES</span>
+              <div className="relative z-10">
+
+                {/* BUTTON */}
+                <button
+
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setPagesOpen((prev) => !prev)
+                  }}
+                  className="w-full py-3 text-center rounded-xl overflow-hidden group flex items-center justify-center gap-2"
+                >
+                  <span className="text-gray-600">PAGES</span>
+
+                  {/* Arrow */}
+                  <span
+                    className={`transition-transform duration-300 ${pagesOpen ? "rotate-180" : ""
+                      }`}
+                  >
+                    ▼
+                  </span>
                 </button>
-                <div className="ml-4 mt-1 flex flex-col gap-1">
-                  {pagesLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => {
-                        setMenuOpen(false);
-                      }}
-                      className="py-2 text-center text-sm text-gray-600 hover:text-indigo-600 rounded-lg"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+
+                {/* DROPDOWN */}
+                <div
+                  className={`
+      overflow-hidden transition-all duration-300 ease-in-out
+      ${pagesOpen ? "max-h-[300px] opacity-100 mt-2" : "max-h-0 opacity-0"}
+    `}
+                >
+                  <div className="ml-4 flex flex-col gap-1">
+
+                    {pagesLinks.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setMenuOpen(false);
+                        }}
+                        className="
+            py-2 text-center text-sm text-gray-600
+            hover:text-indigo-600 rounded-lg
+            transition-colors duration-200
+          "
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+
+                  </div>
                 </div>
+
               </div>
+
+
 
               <div className="h-px bg-gray-100 my-1" />
 
