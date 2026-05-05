@@ -48,7 +48,7 @@ const AboutusComponent = () => {
                     <img
                         src="/images/About/about-banner.webp"
                         alt="About us"
-                        className="w-full h-auto object-cover rounded-lg grayscale"
+                        className="w-full h-auto object-cover rounded-lg"
                         loading='lazy'
                     />
                 </ScrollReveal>

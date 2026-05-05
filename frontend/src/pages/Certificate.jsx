@@ -11,7 +11,7 @@ const Certificate = () => {
 
     // --- NEW: Search & Verification States ---
     const [searchQuery, setSearchQuery] = useState('');
-    const [searchStatus, setSearchStatus] = useState('idle');
+    const [searchStatus, setSearchStatus] = useState('');
 
     // State to manage dynamic certificate content
     const [certData, setCertData] = useState(null);
@@ -87,24 +87,21 @@ const Certificate = () => {
         try {
             if (!searchQuery) return;
 
-            const response = await api.get(`/api/certificate/search?code=${searchQuery}`);
-            if (response.status === 200) {
-                setCertData(response.data.verificationData);
-            }
-
             setSearchStatus('searching')
 
-            setTimeout(() => {
-                if (searchQuery.trim().toLowerCase() == certData?.code.toLowerCase()) {
-                    setSearchStatus('success')
-                }
-                else {
-                    setSearchStatus('error')
-                }
+            const response = await api.get(`/api/certificate/search?code=${searchQuery}`);
 
-            }, 1000)
+            if (response.data.verificationData) {
+                setCertData(response.data.verificationData);
+                setSearchStatus('success')
+            }
+
+            else {
+                setSearchStatus('error')
+            }
         }
         catch (error) {
+            setSearchStatus('error')
             console.log(error.message);
         }
     }

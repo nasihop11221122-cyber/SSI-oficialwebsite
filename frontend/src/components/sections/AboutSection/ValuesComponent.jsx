@@ -44,7 +44,7 @@ const ValuesComponent = () => {
             <div className="w-full flex items-center justify-center mt-10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {cardsData.map((card) => (
-                        <div
+                        <div key={card.name}
                             className="relative rounded-2xl p-6 h-100 border border-[#3a3a3a]
              shadow-lg flex flex-col justify-between overflow-hidden
              bg-[linear-gradient(230deg,#ffffff14,#ffffff05_93%)]"
