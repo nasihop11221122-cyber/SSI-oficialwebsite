@@ -5,6 +5,7 @@ import env from 'dotenv'
 env.config();
 const app = express();
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = ["https://ssibannu.com", "https://www.ssibannu.com"];
 
 app.use(cors({

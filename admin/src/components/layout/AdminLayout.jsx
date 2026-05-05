@@ -5,7 +5,7 @@ import {
     Trophy,
     Calendar,
     Briefcase,
-    Image as ImageIcon
+    ShieldCheck as ShieldCheck,
 } from 'lucide-react';
 import { Outlet, Link, Navigate } from 'react-router-dom';
 
@@ -47,13 +47,13 @@ const AdminLayout = () => {
             gradient: 'from-[#43e97b] to-[#38f9d7]',
             to: '/services'
         },
-        // {
-        //     id: 'gallery',
-        //     label: 'Gallery',
-        //     icon: <ImageIcon size={18} />,
-        //     gradient: 'from-[#fa709a] to-[#fee140]',
-        //     to: '/'
-        // },
+        {
+            id: 'certificates',
+            label: 'Certificates',
+            icon: <ShieldCheck size={18} />,
+            gradient: 'from-[#fa709a] to-[#fee140]',
+            to: '/certificates'
+        },
     ];
 
 

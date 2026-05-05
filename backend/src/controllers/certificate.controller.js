@@ -3,7 +3,8 @@ import certificate from '../models/certificate.js'
 
 
 export const createCertData = async (req, res) => {
-    const { stdName, desc, code, date } = req.body;
+    console.log(req, 'req body data');
+    const { stdName, desc, code, date, ceoName } = req.body;
     const existCert = await certificate.findOne({ code });
     if (existCert) {
         res.status(400).json({ msg: 'this certificate is created with this code', success: false })
@@ -13,14 +14,32 @@ export const createCertData = async (req, res) => {
         stdName,
         desc,
         code,
-        date
+        date,
+        ceoName
     });
 
     return res.status(201).json({ msg: 'data created', success: true, certData })
 }
 
+export const getAllCertificates = async (req, res) => {
+    try {
+        const certificates = await certificate.find();
+        if (!certificates || certificates.length === 0) {
+            res.status(404).json({ msg: 'No certificates found' });
+            return;
+        }
 
 
+        res.status(200).json({
+            msg: 'Certificates retrieved successfully',
+            success: true,
+            certificates
+        });
+    }
+    catch (error) {
+        res.status(500).json({ msg: error.message });
+    }
+};
 // Certifications logics...
 export const getCertificateData = async (req, res) => {
 
@@ -55,7 +74,18 @@ export const updateCertificateData = async (req, res) => {
     const { stdName, desc, code, date } = req.body;
 
     try {
-        console.log(id);
+        const updatedCert = await certificate.findByIdAndUpdate(id, {
+            stdName,
+            desc,
+            code,
+            date,
+            ceoName: 'SYED MUNIB'   
+        }, { new: true });  
+        if (!updatedCert) {
+            res.status(404).json({ msg: 'Certificate not found' });
+            return;
+        }   
+        return res.status(200).json({ msg: 'Certificate updated successfully', updatedCert });
     }
     catch (error) {
         res.status(500).json({ msg: error.message })

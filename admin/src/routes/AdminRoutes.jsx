@@ -1,6 +1,7 @@
 import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import AdminLayout from '../components/layout/AdminLayout'
+import { Route, Routes, Navigate } from 'react-router-dom'
+import AdminLayout from '../components/layout/AdminLayout.jsx'
+import AdminLayout2 from '../components/layout/AdminLayout2.jsx'
 
 
 
@@ -10,7 +11,17 @@ import CoursePage from '../pages/CoursePage'
 import ResultsPage from '../pages/ResultsPage'
 import EventsPage from '../pages/EventsPage'
 import ServicesPage from '../pages/ServicesPage'
+import CertificatePage from '../pages/CertificatePage'
 
+
+//importing pages 2
+import AppliesAdmin from '../pages/AppliesAdmin'
+import CoursesAdmin from '../pages/CoursesAdmin'
+// import ResultsAdmin from '../pages/ResultsAdmin'
+import EventsAdmin from '../pages/EventsAdmin'
+import ServicesAdmin from '../pages/ServicesAdmin'
+import ProjectsAdmin from '../pages/ProjectsAdmin'
+import CertificateAdmin from '../pages/CertificateAdmin'
 
 const AdminRoutes = () => {
 
@@ -24,9 +35,23 @@ const AdminRoutes = () => {
                     <Route path='results' element={<ResultsPage />} />
                     <Route path='events' element={<EventsPage />} />
                     <Route path='services' element={<ServicesPage />} />
+                    <Route path='certificates' element={<CertificatePage />} />
 
                 </Route>
             </Routes>
+
+
+            {/* <Routes>
+                <Route path="/admin" element={<AdminLayout2 />}>
+                    <Route index element={<Navigate to="/admin/applies" replace />} />
+                    <Route path="applies" element={<AppliesAdmin />} />
+                    <Route path="courses" element={<CoursesAdmin />} />
+                    <Route path="projects" element={<ProjectsAdmin />} />
+                    <Route path="services" element={<ServicesAdmin />} />
+                    <Route path="certificate" element={<CertificateAdmin />} />
+                    <Route path="events" element={<EventsAdmin />} />
+                </Route>
+            </Routes> */}
 
         </>
     )

@@ -9,6 +9,7 @@ import SkeletonModal from '../components/common/SkeletonModal'
 import api from '../services/api'
 import { Edit, Search, Trash2 } from 'lucide-react'
 
+
 const ServicesPage = () => {
     const [openModal, setOpenModal] = useState(false)
     const [services, setServices] = useState(null);
