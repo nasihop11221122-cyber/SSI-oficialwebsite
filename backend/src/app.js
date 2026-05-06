@@ -6,21 +6,20 @@ env.config();
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-const allowedOrigins = ["https://ssibannu.com", "https://www.ssibannu.com"];
-
-app.use(cors({
-    origin: process.env.FRONTEND_URL,
-    credentials: true,
-}));
-
+const allowedOrigins = ["https://ssibannu.com", "https://www.ssibannu.com", 'http://localhost:5173', 'http://localhost:5174'];
 
 // app.use(cors({
-//     origin: function (origin, callback) {
-//         if (allowedOrigins.includes(origin)) callback(null, true);
-//         else callback(new Error("Not allowed by CORS"));
-//     },
+//     origin: process.env.FRONTEND_URL,
 //     credentials: true,
 // }));
+
+
+app.use(cors({
+    origin: function (origin, callback) {
+        callback(null, origin || "*");
+    },
+    credentials: true,
+}));
 
 
 app.get('/api/testing', (req, res) => {
@@ -32,8 +31,8 @@ app.get('/api/testing', (req, res) => {
 import applyRoutes from './routes/apply.routes.js'
 app.use('/api', applyRoutes);
 
-import courseRoutes from './routes/courses.routes.js'
-app.use('/api', courseRoutes)
+// import courseRoutes from './routes/courses.routes.js'
+// app.use('/api', courseRoutes)
 
 import eventRoutes from './routes/events.routes.js'
 app.use('/api', eventRoutes)
@@ -49,6 +48,41 @@ app.use('/api', careerRoutes);
 
 import certificateRoutes from './routes/certificate.routes.js'
 app.use('/api', certificateRoutes)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// routes
+import courseRoutes from "./routes/courses.routes.new.js";
+app.use("/api", courseRoutes);
+
+import projectRoutes from "./routes/projects.routes.js";
+app.use("/api/projects", projectRoutes);
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
