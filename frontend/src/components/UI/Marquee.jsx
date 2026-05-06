@@ -1,8 +1,8 @@
-export default function Marquee({ items, speed = 10 }) {
+export default function Marquee({ items, speed = 30 }) {
   const tripled = [...items, ...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden py-4 grayscale-100">
+    <div className="relative w-full overflow-hidden py-4">
       {/* <div
         className="absolute left-0 top-0 bottom-0 w-36 z-10 pointer-events-none"
         style={{ background: "linear-gradient(to right, #eff6ff, transparent)" }}
@@ -19,7 +19,7 @@ export default function Marquee({ items, speed = 10 }) {
         {tripled.map((item, i) => (
           <div key={i}>
             {item.image ? (
-              <div className="inline-flex items-center px-5 mx-2">
+              <div className="inline-flex items-center px-2 mx-2 ">
                 <img
                   src={item.image}
                   alt={item.label || ""}

@@ -46,7 +46,7 @@ const AboutusComponent = () => {
                 {/* Image */}
                 <ScrollReveal className="mt-6 md:mt-8 lg:mt-12">
                     <img
-                        src="/images/About/about-banner.webp"
+                        src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054579/file_bzdrsq.webp"
                         alt="About us"
                         className="w-full h-auto object-cover rounded-lg"
                         loading='lazy'

@@ -128,12 +128,12 @@ const StoryComponent = () => {
 
                 {/* MOBILE + TABLET (normal grid) */}
                 <ScrollReveal className="grid grid-cols-1 sm:grid-cols-3 md:hidden gap-4 p-3">
-                    <img src="/images/About/about-img-1.webp" className="w-full rounded-2xl object-cover" />
-                    <img src="/images/About/about-img-2.webp" className="w-full rounded-2xl object-cover" />
-                    <img src="/images/About/about-img-3.webp" className="w-full rounded-2xl object-cover" />
+                    <img src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054586/file_qd9o9h.webp" className="w-full rounded-2xl object-cover" />
+                    <img src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054583/file_dopmcv.webp" className="w-full rounded-2xl object-cover" />
+                    <img src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054582/file_o4rme5.webp" className="w-full rounded-2xl object-cover" />
                 </ScrollReveal>
 
-                
+
                 {/* DESKTOP (animated layered version) */}
                 <ScrollReveal className="hidden md:grid relative w-full aspect-16/9">
 

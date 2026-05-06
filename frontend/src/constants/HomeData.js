@@ -27,7 +27,7 @@ export const AboutData = {
         note: "We’ve delivered projects that help companies generate real results.",
     },
     clientsMarquee: ["client1.png", "client2.png", "client3.png"],
-    image: '/images/team/munib.webp',
+    image: 'https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054308/ssi-frontend-media/file_l3rctm.jpg',
 };
 
 // PROJECTS SECTION
@@ -79,7 +79,7 @@ export const ServicesData = {
             title: "Web Design & Development",
             href: "/services/web-design-development",
             image:
-                "/images/services/web-design.webp",
+                "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778055529/file_emojnx.webp",
             // First 4 shown as tags, rest collapsed into +N
             tags: ["Web Design", "Web development", "No code", "Web flow", "Style guide"],
             extraCount: 6,
@@ -90,7 +90,7 @@ export const ServicesData = {
             title: "UX Strategy & Research",
             href: "/services/ux-strategy-research",
             image:
-                "/images/services/app-ui.webp",
+                "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778055526/file_wgzgug.webp",
             tags: ["UI/UX", "Desk research", "User journey", "User flow", "Mood boarding"],
             extraCount: 6,
         },
@@ -100,7 +100,7 @@ export const ServicesData = {
             title: "Mobile App Design",
             href: "/services/mobile-app-design",
             image:
-                "/images/services/UI-UX.webp",
+                "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778055528/file_slyixn.webp",
             tags: ["SaaS", "Mobile app", "UI/UX", "Product design", "Design system"],
             extraCount: 6,
         },
@@ -110,7 +110,7 @@ export const ServicesData = {
             title: "Branding & Identity",
             href: "/services/branding-identity",
             image:
-                "/images/services/branding.webp",
+                "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778055527/file_o1mjon.webp",
             tags: ["Branding", "Logo Design", "Rebranding", "Typography", "Guidelines"],
             extraCount: 6,
         },

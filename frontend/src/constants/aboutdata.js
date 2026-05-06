@@ -29,37 +29,37 @@ export const cardsData = [
 
 export const testimonials = [
   {
-    img: "/public/images/About/testim-img.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054962/file_tpm0i4.webp",
     h1: "Our academy admissions increased a lot after working with SSIB. We are getting consistent student inquiries every week.",
     name: "Usman Khan - IT Academy Owner, Peshawar"
   },
 
   {
-    img: "/public/images/About/testim-img-1.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054965/file_xncqd1.webp",
     h1: "Before SSIB, our website had almost no traffic. Now we are getting clients from Islamabad and even outside Pakistan.",
     name: "Fahad Ali - Software House Owner, Islamabad"
   },
 
   {
-    img: "/public/images/About/testim-img-2.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054966/file_njbtq1.webp",
     h1: "Our restaurant bookings improved significantly. Weekends are now fully reserved thanks to better online presence.",
     name: "Bilal Ahmad - Restaurant Owner, Bannu"
   },
 
   {
-    img: "/public/images/About/testim-img-3.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054968/file_io2lrq.webp",
     h1: "Ecommerce sales doubled within 2 months. The strategy and design really helped us build trust with customers.",
     name: "Hassan Raza - Online Store Owner, Rawalpindi"
   },
 
   {
-    img: "/public/images/About/testim-img-4.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054970/file_j7q00a.webp",
     h1: "SSIB improved our business visibility in Peshawar market. We are now getting more walk-in clients daily.",
     name: "Zubair Shah - Real Estate Agent, Peshawar"
   },
 
   {
-    img: "/public/images/About/testim-img-5.webp",
+    img: "https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054971/file_buohgx.webp",
     h1: "Working with SSIB helped us scale internationally. Our leads increased and conversion rate improved noticeably.",
     name: "Daniel Smith - Marketing Consultant, Dubai"
   }

@@ -27,7 +27,7 @@ const ContactPage = () => {
                     {/* Image */}
                     <div className="flex justify-center md:justify-start">
                         <img
-                            src="/public/images/team/contact-img.webp"
+                            src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054308/ssi-frontend-media/file_l3rctm.jpg"
                             alt="Contact"
                             className="w-72 md:w-96 rounded-2xl object-cover"
                         />
