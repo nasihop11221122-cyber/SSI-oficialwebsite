@@ -32,7 +32,7 @@ const AdminRoutes = () => {
     return (
         <>
             <Routes>
-                <Route path='/' element={<AdminLayout />} >
+                {/* <Route path='/' element={<AdminLayout />} > */}
 
                     <Route path='/' element={<ApplyPage />} />
                     {/* <Route path='courses' element={<CoursePage />} /> */}
@@ -48,7 +48,7 @@ const AdminRoutes = () => {
                     <Route path='/courseCreate' element={<CourseCreate/>} />
                     
 
-                </Route>
+                {/* </Route> */}
             </Routes>
 
 
