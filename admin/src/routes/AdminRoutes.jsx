@@ -7,11 +7,15 @@ import AdminLayout from '../components/layout/AdminLayout.jsx'
 
 // importing pages
 import ApplyPage from '../pages/ApplyPage'
-import CoursePage from '../pages/CoursePage'
+// import CoursePage from '../pages/CoursePage'
 import ResultsPage from '../pages/ResultsPage'
 import EventsPage from '../pages/EventsPage'
 import ServicesPage from '../pages/ServicesPage'
 import CertificatePage from '../pages/CertificatePage'
+import ProjectCreate from '../pages/ProjectCreate.jsx'
+import Projects from '../pages/Projects.jsx'
+import CoursesPage from '../pages/Courses.page.jsx'
+import CourseCreate from '../pages/CourseCreate.jsx'
 
 
 
@@ -29,16 +33,23 @@ const AdminRoutes = () => {
     return (
         <>
             <Routes>
-                <Route path='/' element={<AdminLayout />} >
+                {/* <Route path='/' element={<AdminLayout />} > */}
 
                     <Route path='/' element={<ApplyPage />} />
-                    <Route path='courses' element={<CoursePage />} />
+                    {/* <Route path='courses' element={<CoursePage />} /> */}
                     <Route path='results' element={<ResultsPage />} />
                     <Route path='events' element={<EventsPage />} />
                     <Route path='services' element={<ServicesPage />} />
                     <Route path='certificates' element={<CertificatePage />} />
 
-                </Route>
+
+                    <Route path='/projectCreate' element={<ProjectCreate />} />
+                    <Route path='/projects' element={<Projects />} />
+                    <Route path='/courses' element={<CoursesPage/>} />
+                    <Route path='/courseCreate' element={<CourseCreate/>} />
+                    
+
+                {/* </Route> */}
             </Routes>
 
 

@@ -14,14 +14,14 @@
 //     <Route path="events"      element={<EventsAdmin />}      />
 //   </Route>
 
-// import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 // import AdminSidebar from '../AdminSidebar.jsx'
 
 // const AdminLayout2 = () => (
 //   <div className="flex h-screen overflow-hidden bg-bg-dark">
 
-//     {/* Fixed sidebar */}
-//     <AdminSidebar />
+    {/* Fixed sidebar */}
+    {/* <AdminSidebar /> */}
 
 //     {/* Scrollable main content */}
 //     <main className="flex-1 overflow-y-auto">

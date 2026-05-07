@@ -6,6 +6,7 @@ import {
     Calendar,
     Briefcase,
     ShieldCheck as ShieldCheck,
+    Folder,
 } from 'lucide-react';
 import { Outlet, Link, Navigate } from 'react-router-dom';
 
@@ -25,14 +26,14 @@ const AdminLayout = () => {
         //     icon: <Trophy size={18} />,
         //     gradient: 'from-[#4facfe] to-[#00f2fe]',
         //     to: '/results'
+        // // },
+        // {
+        //     id: 'courses',
+        //     label: 'Courses',
+        //     icon: <GraduationCap size={18} />,
+        //     gradient: 'from-[#795548] to-[#5D4037]',
+        //     to: '/courses'
         // },
-        {
-            id: 'courses',
-            label: 'Courses',
-            icon: <GraduationCap size={18} />,
-            gradient: 'from-[#795548] to-[#5D4037]',
-            to: '/courses'
-        },
         // {
         //     id: 'events',
         //     label: 'Events',
@@ -53,6 +54,20 @@ const AdminLayout = () => {
             icon: <ShieldCheck size={18} />,
             gradient: 'from-[#fa709a] to-[#fee140]',
             to: '/certificates'
+        },
+        {
+            id: 'projects',
+            label: 'Projects',
+            icon: <Folder size={18} />,
+            gradient: 'from-[#fa709a] to-[#fee140]',
+            to: '/projects'
+        },
+        {
+            id: 'courses',
+            label: 'Courses',
+            icon: <Folder size={18} />,
+            gradient: 'from-[#fa709a] to-[#fee140]',
+            to: '/courses'
         },
     ];
 
