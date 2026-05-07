@@ -1,7 +1,7 @@
 import React from 'react'
 import { Route, Routes, Navigate } from 'react-router-dom'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
-import AdminLayout2 from '../components/layout/AdminLayout2.jsx'
+// import AdminLayout2 from '../components/layout/AdminLayout2.jsx'
 
 
 
@@ -14,14 +14,15 @@ import ServicesPage from '../pages/ServicesPage'
 import CertificatePage from '../pages/CertificatePage'
 
 
+
 //importing pages 2
-import AppliesAdmin from '../pages/AppliesAdmin'
-import CoursesAdmin from '../pages/CoursesAdmin'
+// import AppliesAdmin from '../pages/AppliesAdmin'
+// import CoursesAdmin from '../pages/CoursesAdmin'
 // import ResultsAdmin from '../pages/ResultsAdmin'
-import EventsAdmin from '../pages/EventsAdmin'
-import ServicesAdmin from '../pages/ServicesAdmin'
-import ProjectsAdmin from '../pages/ProjectsAdmin'
-import CertificateAdmin from '../pages/CertificateAdmin'
+// import EventsAdmin from '../pages/EventsAdmin'
+// import ServicesAdmin from '../pages/ServicesAdmin'
+// import ProjectsAdmin from '../pages/ProjectsAdmin'
+// import CertificateAdmin from '../pages/CertificateAdmin'
 
 const AdminRoutes = () => {
 

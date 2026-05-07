@@ -652,31 +652,6 @@ export const SSI_SERVICES = [
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const getServices = () =>
     [
         {

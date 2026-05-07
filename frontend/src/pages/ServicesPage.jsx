@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { Link } from "react-router-dom";
 import { SecHeading } from "../components/UI/Secheading.jsx";
 import CTASection from "../components/sections/Cta.jsx";

@@ -6,9 +6,9 @@ import useInView from "../../hooks/useInView";
 import ScrollReveal from "../../hooks/ScrollReveal";
 import { UseInViewWrapper } from "../UI/UseInViewWrapper";
 import Marquee from "../UI/Marquee";
-import { PROJECTS, ProjectsFullData } from "../../constants/Projectsdata";
+import {ProjectsFullData } from "../../constants/Projectsdata";
 import { IkArrowButton } from "../UI/IkArrowButton";
-import { ClientLogos } from "../../constants/Clients";
+
 
 
 

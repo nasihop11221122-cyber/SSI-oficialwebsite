@@ -1,4 +1,4 @@
-import { askarThumbnail, creditThumbnail, edcThumbnail, hostalThumbnail, logoDesign1, logoDesign2, logoDesign3, logoDesign4, ssibThunbnail, thumbnailImage1, thumbnailImage2, thumbnailImage3, thumbnailImage4, thumbnailImage5 } from "./images";
+import { askarThumbnail, creditThumbnail, edcThumbnail, hostalThumbnail, logoDesign1, logoDesign2, logoDesign3, logoDesign4, ssibThunbnail, threeDModellingThumbnail, thumbnailImage1, thumbnailImage2, thumbnailImage3, thumbnailImage4, thumbnailImage5 } from "./images";
 
 
 
@@ -565,7 +565,7 @@ export const ProjectsFullData = [
     {
         id: 16,
         name: "3D Modeling Showcase",
-        thumbnailImage: "",
+        thumbnailImage: threeDModellingThumbnail,
         description:
             "A collection of high-quality 3D models and visual compositions created with a focus on realism, lighting, and modern design. This showcase highlights product-style renders, abstract compositions, and environment-based modeling.",
         category: "3D Design",

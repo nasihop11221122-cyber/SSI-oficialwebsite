@@ -577,6 +577,7 @@ import useInView from "../hooks/useInView";
 import { coursesAllData as COURSES_DATA } from "../constants/courses";
 import { EnrollmentModal } from "../components/common/EnrollmentModel";
 import HeroCarousel from "../components/common/Carousel"; // adjust path as needed
+import { ArrowBtn } from "../components/UI/ArrowBtn";
 
 function getCourseById(id) {
   if (!id) return null;
@@ -648,15 +649,18 @@ const CourseHero = ({ course, onEnroll }) => (
           ))}
         </div>
 
-        <button
+        {/* Enroll btn */}
+        <ArrowBtn
           onClick={onEnroll}
-          className="mt-4 inline-flex items-center gap-3 px-6 py-3 rounded-full bg-secondary text-text-dark text-sm font-semibold tracking-wide transition-all duration-300 hover:brightness-110 hover:scale-[1.03] group"
-        >
-          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-text-dark transition-all duration-300 group-hover:rotate-45">
-            <ArrowRight size={11} className="text-secondary" />
-          </span>
-          Enroll Now
-        </button>
+          label="Enroll Now"
+          iconBg="bg-black"
+          iconColor="text-white"
+          textColor="text-black"
+          padding="px-2 py-2"
+          hoverBtnBg="hover:bg-white"
+          hoverIconBg="group-hover:bg-black"
+          hoverTextColor="group-hover:text-black"
+        />
 
       </div>
     </div>
