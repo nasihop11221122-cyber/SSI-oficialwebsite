@@ -110,7 +110,7 @@
 //                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 //                                         />
 
-                                        
+
 //                                         <div className="absolute inset-0 bg-cyan-900/10 group-hover:bg-transparent transition-colors duration-300"></div>
 //                                     </div> */}
 
@@ -261,7 +261,7 @@ const CertificatePage = () => {
         try {
             setIsLoading(true)
             const response = await api.get('/api/certificate')
-            setCertificates(response.data.certificates)
+            setCertificates(response.data.certificates || [])
             toast.success(response.data.msg)
             setIsLoading(false)
         } catch (error) {
@@ -312,7 +312,7 @@ const CertificatePage = () => {
     }
 
     return (
-        <div style={{width: "100%", backgroundColor: '#F8F8FA', minHeight: '100vh', fontFamily: 'Instrument Sans, sans-serif' }}>
+        <div style={{ width: "100%", backgroundColor: '#F8F8FA', minHeight: '100vh', fontFamily: 'Instrument Sans, sans-serif' }}>
             <div className="flex-1 mx-auto px-5 sm:px-7 lg:px-10 py-8 sm:py-10">
 
                 {/* ── Header ── */}

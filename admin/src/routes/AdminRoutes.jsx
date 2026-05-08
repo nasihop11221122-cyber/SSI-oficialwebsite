@@ -12,10 +12,12 @@ import ResultsPage from '../pages/ResultsPage'
 import EventsPage from '../pages/EventsPage'
 import ServicesPage from '../pages/ServicesPage'
 import CertificatePage from '../pages/CertificatePage'
-import ProjectCreate from '../pages/ProjectCreate.jsx'
+// import ProjectCreate from '../pages/ProjectCreate.jsx'
 import Projects from '../pages/Projects.jsx'
 import CoursesPage from '../pages/Courses.page.jsx'
-import CourseCreate from '../pages/CourseCreate.jsx'
+// import CourseCreate from '../pages/CourseCreate.jsx'
+import ProjectModel from '../pages/ProjectModel.jsx'
+import CourseForm from '../pages/CourseForm.jsx'
 
 
 //importing pages 2
@@ -34,19 +36,19 @@ const AdminRoutes = () => {
             <Routes>
                 {/* <Route path='/' element={<AdminLayout />} > */}
 
-                    <Route path='/' element={<ApplyPage />} />
-                    {/* <Route path='courses' element={<CoursePage />} /> */}
-                    <Route path='results' element={<ResultsPage />} />
-                    <Route path='events' element={<EventsPage />} />
-                    <Route path='services' element={<ServicesPage />} />
-                    <Route path='certificates' element={<CertificatePage />} />
+                <Route path='/' element={<ApplyPage />} />
+                {/* <Route path='courses' element={<CoursePage />} /> */}
+                <Route path='results' element={<ResultsPage />} />
+                <Route path='events' element={<EventsPage />} />
+                <Route path='services' element={<ServicesPage />} />
+                <Route path='certificates' element={<CertificatePage />} />
 
 
-                    <Route path='/projectCreate' element={<ProjectCreate />} />
-                    <Route path='/projects' element={<Projects />} />
-                    <Route path='/courses' element={<CoursesPage/>} />
-                    <Route path='/courseCreate' element={<CourseCreate/>} />
-                    
+                <Route path='/projectCrud/:id' element={<ProjectModel />} />
+                <Route path='/projects' element={<Projects />} />
+                <Route path='/courses' element={<CoursesPage />} />
+                <Route path='/courseForm/:id' element={<CourseForm />} />
+
 
                 {/* </Route> */}
             </Routes>

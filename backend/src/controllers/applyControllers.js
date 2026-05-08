@@ -30,31 +30,31 @@ export const createApply = async (req, res) => {
             course,
         })
 
-        // Sending email to the applier...
-        const emailTemplate = `
-      <div style="font-family: Arial; padding:20px;">
-        <h2>Dear ${firstName},</h2>
-        <p>Thank you Applying for: ${course}</p>
-        <p>Your application has been received successfully.</p>
+    //     // Sending email to the applier...
+    //     const emailTemplate = `
+    //   <div style="font-family: Arial; padding:20px;">
+    //     <h2>Dear ${firstName},</h2>
+    //     <p>Thank you Applying for: ${course}</p>
+    //     <p>Your application has been received successfully.</p>
         
-        <h4>Your Details:</h4>
-        <p><strong>Name:</strong> ${firstName}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
+    //     <h4>Your Details:</h4>
+    //     <p><strong>Name:</strong> ${firstName}</p>
+    //     <p><strong>Email:</strong> ${email}</p>
+    //     <p><strong>Phone:</strong> ${phone}</p>
 
-        <br/>
-        <p>We will contact you soon.</p>
-        <br/>
-        <p>Best Regards,<br/>SSIB Team</p>
-      </div>
-    `;
+    //     <br/>
+    //     <p>We will contact you soon.</p>
+    //     <br/>
+    //     <p>Best Regards,<br/>SSIB Team</p>
+    //   </div>
+    // `;
 
 
-        await sendEmail({
-            to: email,  // dynamic user email
-            subject: "Application Confirmation",
-            html: emailTemplate,
-        });
+    //     await sendEmail({
+    //         to: email,  // dynamic user email
+    //         subject: "Application Confirmation",
+    //         html: emailTemplate,
+    //     });
 
         return res.status(201).json({
             msg: 'Application submitted successfully check your Email', success: true,

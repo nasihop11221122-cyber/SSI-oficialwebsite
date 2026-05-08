@@ -123,13 +123,13 @@ const CoursePage = () => {
                   {/* Card Image / Thumbnail Area */}
                   <div className="relative h-48 w-full overflow-hidden bg-cyan-50">
                     <img
-                      src={course.image}
+                      src={course.thumbnail?.url}
                       alt={course.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
 
-                    {/* Overlay gradient for text readability */}
-                    <div className="absolute inset-0 bg-cyan-900/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                    {/* Overlay gradient */}
+                    <div className="absolute inset-0 bg-cyan-900/10 group-hover:bg-transparent transition-colors duration-300" />
 
                     {/* Category Badge */}
                     <div className="absolute top-4 left-4">
@@ -137,32 +137,52 @@ const CoursePage = () => {
                         {course.category}
                       </span>
                     </div>
+
+                    {/* Featured Badge */}
+                    {course.featured && (
+                      <div className="absolute top-4 right-4">
+                        <span className="px-3 py-1.5 bg-cyan-600/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm">
+                          Featured
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Card Content Area */}
                   <div className="p-5 flex-1 flex flex-col">
-                    {/* Rating & Students */}
+
+                    {/* Level & Students */}
                     <div className="flex items-center justify-between mb-3 text-sm">
                       <div className="flex items-center gap-1.5 text-cyan-600 font-medium">
-                        <Star size={16} className="fill-cyan-500 text-cyan-500" />
-                        <span>{course.rating}</span>
+                        <span className="px-2 py-0.5 bg-cyan-50 text-cyan-700 text-xs font-semibold rounded-full border border-cyan-100">
+                          {course.level}
+                        </span>
                       </div>
                       <div className="flex items-center gap-1.5 text-cyan-600/70">
                         <Users size={16} />
-                        <span>{course.students}</span>
+                        <span>{course.students ?? 0}</span>
                       </div>
                     </div>
 
-                    {/* Title & Instructor */}
-                    <h3 className="text-lg font-bold text-gray-900 leading-tight mb-2 group-hover:text-cyan-700 transition-colors line-clamp-2">
+                    {/* Title */}
+                    <h3 className="text-lg font-bold text-gray-900 leading-tight mb-1 group-hover:text-cyan-700 transition-colors line-clamp-2">
                       {course.title}
                     </h3>
-                    <p>
-                      {course.desc.length > 100 ? course.desc.substring(0, 100) + '...' : course.desc}
+
+                    {/* Subtitle */}
+                    <p className="text-sm text-gray-500 mb-2 line-clamp-1">
+                      {course.subtitle}
                     </p>
 
-                    {/* Spacer to push bottom section down */}
-                    <div className="flex-1"></div>
+                    {/* Description */}
+                    <p className="text-sm text-gray-600">
+                      {course.description?.length > 100
+                        ? course.description.substring(0, 100) + '...'
+                        : course.description}
+                    </p>
+
+                    {/* Spacer */}
+                    <div className="flex-1" />
 
                     {/* Course Metadata */}
                     <div className="flex items-center gap-4 py-4 border-t border-cyan-50 text-sm text-gray-600">
@@ -172,27 +192,22 @@ const CoursePage = () => {
                       </div>
                     </div>
 
-                    {/* Footer: Price & Actions */}
-                    <div className="flex items-center justify-between pt-2">
-                      <div className="text-xl font-extrabold text-gray-900">
-                        Rs {course.price}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          className="p-2.5 rounded-md bg-cyan-50 hover:bg-cyan-600 text-gray-400 hover:text-white transition-all duration-300 shadow-sm hover:shadow-cyan-600/30"
-                          title="Edit Course"
-                          icon={Edit}
-                          onClick={() => handleEdit(course)}
-                        />
-
-                        <Button
-                          onClick={() => handleDelete(course._id)}
-                          className="p-1.5 text-gray-400 hover:text-white hover:bg-red-500 rounded-md transition-all"
-                          title="Delete Course"
-                          icon={Trash2}
-                        />
-                      </div>
+                    {/* Footer: Actions */}
+                    <div className="flex items-center justify-end gap-2 pt-2">
+                      <Button
+                        className="p-2.5 rounded-md bg-cyan-50 hover:bg-cyan-600 text-gray-400 hover:text-white transition-all duration-300 shadow-sm hover:shadow-cyan-600/30"
+                        title="Edit Course"
+                        icon={Edit}
+                        onClick={() => handleEdit(course)}
+                      />
+                      <Button
+                        onClick={() => handleDelete(course._id)}
+                        className="p-1.5 text-gray-400 hover:text-white hover:bg-red-500 rounded-md transition-all"
+                        title="Delete Course"
+                        icon={Trash2}
+                      />
                     </div>
+
                   </div>
                 </div>
               ))}

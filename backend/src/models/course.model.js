@@ -9,25 +9,25 @@ const imageSchema = new mongoose.Schema(
         url: { type: String, required: true },
         publicId: { type: String, required: true },
     },
-    { _id: false }
+    { _id: true }
 );
 
 // What you learn
 const whatYouLearnSchema = new mongoose.Schema(
     {
-        title: { type: String, required: true, trim: true },
-        caption: { type: String, required: true, trim: true },
+        title: { type: String, trim: true },
+        caption: { type: String, trim: true },
     },
-    { _id: false }
+    { _id: true }
 );
 
 // Curriculum
 const curriculumSchema = new mongoose.Schema(
     {
-        title: { type: String, required: true, trim: true },
-        tags: [{ type: String, trim: true }],
+        title: { type: String, trim: true },
+        tags: [{ type: String, trim: true }]
     },
-    { _id: false }
+    { _id: true }
 );
 
 const courseSchema = new mongoose.Schema(
@@ -37,15 +37,12 @@ const courseSchema = new mongoose.Schema(
 
         slug: {
             type: String,
-            required: true,
-            unique: true,
             lowercase: true,
             trim: true,
         },
 
         category: {
             type: String,
-            required: true,
             trim: true,
         },
 
@@ -83,12 +80,10 @@ const courseSchema = new mongoose.Schema(
         level: {
             type: String,
             enum: ["Beginner", "Intermediate", "Advanced"],
-            required: true,
         },
 
         duration: {
             type: String,
-            required: true,
             trim: true,
         },
 
@@ -99,7 +94,6 @@ const courseSchema = new mongoose.Schema(
 
         about: {
             type: String,
-            required: true,
             trim: true,
         },
 
@@ -109,7 +103,6 @@ const courseSchema = new mongoose.Schema(
 
         whyEnroll: {
             type: String,
-            required: true,
             trim: true,
         },
     },
@@ -118,4 +111,4 @@ const courseSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model("Course", courseSchema);
+export default mongoose.model("Course", courseSchema); 

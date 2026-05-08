@@ -172,7 +172,7 @@ const Certificate = () => {
                             <CertificateTemplate imgSrc={imgSrc} data={certData} setImgSrc={setImgSrc} />
 
                             {/* download button */}
-                            <button
+                            {/* <button
                                 onClick={handleDownload}
                                 disabled={isDownloading || !html2canvasLoaded}
                                 className={`
@@ -197,7 +197,7 @@ const Certificate = () => {
                                         <span className="text-xs font-semibold">Download</span>
                                     </div>
                                 )}
-                            </button>
+                            </button> */}
 
                         </div>
                         <p className="mt-6 text-text-label text-xs italic tracking-widest uppercase">Live Interactive Preview</p>

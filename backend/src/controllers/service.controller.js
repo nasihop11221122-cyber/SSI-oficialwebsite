@@ -68,7 +68,7 @@ export const updateService = async (req, res) => {
     try {
         let onlinePicurl;
         if (req.file) {
-           let imagePath = req.file.path;
+            let imagePath = req.file.path;
 
             const cloudResp = await cloudinary.uploader.upload(imagePath);
             onlinePicurl = cloudResp.secure_url;

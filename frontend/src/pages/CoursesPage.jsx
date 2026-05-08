@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Clock, BarChart2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -7,6 +7,7 @@ import { SecHeading } from "../components/UI/Secheading";
 import CTASection from "../components/sections/Cta";
 import useInView from "../hooks/useInView";
 import { coursesAllData } from "../constants/courses";
+import api from "../services/api";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // STATIC DATA
@@ -156,129 +157,6 @@ const FilterBar = ({ categories, activeCategory, onSelect }) => (
   </div>
 );
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FeaturedCourse
-//
-// Full-width horizontal card for the featured course.
-// Only renders when the featured course matches the active filter.
-//
-// Layout (desktop):
-//   Left (55%) → category tag + large title + description + meta + Enroll btn
-//   Right (45%) → course image with grayscale → color on hover
-//
-// Mobile: image on top, content below (stacked).
-//
-// Props:
-//   course — single course object where featured === true
-// ─────────────────────────────────────────────────────────────────────────────
-// const FeaturedCourse = ({ course }) => {
-//   const [ref, isInView] = useInView({ threshold: 0.1 });
-
-//   return (
-//     <div
-//       ref={ref}
-//       style={{
-//         opacity: isInView ? 1 : 0,
-//         transform: isInView ? "translateY(0)" : "translateY(32px)",
-//         transition: "opacity 0.65s ease, transform 0.65s cubic-bezier(0.22,1,0.36,1)",
-//       }}
-//       className="flex flex-col border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300 rounded-2xl overflow-hidden group"
-//     >
-//       <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr]">
-
-//         {/* ── Left: content ── */}
-//         <div className="flex flex-col justify-between gap-8 p-8 md:p-10 lg:p-12 border-b border-border-dark lg:border-b-0 lg:border-r">
-
-//           <div className="flex flex-col gap-5">
-//             {/* "Featured" + category row */}
-//             <div className="flex items-center gap-3">
-//               <span className="px-3 py-1 rounded-full bg-secondary text-text-dark text-xs font-semibold">
-//                 Featured
-//               </span>
-//               <span className="px-3 py-1 rounded-full border border-border-dark text-text-muted text-xs font-medium">
-//                 {course.category}
-//               </span>
-//             </div>
-
-//             {/* Title */}
-//             <h2 className="
-//               text-text-primary font-bold
-//               text-3xl md:text-4xl lg:text-5xl
-//               leading-tight tracking-tight
-//             ">
-//               {course.title}
-//             </h2>
-
-//             {/* Description */}
-//             <p className="text-text-muted text-base leading-relaxed max-w-lg">
-//               {course.description}
-//             </p>
-//           </div>
-
-//           {/* Meta row + Enroll btn */}
-//           <div className="flex flex-col gap-6">
-
-//             {/* Meta — duration | level | students */}
-//             <div className="flex items-center gap-6 flex-wrap">
-//               <span className="flex items-center gap-2 text-text-muted text-sm">
-//                 <Clock size={14} className="text-text-label" />
-//                 {course.duration}
-//               </span>
-//               <span className="flex items-center gap-2 text-text-muted text-sm">
-//                 <BarChart2 size={14} className="text-text-label" />
-//                 {course.level}
-//               </span>
-//               <span className="flex items-center gap-2 text-text-muted text-sm">
-//                 <Users size={14} className="text-text-label" />
-//                 {course.students} Students
-//               </span>
-//             </div>
-
-//             {/* Enroll btn — uses your ArrowBtn style inline */}
-//             {/* <Link
-//               to={`/courses/${course.slug}`}
-//               className="
-//                 inline-flex items-center gap-3 w-fit
-//                 px-5 py-3 rounded-full
-//                 bg-secondary text-text-dark
-//                 text-sm font-semibold
-//                 transition-all duration-300
-//                 hover:bg-accent group/btn
-//               "
-//             >
-//               <span className="
-//                 flex items-center justify-center
-//                 w-6 h-6 rounded-full bg-primary
-//                 transition-transform duration-300
-//                 group-hover/btn:rotate-45
-//               ">
-//                 <ArrowRight size={12} className="text-secondary" />
-//               </span>
-//               Enroll Now
-//             </Link> */}
-
-//           </div>
-//         </div>
-
-//         {/* ── Right: image ── */}
-//         <div className="relative overflow-hidden h-64 lg:h-auto min-h-70">
-//           <img
-//             src={course.thumbnail}
-//             alt={course.title}
-//             className="
-//               w-full h-full object-cover
-
-//               transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-//               group-hover:scale-105
-//             "
-//             loading="eager"
-//           />
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// };
 const FeaturedCourse = ({ course }) => {
   const [ref, isInView] = useInView({ threshold: 0.1 });
 
@@ -380,14 +258,7 @@ const FeaturedCourse = ({ course }) => {
           </div>
         </div>
 
-        {/* ── Right: image ── */}
-        {/* 
-          KEY FIX:
-          - Remove h-auto on lg — let the grid row define height
-          - Use absolute positioning inside a relative container
-            that fills the grid cell via self-stretch + h-full
-          - h-64 on mobile gives it explicit height when grid is single col
-        */}
+
         <div className="relative h-64 lg:h-full lg:self-stretch overflow-hidden">
           <img
             src={course.thumbnail}
@@ -403,139 +274,15 @@ const FeaturedCourse = ({ course }) => {
 };
 
 
-
-// ─────────────────────────────────────────────────────────────────────────────
-// CourseCard
-//
-// Standard grid card — used in the 3-col courses grid.
-//
-// Hover behavior:
-//   • Image: grayscale → color + scale-105
-//   • Dark overlay: opacity-0 → opacity-50
-//   • "Enroll Now" button: slides up + fades in (same as Kenzo project cards)
-//
-// Props:
-//   course     — course object
-//   animDelay  — stagger delay ms (scroll animation)
-// ─────────────────────────────────────────────────────────────────────────────
-// const CourseCard = ({ course, animDelay }) => {
-//   const [ref, isInView] = useInView({ threshold: 0.1 });
-
-//   return (
-//     <div
-//       ref={ref}
-//       style={{
-//         opacity: isInView ? 1 : 0,
-//         transform: isInView ? "translateY(0)" : "translateY(36px)",
-//         transition: `opacity 0.6s ease ${animDelay}ms, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${animDelay}ms`,
-//       }}
-//       className="flex flex-col border border-border-dark rounded-2xl overflow-hidden group"
-//     >
-
-//       {/* ── Image area ── */}
-//       <div className="relative overflow-hidden aspect-16/10 shrink-0">
-
-//         {/* Course image — grayscale → color on hover */}
-//         <img
-//           src={course.thumbnail}
-//           alt={course.title}
-//           className="
-//             w-full h-full object-cover
-//             grayscale group-hover:grayscale-0
-//             transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-//             group-hover:scale-105
-//           "
-//           loading="lazy"
-//         />
-
-//         {/* Dark overlay */}
-//         <div className="
-//           absolute inset-0 bg-primary
-//           opacity-0 group-hover:opacity-50
-//           transition-opacity duration-400
-//         " />
-
-//         {/* "Enroll Now" — slides up + fades in on hover */}
-//         <div className="
-//           absolute inset-0 flex items-center justify-center
-//           opacity-0 group-hover:opacity-100
-//           translate-y-2 group-hover:translate-y-0
-//           transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]
-//         ">
-//           <Link
-//             to={`/courses/${course.slug}`}
-//             className="
-//               inline-flex items-center gap-2
-//               bg-secondary text-text-dark
-//               px-4 py-2.5 rounded-full
-//               text-xs font-semibold
-//             "
-//           >
-//             <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary">
-//               <ArrowRight size={9} className="text-secondary" />
-//             </span>
-//             Enroll Now
-//           </Link>
-//         </div>
-
-//       </div>
-
-//       {/* ── Card body ── */}
-//       <div className="flex flex-col gap-3 p-5 flex-1">
-
-//         {/* Category + Level tags row */}
-//         <div className="flex items-center gap-2 flex-wrap">
-//           <span className="
-//             px-2.5 py-0.5 rounded-full border border-border-dark
-//             text-text-label text-[11px] font-medium
-//           ">
-//             {course.category}
-//           </span>
-//           <span className={`
-//             px-2.5 py-0.5 rounded-full border text-[11px] font-medium
-//             ${LEVEL_COLORS[course.level]}
-//           `}>
-//             {course.level}
-//           </span>
-//         </div>
-
-//         {/* Course title */}
-//         <h3 className="
-//            font-semibold text-lg leading-snug
-//            transition-colors
-//         ">
-//           {course.title}
-//         </h3>
-
-//         {/* Description */}
-//         <p className="text-text-muted text-sm leading-relaxed line-clamp-2 flex-1">
-//           {course.description}
-//         </p>
-
-//         {/* Divider */}
-//         <div className="h-px bg-border-dark" />
-
-//         {/* Meta row: duration + students */}
-//         <div className="flex items-center justify-between">
-//           <span className="flex items-center gap-1.5 text-text-muted text-xs">
-//             <Clock size={12} className="text-text-label" />
-//             {course.duration}
-//           </span>
-//           <span className="flex items-center gap-1.5 text-text-muted text-xs">
-//             <Users size={12} className="text-text-label" />
-//             {course.students} Students
-//           </span>
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// };
 const CourseCard = ({ course, animDelay }) => {
   const [ref, isInView] = useInView({ threshold: 0.1 });
 
+
+
+
+
   return (
-    <Link to={`/courses/${course.id}`}>
+    <Link to={`/courses/${course._id}`}>
       <div
         ref={ref}
         style={{
@@ -553,7 +300,7 @@ const CourseCard = ({ course, animDelay }) => {
         <div className="relative overflow-hidden aspect-16/10 shrink-0">
 
           <img
-            src={course.thumbnail}
+            src={course.thumbnail?.url}
             alt={course.title}
             className="
             w-full h-full object-cover
@@ -570,61 +317,11 @@ const CourseCard = ({ course, animDelay }) => {
           transition-opacity duration-400
         " />
 
-          {/* <div className="
-          absolute inset-0 flex items-center justify-center
-          opacity-0 group-hover:opacity-100
-          translate-y-2 group-hover:translate-y-0
-          transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]
-        ">
-          <Link
-            to={`/courses/${course.slug}`}
-            className="
-              inline-flex items-center gap-2
-              bg-secondary text-text-dark
-              px-4 py-2.5 rounded-full
-              text-xs font-semibold
-            "
-            style={{ fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em" }}
-          >
-            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary">
-              <ArrowRight size={9} className="text-secondary" />
-            </span>
-            Enroll Now
-          </Link>
-        </div> */}
 
         </div>
 
         {/* ── Card body ── */}
         <div className="flex flex-col gap-3 p-5 flex-1">
-
-          {/* Category + Level tags */}
-          {/* <div className="flex items-center gap-2 flex-wrap">
-          <span
-            className="px-2.5 py-0.5 rounded-full border border-border-dark text-text-label"
-            style={{
-              fontSize: "10.5px",
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-            }}
-          >
-            {course.category}
-          </span>
-          <span
-            className={`px-2.5 py-0.5 rounded-full border ${LEVEL_COLORS[course.level]}`}
-            style={{
-              fontSize: "10.5px",
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-            }}
-          >
-            {course.level}
-          </span>
-        </div> */}
 
           {/* Course title — DM Serif Display for authority + warmth */}
           <h3
@@ -659,10 +356,10 @@ const CourseCard = ({ course, animDelay }) => {
           </p>
 
           {/* Divider */}
-          <div className="h-px bg-gray-200" />
+          {/* <div className="h-px bg-gray-200" /> */}
 
           {/* Meta row */}
-          <div className="flex items-center justify-between">
+          {/* <div className="flex items-center justify-between">
             <span
               className="flex items-center gap-1.5 text-text-muted"
               style={{
@@ -687,7 +384,7 @@ const CourseCard = ({ course, animDelay }) => {
               <Users size={12} className="text-text-label" />
               {course.students} Students
             </span>
-          </div>
+          </div> */}
 
         </div>
       </div>
@@ -722,6 +419,9 @@ const EmptyState = ({ category }) => (
 //   gridCourses    → all non-featured courses matching active filter
 // ─────────────────────────────────────────────────────────────────────────────
 const CoursesPage = () => {
+
+
+  let [coursesData, setCoursesData] = useState([])
   let COURSES_DATA = coursesAllData;
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -753,6 +453,24 @@ const CoursesPage = () => {
 
   const hasResults = showFeatured || finalGridCourses.length > 0;
 
+
+
+
+
+
+  useEffect(() => {
+    async function getAllCourses() {
+      try {
+        const response = await api.get("/api/getCourses");
+        console.log("COURSES DATA", response.data.data);
+        setCoursesData(response.data.data)
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    getAllCourses();
+  }, [])
+
   return (
     <main>
 
@@ -781,11 +499,11 @@ const CoursesPage = () => {
           )} */}
 
           {/* Courses grid */}
-          {finalGridCourses.length > 0 && (
+          {coursesData?.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {finalGridCourses.map((course, idx) => (
+              {coursesData?.map((course, idx) => (
                 <CourseCard
-                  key={course.id}
+                  key={course._id}
                   course={course}
                   // Stagger per column position — resets each row
                   animDelay={(idx % 3) * 80}
