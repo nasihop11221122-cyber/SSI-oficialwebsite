@@ -203,22 +203,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import React, { useState, useEffect } from 'react'
 import { Button } from '../components/common/Button'
 import { ServiceForm } from '../components/forms/ServiceForm'
@@ -447,13 +431,19 @@ const ServicesPage = () => {
                 )}
             </div>
 
-            {/* Modal — untouched */}
-              {openModal && <ServiceForm
+            {/* Modal Popup */}
+            <Modal
+                isOpen={openModal}
+                onClose={() => setOpenModal(false)}
+                title={mode === "edit" ? "Edit Service" : "Create Service"}
+            >
+                <ServiceForm
                     mode={mode}
                     initialData={selectedService}
                     closeModal={() => setOpenModal(false)}
                     refreshServices={fetchServices}
-                />}
+                />
+            </Modal>
         </div>
     )
 }

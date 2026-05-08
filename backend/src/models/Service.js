@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 const BenefitSchema = new mongoose.Schema(
   {
-    title:   { type: String, required: true, trim: true },
+    title: { type: String, required: true, trim: true },
     caption: { type: String, required: true, trim: true },
   },
   { _id: false }   // no extra _id for embedded subdocs
@@ -13,16 +13,16 @@ const BenefitSchema = new mongoose.Schema(
 
 const SubCategorySchema = new mongoose.Schema(
   {
-    id:          { type: String, required: true, trim: true },  // e.g. "1-1"
-    title:       { type: String, required: true, trim: true },
-    subtitle:    { type: String, trim: true },
+    id: { type: String, required: true, trim: true },  // e.g. "1-1"
+    title: { type: String, required: true, trim: true },
+    subtitle: { type: String, trim: true },
     description: { type: String, required: true, trim: true },
-    about:       { type: String, trim: true },
-    images:      [{ type: String, trim: true }],                // array of URLs
-    benefits:    [BenefitSchema],
-    whyTake:     { type: String, trim: true },
+    about: { type: String, trim: true },
+    images: [{ type: String, trim: true }],                // array of URLs
+    benefits: [BenefitSchema],
+    whyTake: { type: String, trim: true },
   },
-  { _id: false }
+  { _id: true }
 );
 
 
@@ -30,9 +30,9 @@ const SubCategorySchema = new mongoose.Schema(
 // ─── Main Schema ──
 const ServiceSchema = new mongoose.Schema(
   {
-    id:            { type: Number, required: true, unique: true },
-    title:         { type: String, required: true, trim: true },
-    thumbnail:     { type: String, trim: true },
+    id: { type: Number, required: true, unique: true },
+    title: { type: String, required: true, trim: true },
+    thumbnail: { type: String, trim: true },
     subCategories: [SubCategorySchema],
   },
   { timestamps: true }
