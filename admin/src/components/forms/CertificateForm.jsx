@@ -287,9 +287,9 @@ export const CertificateForm = ({ mode, initialData, closeModal, refreshCertific
     };
 
     return (
-        <form 
-            onSubmit={handleSubmit} 
-            className="flex flex-col gap-4" 
+        <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-4"
             style={{ fontFamily: font }}
         >
             {/* Form Header */}
@@ -301,23 +301,23 @@ export const CertificateForm = ({ mode, initialData, closeModal, refreshCertific
             </div>
 
             <div className="grid gap-3">
-                <input 
-                    type="text" 
-                    name="stdName" 
+                <input
+                    type="text"
+                    name="stdName"
                     placeholder="Student Name"
                     value={formData.stdName}
-                    onChange={handleChange} 
+                    onChange={handleChange}
                     required
                     style={inputStyle}
                     onFocus={(e) => e.target.style.borderColor = '#171717'}
                     onBlur={(e) => e.target.style.borderColor = '#D1D1D1'}
                 />
 
-                <textarea 
-                    name="desc" 
+                <textarea
+                    name="desc"
                     placeholder="Enter Certificate Description"
                     value={formData.desc}
-                    onChange={handleChange} 
+                    onChange={handleChange}
                     rows={3}
                     style={inputStyle}
                     className="resize-none"
@@ -327,12 +327,12 @@ export const CertificateForm = ({ mode, initialData, closeModal, refreshCertific
             </div>
 
             <div className="grid gap-3">
-                <input 
-                    type="text" 
-                    name="code" 
+                <input
+                    type="text"
+                    name="code"
                     placeholder="Certificate Code"
                     value={formData.code}
-                    onChange={handleChange} 
+                    onChange={handleChange}
                     required
                     style={inputStyle}
                     onFocus={(e) => e.target.style.borderColor = '#171717'}
@@ -343,23 +343,23 @@ export const CertificateForm = ({ mode, initialData, closeModal, refreshCertific
             <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1">
                     <label style={{ fontSize: '11px', color: '#888888', textTransform: 'uppercase' }}>Issue Date</label>
-                    <input 
-                        type="date" 
-                        name="date" 
+                    <input
+                        type="date"
+                        name="date"
                         value={formData.date}
-                        onChange={handleChange} 
+                        onChange={handleChange}
                         required
                         style={inputStyle}
                     />
                 </div>
                 <div className="flex flex-col gap-1">
                     <label style={{ fontSize: '11px', color: '#888888', textTransform: 'uppercase' }}>Authorized Signatory</label>
-                    <input 
-                        type="text" 
-                        name="ceoName" 
+                    <input
+                        type="text"
+                        name="ceoName"
                         placeholder="CEO Name"
                         value={formData.ceoName}
-                        onChange={handleChange} 
+                        onChange={handleChange}
                         required
                         style={inputStyle}
                     />

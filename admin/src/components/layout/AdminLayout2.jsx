@@ -17,18 +17,18 @@
 import { Outlet } from "react-router-dom";
 // import AdminSidebar from '../AdminSidebar.jsx'
 
-const AdminLayout2 = () => (
-  <div className="flex h-screen overflow-hidden bg-bg-dark">
+// const AdminLayout2 = () => (
+//   <div className="flex h-screen overflow-hidden bg-bg-dark">
 
     {/* Fixed sidebar */}
     {/* <AdminSidebar /> */}
 
-    {/* Scrollable main content */}
-    <main className="flex-1 overflow-y-auto">
-      <Outlet />
-    </main>
+//     {/* Scrollable main content */}
+//     <main className="flex-1 overflow-y-auto">
+//       <Outlet />
+//     </main>
 
-  </div>
-);
+//   </div>
+// );
 
-export default AdminLayout2;
+// export default AdminLayout2;

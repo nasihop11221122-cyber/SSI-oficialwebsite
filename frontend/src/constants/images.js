@@ -31,27 +31,12 @@ export const hostalThumbnail = "https://res.cloudinary.com/dzo12ba3f/image/uploa
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 export const askarThumbnail = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777345758/Thumbnail_sydhvj.jpg"
 export const askarImage1 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777345756/3_jvwqvj.jpg"
 export const askarImage2 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777345759/Untitled-1_mn5doo.jpg"
 export const askarImage3 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777441258/askarProductSection_t9i7kc.jpg"
 export const askarImage4 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777441298/8_l9azn4.jpg"
 export const askarImage5 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777441298/5_jyk8pn.jpg"
-
-
-
 
 
 
@@ -74,18 +59,10 @@ export const creditImage4 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v
 
 
 
-
-
-
-
-
 export const logoDesign1 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442530/1_dlnx5i.jpg"
 export const logoDesign2 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442529/SIS_logo_sf52ve.jpg"
 export const logoDesign3 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442525/2_nvtz3o.jpg"
 export const logoDesign4 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442523/Thumbnail_hdnwrz.jpg"
-
-
-
 
 
 
@@ -96,11 +73,6 @@ export const thumbnailImage2 = "https://res.cloudinary.com/dzo12ba3f/image/uploa
 export const thumbnailImage3 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442920/Fiverr_Class_01_thumbnail_buahcd.jpg"
 export const thumbnailImage4 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442921/Freelancing_growth_thumbnail_wwhwru.jpg"
 export const thumbnailImage5 = "https://res.cloudinary.com/dzo12ba3f/image/upload/v1777442926/Thumbnial_fimka9.jpg"
-
-
-
-
-
 
 
 

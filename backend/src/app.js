@@ -38,7 +38,7 @@ import eventRoutes from './routes/events.routes.js'
 app.use('/api', eventRoutes)
 
 import resultRoutes from './routes/results.routes.js'
-app.use('/api', resultRoutes);
+app.use('/api', resultRoutes); 
 
 import ServiceRoutes from './routes/services.routes.js'
 app.use('/api', ServiceRoutes);

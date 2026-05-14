@@ -308,11 +308,11 @@ const CropModal = ({
 
     return (
         // ── Backdrop ──────────────────────────────────────────────────────
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[200] flex items-center overflow-y-auto justify-center p-4 bg-black/70 backdrop-blur-sm">
 
             {/* ── Modal — width prop se control hoti hai ─────────────────── */}
             <div
-                className="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+                className="bg-white rounded-3xl shadow-2xl flex flex-col"
                 style={{ width: modalWidth, maxWidth: '95vw', maxHeight: '95vh' }}
             >
 

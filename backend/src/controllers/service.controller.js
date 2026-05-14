@@ -1,111 +1,264 @@
-import Service from '../models/Service.js'
+import Service from '../models/Service.js';
 import cloudinary from '../config/cloudinary.js';
-import fs from 'fs'
+import fs from 'fs';
+import mongoose from 'mongoose';
+
+// ─── Helper: upload one local file to Cloudinary then delete it ───────────────
+const uploadToCloud = async (localPath) => {
+    const result = await cloudinary.uploader.upload(localPath);
+    fs.unlinkSync(localPath);          // remove temp file after upload
+    return result.secure_url;
+};
+
+// ─── Helper: build a lookup map from multer files array ──────────────────────
+// req.files (from upload.any()) is an array like:
+// [
+//   { fieldname: 'thumbnail',     path: '...' },
+//   { fieldname: 'subImage_0_0',  path: '...' },
+//   { fieldname: 'subImage_0_1',  path: '...' },
+//   { fieldname: 'subImage_1_0',  path: '...' },
+// ]
+// This turns it into:  { thumbnail: fileObj, subImage_0_0: fileObj, ... }
+const buildFileMap = (files = []) => {
+    return files.reduce((map, file) => {
+        map[file.fieldname] = file;
+        return map;
+    }, {});
+};
 
 
+// ═══════════════════════════════════════════════════════════════════════════
+// CREATE SERVICE  →  POST /api/services
+// ═══════════════════════════════════════════════════════════════════════════
 
 export const createService = async (req, res) => {
-    // console.log(req.body.title, 'title');
-    const { title, desc, tags } = req.body;
-    const imagePath = req.file.path;
+    const { id, title, subCategories: subCatJSON } = req.body;
 
     try {
-        let onlinePicurl;
 
-        if (imagePath) {
-            const cloudResp = await cloudinary.uploader.upload(imagePath);
-            onlinePicurl = cloudResp.secure_url;
-
-            fs.unlinkSync(imagePath);
+        // ── 1. Check for duplicate ──────────────────────────────────────────
+        const exists = await Service.findOne({ id });
+        if (exists) {
+            return res.status(400).json({
+                msg: 'A service with this ID already exists.',
+                success: false
+            });
         }
 
-        const existService = await Service.findOne({ title: title })
-        if (existService) {
-            res.status(401).json({ msg: 'This service Already Created with This title', success: false })
+        // ── 2. Build file map from multer ───────────────────────────────────
+        const fileMap = buildFileMap(req.files);
+
+        // ── 3. Upload thumbnail ─────────────────────────────────────────────
+        let thumbnailUrl = '';
+        if (fileMap['thumbnail']) {
+            thumbnailUrl = await uploadToCloud(fileMap['thumbnail'].path);
         }
 
+        // ── 4. Parse subCategories JSON sent from frontend ──────────────────
+        let subCategories = [];
+        if (subCatJSON) {
+            subCategories = JSON.parse(subCatJSON);
+        }
+
+        // ── 5. Upload each subCategory image and inject the URL ─────────────
+        // Frontend sends files as:  subImage_0_0, subImage_0_1, subImage_1_0 …
+        for (let subIdx = 0; subIdx < subCategories.length; subIdx++) {
+            const imageUrls = [];
+
+            for (let imgIdx = 0; imgIdx < subCategories[subIdx].images.length; imgIdx++) {
+                const key = `subImage_${subIdx}_${imgIdx}`;
+
+                if (fileMap[key]) {
+                    // New file uploaded → push Cloudinary URL
+                    const url = await uploadToCloud(fileMap[key].path);
+                    imageUrls.push(url);
+                } else {
+                    // No file for this slot → keep whatever string was sent (empty or existing URL)
+                    imageUrls.push(subCategories[subIdx].images[imgIdx] || '');
+                }
+            }
+
+            subCategories[subIdx].images = imageUrls;
+        }
+
+        // ── 6. Save to DB ───────────────────────────────────────────────────
         const newService = await Service.create({
+            id,
             title,
-            desc,
-            tags,
-            image: onlinePicurl
-        })
+            thumbnail: thumbnailUrl,
+            subCategories
+        });
 
         return res.status(201).json({
             msg: 'Service created successfully',
             success: true,
             service: newService
         });
+
+    } catch (error) {
+        res.status(500).json({ msg: error.message, success: false });
     }
-    catch (error) {
-        res.status(500).json({ message: error.message })
-    }
-}
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// GET ALL SERVICES  →  GET /api/services
+// ═══════════════════════════════════════════════════════════════════════════
 
 export const getService = async (req, res) => {
     try {
-
-        const AllServices = await Service.find();
-        // console.log(AllServices, 'all services');
+        const allServices = await Service.find().sort({ id: 1 });
 
         res.status(200).json({
-            msg: "found All services",
-            AllServices: AllServices
-        })
+            msg: 'Found all services',
+            success: true,
+            AllServices: allServices,
 
+        });
+
+    } catch (error) {
+        res.status(500).json({ msg: error.message, success: false });
     }
+};
 
-    catch (error) {
-        res.status(500).json(error.message)
-    }
 
-}
 
-export const updateService = async (req, res) => {
-    const { id } = req.params;
-    const { title, desc, tags } = req.body;
 
+
+
+
+ 
+export const getSubService = async (req, res) => {
     try {
-        let onlinePicurl;
-        if (req.file) {
-            let imagePath = req.file.path;
+        const { subServiceId, serviceId } = req.params; 
 
-            const cloudResp = await cloudinary.uploader.upload(imagePath);
-            onlinePicurl = cloudResp.secure_url;
-
-            file.unlinkSync(imagePath);
+        if (!subServiceId) {
+            return res.status(400).json({ msg: 'Sub Service ID is required', success: false });
         }
 
-        const updateData = {
-            title,
-            desc,
-            tags,
-        }
 
-        if (onlinePicurl) {
-            updateData.image = onlinePicurl;
-        }
-        const updateService = await Service.findByIdAndUpdate(id, updateData, { new: true });
 
-        if (!updateService) {
+      
+
+        const service = await Service.findOne({_id: serviceId});
+console.log(subServiceId, service)
+        if (!service) {
             return res.status(404).json({ msg: 'Service not found', success: false });
         }
 
-        return res.status(200).json({ msg: 'service updated', updateService, success: true })
+
+       const SubService = service?.subCategories?.find((subService)=>{
+        
+            if(subService._id.toString() === subServiceId.toString()){
+                return subService;
+            }
+        })
+
+
+        if(!SubService){
+            return res.status(404).json({ msg: 'Sub Service not found', success: false });
+        }
+let serviceObj= service.toObject()
+delete serviceObj.subCategories
+
+        res.status(200).json({
+            msg: 'Sub Service found successfully',
+            success: true,
+            subService: SubService,
+            service: serviceObj
+        });
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ msg: error.message, success: false });
     }
-    catch (error) {
-        res.status(500).json(error.message);
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// UPDATE SERVICE  →  PUT /api/services/:id
+// ═══════════════════════════════════════════════════════════════════════════
+
+export const updateService = async (req, res) => {
+    const { id } = req.params;          // MongoDB _id
+    const { title, subCategories: subCatJSON } = req.body;
+
+    try {
+
+        // ── 1. Build file map ───────────────────────────────────────────────
+        const fileMap = buildFileMap(req.files);
+
+        // ── 2. Upload new thumbnail if provided, else keep existing ─────────
+        const existing = await Service.findById(id);
+        if (!existing) {
+            return res.status(404).json({ msg: 'Service not found', success: false });
+        }
+
+        let thumbnailUrl = existing.thumbnail;      // keep old URL by default
+        if (fileMap['thumbnail']) {
+            thumbnailUrl = await uploadToCloud(fileMap['thumbnail'].path);
+        }
+
+        // ── 3. Parse subCategories JSON ─────────────────────────────────────
+        let subCategories = existing.subCategories; // keep old data by default
+        if (subCatJSON) {
+            subCategories = JSON.parse(subCatJSON);
+        }
+
+        // ── 4. Upload new subCategory images, keep existing URLs otherwise ───
+        for (let subIdx = 0; subIdx < subCategories.length; subIdx++) {
+            const imageUrls = [];
+
+            for (let imgIdx = 0; imgIdx < subCategories[subIdx].images.length; imgIdx++) {
+                const key = `subImage_${subIdx}_${imgIdx}`;
+
+                if (fileMap[key]) {
+                    // New file → upload and use new URL
+                    const url = await uploadToCloud(fileMap[key].path);
+                    imageUrls.push(url);
+                } else {
+                    // No new file → keep whatever the frontend sent (existing URL or empty)
+                    imageUrls.push(subCategories[subIdx].images[imgIdx] || '');
+                }
+            }
+
+            subCategories[subIdx].images = imageUrls;
+        }
+
+        // ── 5. Save updates ─────────────────────────────────────────────────
+        const updated = await Service.findByIdAndUpdate(
+            id,
+            { title, thumbnail: thumbnailUrl, subCategories },
+            { new: true }
+        );
+
+        return res.status(200).json({
+            msg: 'Service updated successfully',
+            success: true,
+            service: updated
+        });
+
+    } catch (error) {
+        res.status(500).json({ msg: error.message, success: false });
     }
-}
+};
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DELETE SERVICE  →  DELETE /api/services/:id
+// ═══════════════════════════════════════════════════════════════════════════
 
 export const deleteService = async (req, res) => {
     try {
         const { id } = req.params;
-        await Service.findByIdAndDelete(id);
+        const deleted = await Service.findByIdAndDelete(id);
 
-        res.status(200).json({ msg: 'course deleted successfully', success: true })
+        if (!deleted) {
+            return res.status(404).json({ msg: 'Service not found', success: false });
+        }
+
+        res.status(200).json({ msg: 'Service deleted successfully', success: true });
+
+    } catch (error) {
+        res.status(500).json({ msg: error.message, success: false });
     }
-    catch (error) {
-        res.status(500).json({ message: error.message })
-    }
-}
+};

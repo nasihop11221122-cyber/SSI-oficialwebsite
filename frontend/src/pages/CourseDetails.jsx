@@ -17,6 +17,7 @@ import useInView from "../hooks/useInView";
 import { EnrollmentModal } from "../components/common/EnrollmentModel";
 import HeroCarousel from "../components/common/Carousel";
 import api from "../services/api";
+import { ArrowBtn } from "../components/UI/ArrowBtn";
 
 const getSafeImageUrl = (image) => {
   if (typeof image === "string") return image;

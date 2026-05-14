@@ -7,7 +7,7 @@
 //  RichImage      → full-width image
 //  WhySection     → full-width text block
 
-import React, { memo } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { SecHeading } from "../components/UI/Secheading.jsx";
@@ -21,6 +21,7 @@ import {
     getServiceBodyContent,
     SSI_SERVICES,
 } from "../constants/servicesPageData.js";
+import api from "../services/api.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DetailHero
@@ -371,69 +372,37 @@ const NotFound = () => (
     </section>
 );
 
-// ─────────────────────────────────────────────────────────────────────────────
-// ServiceDetailPage  (default export)
-// Reads :slug from URL → looks up service → renders all sections.
-// If slug is invalid → renders NotFound.
-// ─────────────────────────────────────────────────────────────────────────────
-// const ServiceDetails = () => {
-//     const { id } = useParams();
-//     const service = getServiceById(id);
-//     const benefits = getServiceBenefits();
-//     const body = getServiceBodyContent();
-
-//     console.log("The console from service detials, ", service)
-//     // Unknown id — 404-style fallback
-//     if (!service) return <NotFound />;
-
-//     return (
-//         <main>
-
-//             {/* 1. Hero — title + subtitle */}
-//             <DetailHero
-//                 title={service.title}
-//                 subtitle={service.subtitle}
-//             />
-
-//             {/* 2. Two hero images */}
-//             <HeroImages images={service.heroImages} />
-
-//             {/* 3. About + Benefits (two-column) */}
-//             <AboutSection content={body} benefits={benefits} />
-
-//             {/* 4. Tuning in section */}
-//             <TuningSection content={body} />
-
-//             {/* 5. Full-width rich image */}
-//             <RichImage src={service.richImage} />
-
-//             {/* 6. Why you should section */}
-//             <WhySection content={body} />
-
-//             {/* 7. CTA */}
-//             <CTASection />
-
-//         </main>
-//     );
-// };
-
 
 
 const ServiceDetails = () => {
-    const { id } = useParams();
+    const { subServiceId: id, serviceId } = useParams();
 
     // ── Find matching subcategory + its parent category ──
-    let service = null;
-    let parentCategory = null;
+    let [service, setService] = useState()
+    let [parentCategory, setParentCategory] = useState()
 
-    for (const category of SSI_SERVICES) {
-        const matched = category.subCategories.find(sub => sub.id === id);
-        if (matched) {
-            service = matched;
-            parentCategory = category;
-            break;
-        }
-    }
+    useEffect(() => {
+        api.get(`/api/services/getSubService/${id}/${serviceId}`)
+            .then(response => {
+                setService(response.data.subService)
+                setParentCategory(response.data.service);
+            })
+            .catch(error => {
+                console.error('Error fetching service:', error);
+            });
+    }, [id])
+
+    // let service = null;
+    // let parentCategory = null;
+
+    // for (const category of SSI_SERVICES) {
+    //     const matched = category.subCategories.find(sub => sub.id === id);
+    //     if (matched) {
+    //         service = matched;
+    //         parentCategory = category;
+    //         break;
+    //     }
+    // }
 
     if (!service) return <NotFound />;
 
@@ -476,7 +445,7 @@ const ServiceDetails = () => {
     };
 
 
-    
+
     return (
         <main>
             <DetailHero

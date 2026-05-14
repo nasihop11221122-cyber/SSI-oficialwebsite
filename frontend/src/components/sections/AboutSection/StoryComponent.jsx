@@ -139,19 +139,19 @@ const StoryComponent = () => {
 
                     <img
                         ref={leftImg}
-                        src="/images/About/about-img-1.webp"
+                        src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054586/file_qd9o9h.webp"
                         className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 left-0"
                     />
 
                     <img
                         ref={centerImg}
-                        src="/images/About/about-img-2.webp"
+                        src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054583/file_dopmcv.webp"
                         className="absolute w-[38%] h-[90%] object-cover rounded-2xl top-[10%] left-1/2 -translate-x-1/2"
                     />
 
                     <img
                         ref={rightImg}
-                        src="/images/About/about-img-3.webp"
+                        src="https://res.cloudinary.com/dzo12ba3f/image/upload/v1778054582/file_o4rme5.webp"
                         className="absolute w-[28%] h-[85%] object-cover rounded-2xl top-0 right-0"
                     />
 
