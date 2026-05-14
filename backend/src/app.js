@@ -1,12 +1,15 @@
 import express from 'express';
+import cookieParser from 'cookie-parser'
 import cors from 'cors';
 import env from 'dotenv'
 
 env.config();
 const app = express();
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = ["https://ssibannu.com", "https://www.ssibannu.com", 'http://localhost:5173', 'http://localhost:5174'];
+
 
 // app.use(cors({
 //     origin: process.env.FRONTEND_URL,
@@ -22,23 +25,26 @@ app.use(cors({
 }));
 
 
+
+
 app.get('/api/testing', (req, res) => {
     res.status(200).send('ssi backend is working');
 })
 
 
+
+import AuthRoutes from './routes/auth.routes.js'
+app.use('/api', AuthRoutes)
+
 // initializing routes...
 import applyRoutes from './routes/apply.routes.js'
 app.use('/api', applyRoutes);
-
-// import courseRoutes from './routes/courses.routes.js'
-// app.use('/api', courseRoutes)
 
 import eventRoutes from './routes/events.routes.js'
 app.use('/api', eventRoutes)
 
 import resultRoutes from './routes/results.routes.js'
-app.use('/api', resultRoutes); 
+app.use('/api', resultRoutes);
 
 import ServiceRoutes from './routes/services.routes.js'
 app.use('/api', ServiceRoutes);
