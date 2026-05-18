@@ -841,7 +841,7 @@ const ProjectModel = () => {
         setShots(prev => {
             const item = prev[idx];
             if (item.type === "new") URL.revokeObjectURL(item.preview);
-            return prev.filter((_, i) => i !== idx);
+            return prev?.filter((_, i) => i !== idx);
         });
     };
 
@@ -852,7 +852,7 @@ const ProjectModel = () => {
         setForm({ ...form, Features: list });
     };
     const addFeature = () => setForm({ ...form, Features: [...form.Features, { title: "", caption: "", image: "" }] });
-    const removeFeature = idx => setForm({ ...form, Features: form.Features.filter((_, i) => i !== idx) });
+    const removeFeature = idx => setForm({ ...form, Features: form?.Features?.filter((_, i) => i !== idx) });
 
     /* ── Reset ───────────────────────────────────────────────────────── */
     const reset = () => {
@@ -880,14 +880,12 @@ const ProjectModel = () => {
             if (thumb) fd.append("image", thumb);
 
             if (isUpdate) {
-                const kept = shots
-                    .filter(s => s.type === "existing")
+                const kept = shots?.filter(s => s.type === "existing")
                     .map(({ url, publicId }) => ({ url, publicId }));
                 fd.append("existingScreenshots", JSON.stringify(kept));
             }
 
-            shots
-                .filter(s => s.type === "new")
+            shots?.filter(s => s.type === "new")
                 .forEach(s => fd.append("screenshots", s.file));
 
             const { data } = isUpdate
