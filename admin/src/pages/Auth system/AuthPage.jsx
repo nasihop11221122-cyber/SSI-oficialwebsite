@@ -67,7 +67,7 @@ const AuthPage = () => {
     if (mode === "signup") {
       try {
         const response = await api.post('api/auth/signup', signupData);
-        if (res.success === true) {
+        if (response.data.success === true) {
           navigate('/')
           setMessage(res.data.msg)
         }
@@ -76,7 +76,7 @@ const AuthPage = () => {
       }
       catch (error) {
         console.log(error.message);
-        setMessage(res.data.msg)
+        setMessage(response.data.msg)
       }
     }
     else {
