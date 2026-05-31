@@ -69,7 +69,7 @@ const AuthPage = () => {
         const response = await api.post('api/auth/signup', signupData);
         if (response.data.success === true) {
           navigate('/')
-          setMessage(res.data.msg)
+          setMessage(response.data.msg)
         }
         console.log(response.data);
         setMessage(response.data.msg);
@@ -79,6 +79,7 @@ const AuthPage = () => {
         setMessage(response.data.msg)
       }
     }
+
     else {
       // login calling...
       try {
@@ -88,33 +89,47 @@ const AuthPage = () => {
           navigate('/')
           setMessage(res.data.msg)
         }
-
       }
+
       catch (error) {
         console.log(error.message);
-        setMessage(res.data.msg)
+        setMessage('something went wrong')
       }
     }
   };
 
 
-  const handleGoogleLogin = async (response) => {
+  const handleGoogleAuth = async (response) => {
+    const googleToken = response.credential;
+
+    // uses your existing mode state — no extra prop needed
+    const endpoint = mode === 'login'
+      ? '/api/auth/google/login'
+      : '/api/auth/google/signup';
+
     try {
+      const res = await api.post(endpoint, { googleToken });
+      setMessage(res.data.msg);
+      navigate('/');
 
-      const res = await api.post('api/auth/google',
-        { googleToken: response.credential }
-      );
+    } catch (error) {
+      const data = error.response?.data;
 
-      localStorage.setItem('googleToken', res.data.googleToken);
+      // backend sends action:'signup' or action:'login' to guide the user
+      if (data?.action === 'signup') {
+        setMessage(data.msg);          // "No account found, please signup"
+        setMode('signup');             // flip the card to signup form
+        return;
+      }
+      if (data?.action === 'login') {
+        setMessage(data.msg);          // "Already registered, please login"
+        setMode('login');              // flip the card to login form
+        return;
+      }
 
-      navigate('/')
-
+      setMessage(data?.msg || 'Google authentication failed.');
     }
-    catch (error) {
-      console.log(error.message);
-    }
-
-  }
+  };
 
   return (
     <div className="min-h-screen bg-bg-light flex items-center justify-center px-4 py-6">
@@ -305,7 +320,7 @@ const AuthPage = () => {
               </div>
 
               <GoogleLogin
-                onSuccess={handleGoogleLogin}
+                onSuccess={handleGoogleAuth}
                 onError={() => console.log('login failed')}
               />
             </motion.div>

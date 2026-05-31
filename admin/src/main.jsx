@@ -8,6 +8,7 @@ import App from './App.jsx'
 createRoot(document.getElementById('root')).render(
 
 
+  // console.log(import.meta.env.VITE_GOOGLE_CLIENT_ID, 'frontend google id')
   <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
     <BrowserRouter>
       <App />

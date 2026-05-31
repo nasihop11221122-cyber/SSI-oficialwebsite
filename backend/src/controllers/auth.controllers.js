@@ -3,12 +3,6 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 
 
-// Google Client id Setup...
-import { OAuth2Client } from 'google-auth-library';
-const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID)
-
-
-
 
 export const Signup = async (req, res) => {
     const { fullName, email, password } = req.body;
@@ -90,63 +84,6 @@ export const Login = async (req, res) => {
         return res.status(500).json(error.message)
     }
 }
-
-
-
-// google login handler...
-export const GoogelLogin = async (req, res) => {
-    try {
-        const { googleToken } = req.body;
-        console.log(googleToken, 'google token');
-
-        const ticket = await client.verifyIdToken({
-            idToken: googleToken,
-            audience: process.env.GOOGLE_CLIENT_ID
-        });
-
-        const payload = ticket.getPayload();
-        console.log(payload, 'payload from google login');
-
-        const { sub, email, name, picture } = payload;
-
-
-        let user = await User.findOne({ email });
-        // console.log('user from db', user);
-
-        if (!user) {
-            await User.create({
-                fullName: name,
-                email,
-                googleId: sub, // using google id as password (hashed)
-                avatar: picture,
-                provider: 'google',
-            });
-        }
-
-        //granting cookies...
-        const token = jwt.sign(
-            { id: user._id },
-            process.env.TOKEN_KEY,
-            { expiresIn: "7d" }   //token expires...
-        );
-
-        console.log(token, 'token from local login')
-
-        res.cookie('userTokens', token, {
-            httpOnly: true,
-            sameSite: "lax",
-        })
-
-        //response...
-        return res.status(200).json({ msg: 'login granted', success: true, login: true });
-
-
-    }
-    catch (error) {
-        res.status(500).json({ msg: error.message })
-    }
-}
-
 
 
 

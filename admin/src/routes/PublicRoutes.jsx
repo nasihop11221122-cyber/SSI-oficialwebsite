@@ -5,6 +5,7 @@ import api from '../services/api'
 const PublicRoutes = () => {
   const [ok, setOk] = useState(null)
 
+  
   const getingMe = async () => {
     try {
       const response = await api.get('api/auth/getMe');
