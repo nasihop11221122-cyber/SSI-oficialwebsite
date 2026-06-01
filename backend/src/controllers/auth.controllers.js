@@ -73,8 +73,9 @@ export const Login = async (req, res) => {
             { expiresIn: "7d" }   //token expires...
         );
         res.cookie('userTokens', token, {
-            httpOnly: true,
-            sameSite: "lax",
+              httpOnly: true,
+  secure: true,
+  sameSite: 'none',
         })
 
         //response...
