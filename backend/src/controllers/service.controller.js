@@ -5,11 +5,16 @@ import mongoose from 'mongoose';
 
 // ─── Helper: upload one local file to Cloudinary then delete it ───────────────
 const uploadToCloud = async (localPath) => {
+    if (!localPath) throw new Error("Invalid file path");
+
     const result = await cloudinary.uploader.upload(localPath);
-    fs.unlinkSync(localPath);          // remove temp file after upload
+
+    fs.unlink(localPath, (err) => {
+        if (err) console.log("unlink error:", err.message);
+    });
+
     return result.secure_url;
 };
-
 // ─── Helper: build a lookup map from multer files array ──────────────────────
 // req.files (from upload.any()) is an array like:
 // [
