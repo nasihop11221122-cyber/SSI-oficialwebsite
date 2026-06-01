@@ -32,8 +32,9 @@ export const Signup = async (req, res) => {
         );
 
         res.cookie('userTokens', token, {
-            httpOnly: true,
-            sameSite: 'lax'
+           httpOnly: true,
+  secure: true,
+  sameSite: 'none',
         })
 
         return res.status(201).json({
