@@ -15,6 +15,7 @@ const allowedOrigins = [
   "https://www.ssibannu.com",
   "http://localhost:5173",
   "http://localhost:5174",
+  "https://ssib-website-admin.vercel.app"
 ];
 
 app.use(
