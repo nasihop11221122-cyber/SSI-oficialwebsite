@@ -96,8 +96,15 @@ export const createService = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({ msg: error.message, success: false });
-    }
+    console.error("SERVICE CREATE ERROR:");
+    console.error(error);
+    console.error(error.stack);
+
+    return res.status(500).json({
+        success: false,
+        msg: error.message,
+    });
+}
 };
 
 
