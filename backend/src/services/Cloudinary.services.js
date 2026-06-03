@@ -10,9 +10,9 @@ export const uploadToCloudinary = async (filePath) => {
     folder: "courses",
   });
   console.log(result)
- fs.unlink(localPath, (err) => {
-    if (err) console.log("File delete error:", err.message);
-});
+fs.unlink(filePath, (err) => {
+      if (err) console.log("File delete error:", err.message);
+    });
   return { url: result.secure_url, publicId: result.public_id };
 };
 
