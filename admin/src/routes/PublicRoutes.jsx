@@ -5,10 +5,10 @@ import api from '../services/api'
 const PublicRoutes = () => {
   const [ok, setOk] = useState(null)
 
-  
+
   const getingMe = async () => {
     try {
-      const response = await api.get('api/auth/getMe');
+      const response = await api.get('/auth/getMe');
 
       if (response.status === 200) {
         setOk(true)

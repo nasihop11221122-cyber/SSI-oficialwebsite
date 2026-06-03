@@ -25,7 +25,7 @@ const getSafeImageUrl = (image) => {
 };
 
 const getCourseById = async (id, signal) => {
-  const response = await api.get(`/api/getCourse/${id}`, { signal });
+  const response = await api.get(`/getCourse/${id}`, { signal });
   return response?.data?.data || null;
 };
 

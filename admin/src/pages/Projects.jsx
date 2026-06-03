@@ -914,7 +914,7 @@
 
 //     const getProjects = async () => {
 //         try {
-//             const { data } = await api.get("/api/projects");
+//             const { data } = await api.get("/projects");
 //             setProjects(data.data);
 //         } catch (error) {
 //             console.log(error);
@@ -960,7 +960,7 @@
 
 //     const handleUpdate = async () => {
 //         try {
-//             await api.put(`/api/projects/update/${selectedId}`, editData);
+//             await api.put(`/projects/update/${selectedId}`, editData);
 //             setShowModal(false);
 //             getProjects();
 //         } catch (error) {
@@ -1479,7 +1479,7 @@ const Projects = () => {
     /* ── API ── */
     const getProjects = async () => {
         try {
-            const { data } = await api.get("/api/projects");
+            const { data } = await api.get("/projects");
             setProjects(data.data);
         } catch (err) { console.log(err); }
         finally { setLoading(false); }
@@ -1489,7 +1489,7 @@ const Projects = () => {
 
     const handleDelete = async (id) => {
         try {
-            await api.delete(`/api/projects/delete/${id}`);
+            await api.delete(`/projects/delete/${id}`);
             setProjects(prev => prev.filter(item => item._id !== id));
         } catch (err) { console.log(err); }
     };
@@ -1517,7 +1517,7 @@ const Projects = () => {
 
     const handleUpdate = async () => {
         try {
-            await api.put(`/api/projects/update/${selectedId}`, editData);
+            await api.put(`/projects/update/${selectedId}`, editData);
             setShowModal(false);
             getProjects();
         } catch (err) { console.log(err); }
@@ -1707,7 +1707,7 @@ const Projects = () => {
 
                                     {/* Actions */}
                                     <div style={{ width: '120px', flexShrink: 0, display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                                        <button onClick={() => {navigate(`/projectCrud/${item._id}`)}}
+                                        <button onClick={() => { navigate(`/projectCrud/${item._id}`) }}
                                             onMouseEnter={() => setHoveredBtn(`edit-${item._id}`)}
                                             onMouseLeave={() => setHoveredBtn(null)}
                                             style={rowActionBtn(`edit-${item._id}`, true)}>
@@ -1787,7 +1787,7 @@ const Projects = () => {
 
                                         <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid #D1D1D1', paddingTop: '12px' }}>
                                             {[
-                                                { label: 'Edit', icon: <Edit3 size={13} />, key: `medit-${item._id}`, action: () => (console.log("THe edit is hitted") ,navigate(`/projectCrud/${item._id}`)) },
+                                                { label: 'Edit', icon: <Edit3 size={13} />, key: `medit-${item._id}`, action: () => (console.log("THe edit is hitted"), navigate(`/projectCrud/${item._id}`)) },
                                                 { label: 'Delete', icon: <Trash2 size={13} />, key: `mdel-${item._id}`, action: () => handleDelete(item._id) },
                                             ].map(btn => (
                                                 <button key={btn.key} onClick={btn.action}

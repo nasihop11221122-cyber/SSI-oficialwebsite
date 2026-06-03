@@ -38,8 +38,8 @@ app.use(
 
 
 
-app.get('/api/testing', (req, res) => {
-    res.status(200).send('ssi backend is working');
+app.get('/testing', (req, res) => {
+  res.status(200).send('ssi backend is working');
 })
 
 
@@ -66,8 +66,11 @@ app.use('/api', careerRoutes);
 import certificateRoutes from './routes/certificate.routes.js'
 app.use('/api', certificateRoutes)
 
+import CourseRoutes from './routes/courses.routes.new.js'
+app.use('/api', CourseRoutes)
 
-
+import ProjectRoutes from './routes/projects.routes.js'
+app.use('/api/projects', ProjectRoutes)
 
 
 
@@ -87,7 +90,7 @@ import courseRoutes from "./routes/courses.routes.new.js";
 app.use("/api", courseRoutes);
 
 import projectRoutes from "./routes/projects.routes.js";
-app.use("/api/projects", projectRoutes);
+app.use("/projects", projectRoutes);
 
 
 

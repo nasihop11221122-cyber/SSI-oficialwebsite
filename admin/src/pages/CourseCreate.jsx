@@ -77,7 +77,7 @@ const CourseForm = () => {
     const load = async () => {
       setPageLoading(true);
       try {
-        const { data } = await api.get(`/api/getCourse/${routeId}`);
+        const { data } = await api.get(`/getCourse/${routeId}`);
         if (!data.success) return;
         const c = data.data;
         setForm({
@@ -213,8 +213,8 @@ const CourseForm = () => {
       otherImages.filter(img => img.type === "new").forEach(img => fd.append("images", img.file));
 
       const { data } = isUpdate
-        ? await api.put(`/api/updateCourse/${routeId}`, fd, { headers: { "Content-Type": "multipart/form-data" } })
-        : await api.post("/api/createCourse", fd, { headers: { "Content-Type": "multipart/form-data" } });
+        ? await api.put(`/updateCourse/${routeId}`, fd, { headers: { "Content-Type": "multipart/form-data" } })
+        : await api.post("/createCourse", fd, { headers: { "Content-Type": "multipart/form-data" } });
 
       if (!data.success) throw new Error(data.message || "Unknown error");
 

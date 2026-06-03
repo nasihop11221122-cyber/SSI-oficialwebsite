@@ -57,7 +57,7 @@ export const EnrollmentModal = ({ isOpen, onClose }) => {
         e.preventDefault();
 
         try {
-            const response = await api.post("/api/apply", applyData);
+            const response = await api.post("/apply", applyData);
 
             toast.success(response.data.msg);
 

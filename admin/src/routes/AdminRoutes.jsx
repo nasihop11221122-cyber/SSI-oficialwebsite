@@ -27,9 +27,8 @@ const AdminRoutes = () => {
         <>
             <Routes>
 
-                <Route path='/' element={<AdminLayout />} >
-
-                    <Route element={<ProtectedRoutes />}>
+                <Route element={<ProtectedRoutes />}>
+                    <Route path='/' element={<AdminLayout />} >
                         <Route path='/' element={<ApplyPage />} />
                         {/* <Route path='courses' element={<CoursePage />} /> */}
                         <Route path='results' element={<ResultsPage />} />
@@ -58,3 +57,34 @@ const AdminRoutes = () => {
 }
 
 export default AdminRoutes
+
+
+
+
+// const AdminRoutes = () => {
+//     return (
+//         <Routes>
+
+//             {/* ── Protected: auth check FIRST, then layout ── */}
+//             <Route element={<ProtectedRoutes />}>
+//                 <Route element={<AdminLayout />}>
+//                     <Route path='/'                  element={<ApplyPage />} />
+//                     <Route path='results'            element={<ResultsPage />} />
+//                     <Route path='events'             element={<EventsPage />} />
+//                     <Route path='services'           element={<ServicesPage />} />
+//                     <Route path='certificates'       element={<CertificatePage />} />
+//                     <Route path='/projects'          element={<Projects />} />
+//                     <Route path='/projectCrud/:id'   element={<ProjectModel />} />
+//                     <Route path='/courses'           element={<CoursesPage />} />
+//                     <Route path='/courseForm/:id'    element={<CourseForm />} />
+//                 </Route>
+//             </Route>
+
+//             {/* ── Public: no layout, no sidebar ── */}
+//             <Route element={<PublicRoutes />}>
+//                 <Route path='/auth' element={<AuthPage />} />
+//             </Route>
+
+//         </Routes>
+//     )
+// }

@@ -126,7 +126,7 @@
 //         const fetchProject = async () => {
 //             setLoading(true);
 //             try {
-//                 const { data } = await api.get(`/api/projects/${toUpdateID}`);
+//                 const { data } = await api.get(`/projects/${toUpdateID}`);
 //                 if (data.success) {
 //                     navigate("/projects")
 //                     const p = data.data;
@@ -260,9 +260,9 @@
 
 //             let response;
 //             if (isUpdate) {
-//                 response = await api.put(`/api/projects/update/${toUpdateID}`, formData);
+//                 response = await api.put(`/projects/update/${toUpdateID}`, formData);
 //             } else {
-//                 response = await api.post("/api/projects/add", formData);
+//                 response = await api.post("/projects/add", formData);
 //             }
 
 //             const { data } = response;
@@ -779,7 +779,7 @@ const ProjectModel = () => {
         const load = async () => {
             setLoading(true);
             try {
-                const { data } = await api.get(`/api/projects/${routeId}`);
+                const { data } = await api.get(`/projects/${routeId}`);
                 if (!data.success) return;
                 const p = data.data;
 
@@ -889,8 +889,8 @@ const ProjectModel = () => {
                 .forEach(s => fd.append("screenshots", s.file));
 
             const { data } = isUpdate
-                ? await api.put(`/api/projects/update/${routeId}`, fd)
-                : await api.post("/api/projects/add", fd);
+                ? await api.put(`/projects/update/${routeId}`, fd)
+                : await api.post("/projects/add", fd);
 
             if (!data.success) throw new Error(data.message || "Unknown error");
 

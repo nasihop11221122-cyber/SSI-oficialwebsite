@@ -50,7 +50,7 @@ export const EventForm = () => {
             }
             console.log(dataToSend, 'data to send');
 
-            const res = await api.post("/api/events", dataToSend);
+            const res = await api.post("/events", dataToSend);
             // console.log(res.data);
             toast.success(res.data.msg);
 

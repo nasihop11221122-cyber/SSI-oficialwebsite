@@ -15,7 +15,7 @@ const parseJsonResponse = async (response) => {
 export const getCourseImages = async ({ courseId, apiBaseUrl = "", signal }) => {
     if (!courseId) throw new Error("Course id is required.");
 
-    const response = await fetch(`${apiBaseUrl}/api/courses/${courseId}/images`, {
+    const response = await fetch(`${apiBaseUrl}/courses/${courseId}/images`, {
         method: "GET",
         headers: defaultHeaders,
         signal,
@@ -29,7 +29,7 @@ export const deleteCourseImage = async ({ courseId, publicId, apiBaseUrl = "", s
     if (!courseId) throw new Error("Course id is required.");
     if (!publicId) throw new Error("Image public id is required.");
 
-    const response = await fetch(`${apiBaseUrl}/api/courses/images`, {
+    const response = await fetch(`${apiBaseUrl}/courses/images`, {
         method: "DELETE",
         headers: {
             ...defaultHeaders,
@@ -76,7 +76,7 @@ export const uploadCourseImages = ({ courseId, files, apiBaseUrl = "", onProgres
         };
 
         request.onerror = () => reject(new Error("Network error while uploading images."));
-        request.open("POST", `${apiBaseUrl}/api/courses/images`);
+        request.open("POST", `${apiBaseUrl}/courses/images`);
         request.setRequestHeader("Accept", "application/json");
         request.send(formData);
     });

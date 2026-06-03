@@ -34,12 +34,12 @@
 // };
 
 // const getCurriculum = async (courseId, signal) => {
-//   const { data } = await api.get(`/api/courses/${courseId}/curriculum`, { signal });
+//   const { data } = await api.get(`/courses/${courseId}/curriculum`, { signal });
 //   return data.curriculum || [];
 // };
 
 // const createCurriculum = async ({ courseId, title, tags }) => {
-//   const { data } = await api.post("/api/courses/curriculum", {
+//   const { data } = await api.post("/courses/curriculum", {
 //     courseId,
 //     title,
 //     tags: normalizeTags(tags),
@@ -49,7 +49,7 @@
 // };
 
 // const updateCurriculum = async ({ courseId, curriculumId, title, tags }) => {
-//   const { data } = await api.put(`/api/courses/curriculum/${curriculumId}`, {
+//   const { data } = await api.put(`/courses/curriculum/${curriculumId}`, {
 //     courseId,
 //     title,
 //     tags: normalizeTags(tags),
@@ -59,7 +59,7 @@
 // };
 
 // const deleteCurriculum = async ({ courseId, curriculumId }) => {
-//   const { data } = await api.delete(`/api/courses/curriculum/${curriculumId}`, {
+//   const { data } = await api.delete(`/courses/curriculum/${curriculumId}`, {
 //     data: { courseId },
 //   });
 
@@ -456,12 +456,12 @@ const normalizeTags = (tags) => {
 };
 
 const getCurriculum = async (courseId, signal) => {
-  const { data } = await api.get(`/api/courses/${courseId}/curriculum`, { signal });
+  const { data } = await api.get(`/courses/${courseId}/curriculum`, { signal });
   return data.curriculum || [];
 };
 
 const createCurriculum = async ({ courseId, title, tags }) => {
-  const { data } = await api.post("/api/courses/curriculum", {
+  const { data } = await api.post("/courses/curriculum", {
     courseId,
     title,
     tags: normalizeTags(tags),
@@ -471,7 +471,7 @@ const createCurriculum = async ({ courseId, title, tags }) => {
 };
 
 const updateCurriculum = async ({ courseId, curriculumId, title, tags }) => {
-  const { data } = await api.put(`/api/courses/curriculum/${curriculumId}`, {
+  const { data } = await api.put(`/courses/curriculum/${curriculumId}`, {
     courseId,
     title,
     tags: normalizeTags(tags),
@@ -481,7 +481,7 @@ const updateCurriculum = async ({ courseId, curriculumId, title, tags }) => {
 };
 
 const deleteCurriculum = async ({ courseId, curriculumId }) => {
-  const { data } = await api.delete(`/api/courses/curriculum/${curriculumId}`, {
+  const { data } = await api.delete(`/courses/curriculum/${curriculumId}`, {
     data: { courseId },
   });
 

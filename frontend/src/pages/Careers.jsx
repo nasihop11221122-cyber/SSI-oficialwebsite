@@ -18,7 +18,7 @@ const Careers = () => {
 
 
   // const fetchCareers = async () => {
-  //   const response = await api.get('/api/careers');
+  //   const response = await api.get('/careers');
   //   setCareers(response.data.AllCareers)
   // }
 

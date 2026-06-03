@@ -21,7 +21,7 @@
 //     const fetchCertificates = async () => {
 //         try {
 //             setIsLoading(true)
-//             const response = await api.get('/api/certificate');
+//             const response = await api.get('/certificate');
 //             // console.log(response.data);
 //             // await new Promise(resolve => setTimeout(resolve, 1200));
 //             setCertificates(response.data.certificates)
@@ -55,7 +55,7 @@
 
 //     const handleDelete = async (id) => {
 //         try {
-//             const res = await api.delete(`/api/certificate/${id}`);
+//             const res = await api.delete(`/certificate/${id}`);
 //             toast.success(res.data.msg);
 //             fetchCertificates();
 //         }
@@ -260,7 +260,7 @@ const CertificatePage = () => {
     const fetchCertificates = async () => {
         try {
             setIsLoading(true)
-            const response = await api.get('/api/certificate')
+            const response = await api.get('/certificate')
             setCertificates(response.data.certificates || [])
             toast.success(response.data.msg)
             setIsLoading(false)
@@ -288,7 +288,7 @@ const CertificatePage = () => {
 
     const handleDelete = async (id) => {
         try {
-            const res = await api.delete(`/api/certificate/${id}`)
+            const res = await api.delete(`/certificate/${id}`)
             toast.success(res.data.msg)
             fetchCertificates()
         } catch (error) {

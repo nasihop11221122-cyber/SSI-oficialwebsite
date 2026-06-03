@@ -89,7 +89,7 @@ const Certificate = () => {
 
             setSearchStatus('searching')
 
-            const response = await api.get(`/api/certificate/search?code=${searchQuery}`);
+            const response = await api.get(`/certificate/search?code=${searchQuery}`);
 
             if (response.data.verificationData) {
                 setCertData(response.data.verificationData);

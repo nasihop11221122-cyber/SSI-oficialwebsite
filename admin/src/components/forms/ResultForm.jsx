@@ -53,7 +53,7 @@ export const ResultForm = () => {
             }
             console.log(dataToSend, 'data to send');
 
-            const res = await api.post("/api/courses", dataToSend);
+            const res = await api.post("/courses", dataToSend);
             // console.log(res.data);
             toast.success(res.data.msg);
 

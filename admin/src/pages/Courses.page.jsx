@@ -693,6 +693,7 @@ import CourseModal from "./CourseModel";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000/api";
 
+
 const CoursesPage = () => {
   const navigate = useNavigate();
   const [courses, setCourses] = useState([]);

@@ -72,12 +72,12 @@ export const CourseForm = ({ mode,
             if (mode === "create") {
 
                 // console.log(dataToSend, 'data to send');
-                const res = await api.post("/api/courses", dataToSend);
+                const res = await api.post("/courses", dataToSend);
                 // console.log(res.data);
                 toast.success(res.data.msg);
             }
             else {
-                const resp = await api.put(`/api/courses/${initialData._id}`, dataToSend);
+                const resp = await api.put(`/courses/${initialData._id}`, dataToSend);
                 toast.success(resp.data.msg);
             }
 

@@ -69,12 +69,12 @@
 
 //             if (mode === "create") {
 //                 console.log(dataToSend);
-//                 const res = await api.post("/api/certificate", formData);
+//                 const res = await api.post("/certificate", formData);
 //                 // console.log(res.data);
 //                 toast.success(res.data.msg);
 //             }
 //             else {
-//                 const resp = await api.put(`/api/certificate/${initialData._id}`, formData);
+//                 const resp = await api.put(`/certificate/${initialData._id}`, formData);
 //                 toast.success(resp.data.msg);
 //             }
 
@@ -271,10 +271,10 @@ export const CertificateForm = ({ mode, initialData, closeModal, refreshCertific
             // Note: If your API expects JSON, use formData directly. 
             // If it expects Multipart, use dataToSend as you defined before.
             if (mode === "create") {
-                const res = await api.post("/api/certificate", formData);
+                const res = await api.post("/certificate", formData);
                 toast.success(res.data.msg);
             } else {
-                const resp = await api.put(`/api/certificate/${initialData._id}`, formData);
+                const resp = await api.put(`/certificate/${initialData._id}`, formData);
                 toast.success(resp.data.msg);
             }
             refreshCertificates();

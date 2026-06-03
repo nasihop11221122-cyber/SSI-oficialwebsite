@@ -382,7 +382,7 @@ const ServiceDetails = () => {
     let [parentCategory, setParentCategory] = useState()
 
     useEffect(() => {
-        api.get(`/api/services/getSubService/${id}/${serviceId}`)
+        api.get(`/services/getSubService/${id}/${serviceId}`)
             .then(response => {
                 setService(response.data.subService)
                 setParentCategory(response.data.service);

@@ -88,9 +88,8 @@ const ActionBtn = ({ label, onClick, hoverBg, fullWidth, disabled }) => (
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${
-      fullWidth ? "flex-1" : ""
-    }`}
+    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${fullWidth ? "flex-1" : ""
+      }`}
     style={{
       color: "#454545",
       backgroundColor: "#F8F8FA",
@@ -125,7 +124,7 @@ const ApplyPage = () => {
     setError("");
 
     try {
-      const { data } = await api.get("/api/apply", { signal });
+      const { data } = await api.get("/apply", { signal });
       setApplies(normalizeApplyList(data));
     } catch (err) {
       if (err.name !== "CanceledError" && err.name !== "AbortError") {
@@ -151,7 +150,7 @@ const ApplyPage = () => {
     setApplies((prev) => prev.filter((a) => a._id !== id));
 
     try {
-      await api.delete(`/api/apply/${id}`);
+      await api.delete(`/apply/${id}`);
     } catch (err) {
       setApplies(previousApplies);
       setError(getErrorMessage(err, "Failed to delete application."));
@@ -169,7 +168,7 @@ const ApplyPage = () => {
     setApplies((prev) => prev.map((a) => (a._id === id ? { ...a, status } : a)));
 
     try {
-      const { data } = await api.put(`/api/apply/status/${id}`, { status });
+      const { data } = await api.put(`/apply/status/${id}`, { status });
       const updatedApply = data?.apply || data?.updatedApply || data?.applyData;
 
       if (updatedApply?._id) {

@@ -358,7 +358,7 @@ const getErrorMessage = (error, fallback = "Something went wrong. Please try aga
   error?.response?.data?.message || error?.response?.data?.error || error?.message || fallback;
 
 const getCourseImages = async (courseId, signal) => {
-  const { data } = await api.get(`/api/courses/${courseId}/images`, { signal });
+  const { data } = await api.get(`/courses/${courseId}/images`, { signal });
   return data.images || data.otherImage || [];
 };
 
@@ -367,7 +367,7 @@ const uploadCourseImages = async ({ courseId, files, onProgress }) => {
   formData.append("courseId", courseId);
   files.forEach((file) => formData.append("images", file));
 
-  const { data } = await api.post("/api/courses/images", formData, {
+  const { data } = await api.post("/courses/images", formData, {
     headers: { "Content-Type": "multipart/form-data" },
     onUploadProgress: (event) => {
       if (!event.total || !onProgress) return;
@@ -379,7 +379,7 @@ const uploadCourseImages = async ({ courseId, files, onProgress }) => {
 };
 
 const deleteCourseImage = async ({ courseId, publicId }) => {
-  const { data } = await api.delete("/api/courses/images", {
+  const { data } = await api.delete("/courses/images", {
     data: { courseId, publicId },
   });
 

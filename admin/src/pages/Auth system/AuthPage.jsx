@@ -66,7 +66,7 @@ const AuthPage = () => {
     // signup calling
     if (mode === "signup") {
       try {
-        const response = await api.post('api/auth/signup', signupData);
+        const response = await api.post('/auth/signup', signupData);
         if (response.data.success === true) {
           navigate('/')
           setMessage(response.data.msg)
@@ -83,7 +83,7 @@ const AuthPage = () => {
     else {
       // login calling...
       try {
-        const res = await api.post('api/auth/login', loginData);
+        const res = await api.post('/auth/login', loginData);
         // console.log(res);
         if (res.status === 200) {
           navigate('/')
@@ -104,8 +104,8 @@ const AuthPage = () => {
 
     // uses your existing mode state — no extra prop needed
     const endpoint = mode === 'login'
-      ? '/api/auth/google/login'
-      : '/api/auth/google/signup';
+      ? '/auth/google/login'
+      : '/auth/google/signup';
 
     try {
       const res = await api.post(endpoint, { googleToken });

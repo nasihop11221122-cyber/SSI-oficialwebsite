@@ -33,7 +33,7 @@
 //     const fetchServices = async () => {
 //         try {
 //             setIsLoading(true)
-//             const response = await api.get('/api/services')
+//             const response = await api.get('/services')
 //             setServices(response.data.AllServices)
 //             toast.success(response.data.msg)
 //             setIsLoading(false)
@@ -49,7 +49,7 @@
 //     const handleEdit = (service) => { setMode('edit'); setSelectedService(service); setOpenModal(true) }
 //     const handleDelete = async (id) => {
 //         try {
-//             const res = await api.delete(`/api/services/${id}`)
+//             const res = await api.delete(`/services/${id}`)
 //             toast.success(res.data.msg)
 //             fetchServices()
 //         } catch (error) {
@@ -331,7 +331,7 @@ const ServicesPage = () => {
   const fetchServices = async () => {
     try {
       setIsLoading(true);
-      const response = await api.get("/api/services");
+      const response = await api.get("/services");
       setServices(response?.data?.AllServices || []);
       if (response?.data?.msg) toast.success(response.data.msg);
     } catch (error) {
@@ -362,7 +362,7 @@ const ServicesPage = () => {
     if (!id) return;
 
     try {
-      const res = await api.delete(`/api/services/${id}`);
+      const res = await api.delete(`/services/${id}`);
       toast.success(res?.data?.msg || "Service deleted");
       fetchServices();
     } catch (error) {

@@ -11,7 +11,7 @@ const ProjectDetails = () => {
 
   useEffect(() => {
     async function getProjects() {
-      const { data } = await api.get('/api/projects');
+      const { data } = await api.get('/projects');
       setProjects(data.data);
     }
     getProjects()

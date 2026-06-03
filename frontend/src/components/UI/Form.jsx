@@ -35,7 +35,7 @@ const ContactForm = () => {
 
         try {
             const response = await fetch(
-                "https://ik-edc.vercel.app/api/v1/portfolioContact/create",
+                "https://ik-edc.vercel.app/v1/portfolioContact/create",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

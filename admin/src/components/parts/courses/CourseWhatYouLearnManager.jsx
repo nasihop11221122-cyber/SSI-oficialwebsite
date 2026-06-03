@@ -21,12 +21,12 @@
 //   error?.response?.data?.message || error?.response?.data?.error || error?.message || fallback;
 
 // const getWhatYouLearn = async (courseId, signal) => {
-//   const { data } = await api.get(`/api/courses/${courseId}/what-you-learn`, { signal });
+//   const { data } = await api.get(`/courses/${courseId}/what-you-learn`, { signal });
 //   return data.whatYouLearn || [];
 // };
 
 // const createWhatYouLearn = async ({ courseId, title, caption }) => {
-//   const { data } = await api.post("/api/courses/what-you-learn", {
+//   const { data } = await api.post("/courses/what-you-learn", {
 //     courseId,
 //     title,
 //     caption,
@@ -36,7 +36,7 @@
 // };
 
 // const updateWhatYouLearn = async ({ courseId, itemId, title, caption }) => {
-//   const { data } = await api.put(`/api/courses/what-you-learn/${itemId}`, {
+//   const { data } = await api.put(`/courses/what-you-learn/${itemId}`, {
 //     courseId,
 //     title,
 //     caption,
@@ -46,7 +46,7 @@
 // };
 
 // const deleteWhatYouLearn = async ({ courseId, itemId }) => {
-//   const { data } = await api.delete(`/api/courses/what-you-learn/${itemId}`, {
+//   const { data } = await api.delete(`/courses/what-you-learn/${itemId}`, {
 //     data: { courseId },
 //   });
 
@@ -436,12 +436,12 @@ const getErrorMessage = (error, fallback = "Something went wrong. Please try aga
   error?.response?.data?.message || error?.response?.data?.error || error?.message || fallback;
 
 const getWhatYouLearn = async (courseId, signal) => {
-  const { data } = await api.get(`/api/courses/${courseId}/what-you-learn`, { signal });
+  const { data } = await api.get(`/courses/${courseId}/what-you-learn`, { signal });
   return data.whatYouLearn || [];
 };
 
 const createWhatYouLearn = async ({ courseId, title, caption }) => {
-  const { data } = await api.post("/api/courses/what-you-learn", {
+  const { data } = await api.post("/courses/what-you-learn", {
     courseId,
     title: title.trim(),
     caption: caption.trim(),
@@ -451,7 +451,7 @@ const createWhatYouLearn = async ({ courseId, title, caption }) => {
 };
 
 const updateWhatYouLearn = async ({ courseId, itemId, title, caption }) => {
-  const { data } = await api.put(`/api/courses/what-you-learn/${itemId}`, {
+  const { data } = await api.put(`/courses/what-you-learn/${itemId}`, {
     courseId,
     title: title.trim(),
     caption: caption.trim(),
@@ -462,7 +462,7 @@ const updateWhatYouLearn = async ({ courseId, itemId, title, caption }) => {
 
 const deleteWhatYouLearn = async ({ courseId, itemId }) => {
   console.log("The delete is activated")
-  const { data } = await api.delete(`/api/courses/what-you-learn/${itemId}`, {
+  const { data } = await api.delete(`/courses/what-you-learn/${itemId}`, {
     data: { courseId },
   });
 

@@ -228,11 +228,11 @@
 // //             });
 
 // //             if (mode === "create") {
-// //                 const res = await api.post("/api/services", dataToSend);
+// //                 const res = await api.post("/services", dataToSend);
 // //                 toast.success(res.data.msg);
 // //             }
 // //             else {
-// //                 const res = await api.put(`/api/services/${initialData._id}`, dataToSend);
+// //                 const res = await api.put(`/services/${initialData._id}`, dataToSend);
 // //                 toast.success(res.data.msg);
 // //             }
 
@@ -717,10 +717,10 @@
 //       });
 
 //       if (mode === "create") {
-//         const res = await api.post("/api/services", dataToSend);
+//         const res = await api.post("/services", dataToSend);
 //         toast.success(res?.data?.msg || "Service created");
 //       } else {
-//         const res = await api.put(`/api/services/${initialData?._id}`, dataToSend);
+//         const res = await api.put(`/services/${initialData?._id}`, dataToSend);
 //         toast.success(res?.data?.msg || "Service updated");
 //       }
 
@@ -1303,10 +1303,10 @@ export const ServiceForm = ({ mode, initialData, closeModal, refreshServices }) 
             });
 
             if (mode === "create") {
-                const res = await api.post("/api/services", dataToSend);
+                const res = await api.post("/services", dataToSend);
                 toast.success(res?.data?.msg || "Service created");
             } else {
-                const res = await api.put(`/api/services/${initialData?._id}`, dataToSend);
+                const res = await api.put(`/services/${initialData?._id}`, dataToSend);
                 toast.success(res?.data?.msg || "Service updated");
             }
 

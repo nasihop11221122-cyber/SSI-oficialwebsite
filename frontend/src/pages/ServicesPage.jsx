@@ -108,7 +108,7 @@ const ServicesPage = () => {
 
 
     useEffect(() => {
-        api.get('/api/services')
+        api.get('/services')
             .then(response => {
                 setServices(response.data.AllServices);
             })

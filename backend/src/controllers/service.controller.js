@@ -33,7 +33,7 @@ const buildFileMap = (files = []) => {
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// CREATE SERVICE  →  POST /api/services
+// CREATE SERVICE  →  POST /services
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const createService = async (req, res) => {
@@ -101,20 +101,20 @@ export const createService = async (req, res) => {
         });
 
     } catch (error) {
-    console.error("SERVICE CREATE ERROR:");
-    console.error(error);
-    console.error(error.stack);
+        console.error("SERVICE CREATE ERROR:");
+        console.error(error);
+        console.error(error.stack);
 
-    return res.status(500).json({
-        success: false,
-        msg: error.message,
-    });
-}
+        return res.status(500).json({
+            success: false,
+            msg: error.message,
+        });
+    }
 };
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// GET ALL SERVICES  →  GET /api/services
+// GET ALL SERVICES  →  GET /services
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const getService = async (req, res) => {
@@ -139,10 +139,10 @@ export const getService = async (req, res) => {
 
 
 
- 
+
 export const getSubService = async (req, res) => {
     try {
-        const { subServiceId, serviceId } = req.params; 
+        const { subServiceId, serviceId } = req.params;
 
         if (!subServiceId) {
             return res.status(400).json({ msg: 'Sub Service ID is required', success: false });
@@ -150,28 +150,28 @@ export const getSubService = async (req, res) => {
 
 
 
-      
 
-        const service = await Service.findOne({_id: serviceId});
-console.log(subServiceId, service)
+
+        const service = await Service.findOne({ _id: serviceId });
+        console.log(subServiceId, service)
         if (!service) {
             return res.status(404).json({ msg: 'Service not found', success: false });
         }
 
 
-       const SubService = service?.subCategories?.find((subService)=>{
-        
-            if(subService._id.toString() === subServiceId.toString()){
+        const SubService = service?.subCategories?.find((subService) => {
+
+            if (subService._id.toString() === subServiceId.toString()) {
                 return subService;
             }
         })
 
 
-        if(!SubService){
+        if (!SubService) {
             return res.status(404).json({ msg: 'Sub Service not found', success: false });
         }
-let serviceObj= service.toObject()
-delete serviceObj.subCategories
+        let serviceObj = service.toObject()
+        delete serviceObj.subCategories
 
         res.status(200).json({
             msg: 'Sub Service found successfully',
@@ -187,7 +187,7 @@ delete serviceObj.subCategories
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// UPDATE SERVICE  →  PUT /api/services/:id
+// UPDATE SERVICE  →  PUT /services/:id
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const updateService = async (req, res) => {
@@ -256,7 +256,7 @@ export const updateService = async (req, res) => {
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// DELETE SERVICE  →  DELETE /api/services/:id
+// DELETE SERVICE  →  DELETE /services/:id
 // ═══════════════════════════════════════════════════════════════════════════
 
 export const deleteService = async (req, res) => {

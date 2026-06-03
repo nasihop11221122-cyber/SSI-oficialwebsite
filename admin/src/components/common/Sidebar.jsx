@@ -36,7 +36,7 @@ const Sidebar = () => {
     // ── All original logic — untouched ──
     const fetchingUser = async () => {
         try {
-            const resp = await api.get('api/auth/getMe');
+            const resp = await api.get('/auth/getMe');
             setUser(resp.data.user);
         } catch (error) {
             console.log(error.message);
@@ -53,7 +53,7 @@ const Sidebar = () => {
     // ── Logout handler ── 
     const handleLogout = async () => {
         try {
-            await api.post('/api/auth/logout');
+            await api.post('/auth/logout');
         }
         catch (_) { }
         navigate('/auth');

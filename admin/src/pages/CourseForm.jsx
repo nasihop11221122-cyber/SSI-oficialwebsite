@@ -71,7 +71,7 @@ const CourseForm = () => {
         const load = async () => {
             setPageLoading(true);
             try {
-                const { data } = await api.get(`/api/getCourse/${routeId}`);
+                const { data } = await api.get(`/getCourse/${routeId}`);
                 if (!data.success) return;
                 const c = data.data;
                 setForm({
@@ -81,13 +81,13 @@ const CourseForm = () => {
                     title: c.title ?? "",
                     subtitle: c.subtitle ?? "",
                     description: c.description ?? "",
-      
+
                 });
                 if (c.thumbnail?.url) {
                     setThumbPreview(c.thumbnail.url);
                     setThumbSaved(true);
                 }
-            
+
             } catch {
                 setMessage({ type: "error", text: "Could not load course data." });
             } finally {
@@ -137,8 +137,8 @@ const CourseForm = () => {
             if (thumb instanceof File) fd.append("thumbnail", thumb);
 
             const { data } = isUpdate
-                ? await api.put(`/api/updateCourse/${routeId}`, fd, { headers: { "Content-Type": "multipart/form-data" } })
-                : await api.post("/api/createCourse", fd, { headers: { "Content-Type": "multipart/form-data" } });
+                ? await api.put(`/updateCourse/${routeId}`, fd, { headers: { "Content-Type": "multipart/form-data" } })
+                : await api.post("/createCourse", fd, { headers: { "Content-Type": "multipart/form-data" } });
 
             if (!data.success) throw new Error(data.message || "Unknown error");
 
@@ -238,7 +238,7 @@ const CourseForm = () => {
                         )}
                     </Card>
 
-                  
+
 
                     {/* ── Basic Info ────────────────────────────────────────── */}
                     <Card icon={Info} title="Basic Information">

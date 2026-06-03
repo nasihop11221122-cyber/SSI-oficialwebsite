@@ -38,7 +38,7 @@ const CoursePage = () => {
 
   const handleDelete = async (id) => {
     try {
-      const resp = await api.delete(`/api/courses/${id}`);
+      const resp = await api.delete(`/courses/${id}`);
       toast.success(resp.data.msg)
       fetchCourseData();
     }
@@ -52,7 +52,7 @@ const CoursePage = () => {
     try {
       setIsLoading(true);
 
-      const response = await api.get('/api/courses');
+      const response = await api.get('/courses');
 
       await new Promise(resolve => setTimeout(resolve, 1200));
       setFetchCourses(response.data.AllCourses);

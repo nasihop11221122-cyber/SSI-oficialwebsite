@@ -461,7 +461,7 @@ const CoursesPage = () => {
   useEffect(() => {
     async function getAllCourses() {
       try {
-        const response = await api.get("/api/getCourses");
+        const response = await api.get("/getCourses");
         console.log("COURSES DATA", response.data.data);
         setCoursesData(response.data.data)
       } catch (error) {

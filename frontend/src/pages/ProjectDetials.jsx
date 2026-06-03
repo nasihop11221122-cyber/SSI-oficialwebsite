@@ -21,7 +21,7 @@ export default function ProjectDetails() {
       setError("");
 
       try {
-        const { data } = await api.get(`/api/projects/${id}`, {
+        const { data } = await api.get(`/projects/${id}`, {
           signal: controller.signal,
         });
 
