@@ -691,7 +691,7 @@ import { Trash2, Edit3, Plus, Search, BookOpen, Users, Star, X, Clock, ChevronRi
 import { useNavigate } from "react-router-dom";
 import CourseModal from "./CourseModel";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000/api";
 
 const CoursesPage = () => {
   const navigate = useNavigate();
