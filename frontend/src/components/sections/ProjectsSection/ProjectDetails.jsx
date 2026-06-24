@@ -119,7 +119,7 @@ const EmptyProjectsCard = () => {
         </div>
 
         <h3 className="text-2xl md:text-3xl font-semibold text-black mb-3 capitalize">
-         we are currently updating our projects
+        currently we are  updating our projects
         </h3>
 
         <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed">
