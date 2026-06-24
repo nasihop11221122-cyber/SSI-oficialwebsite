@@ -4,63 +4,7 @@ import fs from "fs";
 import upload from "../middlewares/multer.js";
 import { deleteFromCloudinary, uploadToCloudinary } from "../services/Cloudinary.services.js";
 
-// Helper: upload to cloudinary and clean up temp file
-// const uploadToCloudinary = async (filePath) => {
-//   console.log(filePath)
-//   const result = await cloudinary.uploader.upload(filePath, {
-//     folder: "courses",
-//   });
-//   console.log(result)
-//   fs.unlinkSync(filePath);
-//   return { url: result.secure_url, publicId: result.public_id };
-// };
 
-// // Helper: delete image from cloudinary
-// const deleteFromCloudinary = async (publicId) => {
-//   if (publicId) {
-//     await cloudinary.uploader.destroy(publicId);
-//   }
-// };
-
-// CREATE
-// export const createCourse = async (req, res) => {
-//   try {
-//     const data = req.body;
-
-//     // Parse JSON string fields if sent as FormData
-//     if (typeof data.whatYouLearn === "string") {
-//       data.whatYouLearn = JSON.parse(data.whatYouLearn);
-//     }
-//     if (typeof data.curriculum === "string") {
-//       data.curriculum = JSON.parse(data.curriculum);
-//     }
-
-//     let thumbnail = undefined;
-//     if (req.file) {
-//       thumbnail = await uploadToCloudinary(req.file.path);
-//     }
-
-//     const course = await Course.create({
-//       ...data,
-//       ...(thumbnail && { thumbnail }),
-//     });
-
-//     res.status(201).json({
-//       success: true,
-//       message: "Course created successfully",
-//       data: course,
-//     });
-//   } catch (err) {
-//     // Clean up temp file if upload failed mid-way
-//     if (req.file && fs.existsSync(req.file.path)) {
-//       fs.unlinkSync(req.file.path);
-//     }
-//     res.status(500).json({
-//       success: false,
-//       message: err.message,
-//     });
-//   }
-// };
 export const createCourse = async (req, res) => {
   try {
     const {
@@ -161,28 +105,28 @@ export const getCourses = async (req, res) => {
 };
 
 // GET ONE
-export const getCourseById = async (req, res) => {
-  try {
-    const course = await Course.findById(req.params.id);
+// export const getCourseById = async (req, res) => {
+//   try {
+//     const course = await Course.findById(req.params.id);
 
-    if (!course) {
-      return res.status(404).json({
-        success: false,
-        message: "Course not found",
-      });
-    }
+//     if (!course) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Course not found",
+//       });
+//     }
 
-    res.status(200).json({
-      success: true,
-      data: course,
-    });
-  } catch (err) {
-    res.status(500).json({
-      success: false,
-      message: "Error fetching course",
-    });
-  }
-};
+//     res.status(200).json({
+//       success: true,
+//       data: course,
+//     });
+//   } catch (err) {
+//     res.status(500).json({
+//       success: false,
+//       message: "Error fetching course",
+//     });
+//   }
+// };
 
 // UPDATE
 export const updateCourse = async (req, res) => {
@@ -315,7 +259,7 @@ const sendError = (res, statusCode, message) => {
 
 const validateCourseId = (courseId) => {
   return typeof courseId === "string" && courseId.trim().length > 0;
-};
+}; 
 
 export const getCourseImages = async (req, res) => {
   try {
@@ -779,3 +723,35 @@ export const deleteCourseWhatYouLearn = async (req, res) => {
   }
 };
 
+
+
+
+
+
+
+
+
+export const getCourseBySlug = async (req, res) => {
+  try {
+    const course = await Course.findOne({
+      slug: req.params.slug,
+    });
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: course,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};

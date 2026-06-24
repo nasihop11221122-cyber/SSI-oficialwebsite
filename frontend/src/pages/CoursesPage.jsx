@@ -283,8 +283,12 @@ const CourseCard = ({ course, animDelay }) => {
 
 
   return (
-    <Link to={`/courses/${course._id}`}>
-      <div
+
+    // <Link to={`/courses/${course._id}`}>
+    
+    <Link to={`/courses/${course.slug}`}>
+    
+    <div
         ref={ref}
         style={{
           opacity: isInView ? 1 : 0,

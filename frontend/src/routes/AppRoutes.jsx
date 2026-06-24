@@ -36,7 +36,11 @@ const AppRoutes = () => {
                         <Route path='/services' element={<ServicesPage />} />
                         <Route path='/services/:subServiceId/:serviceId' element={<ServiceDetails />} />
                         <Route path='/courses' element={<CoursesPage />} />
-                        <Route path='/courses/:id' element={<CourseDetails />} />
+
+                        {/* <Route path='/courses/:id' element={<CourseDetails />} /> */}
+                        
+                        <Route path='/courses/:slug' element={<CourseDetails />} />
+                        
                         <Route path='/certificate' element={<Certificate />} />
                         <Route path='/careers' element={<Careers />} />
                         <Route path='/contact' element={<ContactPage />} />
