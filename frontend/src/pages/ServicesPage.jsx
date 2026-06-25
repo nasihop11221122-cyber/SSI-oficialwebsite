@@ -7,6 +7,8 @@ import { getServicesPageHeader } from "../constants/servicesPageData.js";
 import { ArrowBtn } from "../components/UI/ArrowBtn.jsx";
 import { useState, useEffect } from "react";
 import api from "../services/api.js";
+import { Helmet } from "react-helmet-async";
+
 
 const SubServiceRow = ({ item, serviceId }) => (
     <Link
@@ -118,23 +120,60 @@ const ServicesPage = () => {
     }, [])
 
     return (
-        <main className="relative">
 
-            <div className={`sticky top-0 transition-all duration-300 ${scrolled ? "blur-md opacity-40 bg-bg-main" : "blur-none bg-transparent opacity-100"}`}>
-                <ServicesHero heading={header.heading} subtitle={header.subtitle} />
-            </div>
+        <>
+            <Helmet>
+                <title>IT Services in Bannu | SSI Bannu Software House</title>
 
-            <section className="pb-20 lg:pb-28">
-                <div className="max-w-330 mx-auto px-3">
-                    {services?.map((category, index) => (
-                        <ServiceCategoryBlock key={category.id} category={category} index={index} />
-                    ))}
+                <meta
+                    name="description"
+                    content="SSI Bannu provides professional IT services including web development, software solutions and digital services in Bannu."
+                />
+
+                <meta
+                    name="keywords"
+                    content="software house Bannu, IT services Bannu, web development Bannu"
+                />
+
+                <link
+                    rel="canonical"
+                    href="https://www.ssibannu.com/services"
+                />
+
+                <meta property="og:title" content="IT Services in Bannu" />
+                <meta
+                    property="og:description"
+                    content="Professional IT and software services by SSI Bannu."
+                />
+                <meta property="og:type" content="website" />
+                <meta
+                    property="og:url"
+                    content="https://www.ssibannu.com/services"
+                />
+                <meta
+                    property="og:image"
+                    content="https://res.cloudinary.com/dzo12ba3f/image/upload/v1777612042/ssiLogo_xzv8qq.png"
+                />
+            </Helmet>
+
+            <main className="relative">
+
+                <div className={`sticky top-0 transition-all duration-300 ${scrolled ? "blur-md opacity-40 bg-bg-main" : "blur-none bg-transparent opacity-100"}`}>
+                    <ServicesHero heading={header.heading} subtitle={header.subtitle} />
                 </div>
-            </section>
 
-            <CTASection />
+                <section className="pb-20 lg:pb-28">
+                    <div className="max-w-330 mx-auto px-3">
+                        {services?.map((category, index) => (
+                            <ServiceCategoryBlock key={category.id} category={category} index={index} />
+                        ))}
+                    </div>
+                </section>
 
-        </main>
+                <CTASection />
+
+            </main>
+        </>
     );
 };
 

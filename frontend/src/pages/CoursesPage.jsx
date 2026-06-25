@@ -8,6 +8,7 @@ import CTASection from "../components/sections/Cta";
 import useInView from "../hooks/useInView";
 import { coursesAllData } from "../constants/courses";
 import api from "../services/api";
+import { Helmet } from "react-helmet-async";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // STATIC DATA
@@ -282,8 +283,12 @@ const CourseCard = ({ course, animDelay }) => {
 
 
   return (
-    <Link to={`/courses/${course._id}`}>
-      <div
+
+    // <Link to={`/courses/${course._id}`}>
+    
+    <Link to={`/courses/${course.slug}`}>
+    
+    <div
         ref={ref}
         style={{
           opacity: isInView ? 1 : 0,
@@ -471,35 +476,80 @@ const CoursesPage = () => {
     getAllCourses();
   }, [])
 
+  const filteredCourses = coursesData.filter((course) => {
+    if (activeCategory === "All") return true;
+
+    return (
+      course.category?.toLowerCase() ===
+      activeCategory.toLowerCase()
+    );
+  });
+
   return (
-    <main>
 
-      {/* 1. Hero */}
-      <CoursesHero />
+    <>
 
-      {/* 2. Filter bar */}
-      <FilterBar
-        categories={CATEGORIES}
-        activeCategory={activeCategory}
-        onSelect={setActiveCategory}
-      />
+      <Helmet>
+        <title>IT Courses in Bannu | SSI Bannu Academy</title>
 
-      {/* 3 + 4. Featured + Grid */}
-      <section className="bg-bg-dark py-14 lg:py-20">
-        <div className="max-w-330 mx-auto px-6 lg:px-10">
+        <meta
+          name="description"
+          content="Join SSI Bannu Academy and learn professional IT courses including web development, design, marketing and more in Bannu."
+        />
 
-          {/* No results */}
-          {!hasResults && <EmptyState category={activeCategory} />}
+        <meta
+          name="keywords"
+          content="IT courses Bannu, web development course Bannu, software training Bannu"
+        />
 
-          {/* Featured course card */}
-          {/* {showFeatured && (
+        <link rel="canonical" href="https://www.ssibannu.com/courses" />
+
+        <meta property="og:title" content="IT Courses in Bannu" />
+        <meta
+          property="og:description"
+          content="Learn professional IT skills at SSI Bannu Academy."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://www.ssibannu.com/courses"
+        />
+        <meta
+          property="og:image"
+          content="https://res.cloudinary.com/dzo12ba3f/image/upload/v1777612042/ssiLogo_xzv8qq.png"
+        />
+      </Helmet>
+
+      <main>
+
+
+
+        {/* 1. Hero */}
+        <CoursesHero />
+
+        {/* 2. Filter bar */}
+        <FilterBar
+          categories={CATEGORIES}
+          activeCategory={activeCategory}
+          onSelect={setActiveCategory}
+        />
+
+        {/* 3 + 4. Featured + Grid */}
+        <section className="bg-bg-dark py-14 lg:py-20">
+          <div className="max-w-330 mx-auto px-6 lg:px-10">
+
+            {/* No results */}
+            {!hasResults && <EmptyState category={activeCategory} />}
+
+            {/* Featured course card */}
+            {/* {showFeatured && (
             <div className="mb-8">
               <FeaturedCourse course={featuredCourse} />
             </div>
           )} */}
 
-          {/* Courses grid */}
-          {coursesData?.length > 0 && (
+            {/* Courses grid */}
+            {/* {coursesData?.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {coursesData?.map((course, idx) => (
                 <CourseCard
@@ -510,15 +560,32 @@ const CoursesPage = () => {
                 />
               ))}
             </div>
-          )}
+          )} */}
 
-        </div>
-      </section>
 
-      {/* 5. CTA */}
-      <CTASection />
+            {filteredCourses?.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredCourses.map((course, idx) => (
+                  <CourseCard
+                    key={course._id}
+                    course={course}
+                    animDelay={(idx % 3) * 80}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState category={activeCategory} />
+            )}
 
-    </main>
+          </div>
+        </section>
+
+        {/* 5. CTA */}
+        <CTASection />
+
+      </main>
+
+    </>
   );
 };
 

@@ -98,7 +98,34 @@ app.use("/projects", projectRoutes);
 
 
 
+app.get("/sitemap.xml", async (req, res) => {
+  res.header("Content-Type", "application/xml");
 
+  const urls = [
+    "/",
+    "/about",
+    "/services",
+    "/courses",
+    "/contact"
+  ];
+
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>`;
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
+
+  urls.forEach(url => {
+    xml += `
+      <url>
+        <loc>https://yourdomain.com${url}</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+      </url>
+    `;
+  });
+
+  xml += `</urlset>`;
+
+  res.send(xml);
+});
 
 
 

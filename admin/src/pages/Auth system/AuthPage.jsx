@@ -60,43 +60,45 @@ const AuthPage = () => {
 
 
   // =============== Both Auth HANDLER ==================
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    // signup calling
-    if (mode === "signup") {
-      try {
-        const response = await api.post('/auth/signup', signupData);
-        if (response.data.success === true) {
-          navigate('/')
-          setMessage(response.data.msg)
-        }
-        console.log(response.data);
-        setMessage(response.data.msg);
+  if (mode === "signup") {
+    try {
+      const response = await api.post("/auth/signup", signupData);
+
+      setMessage(response.data?.msg || "Signup successful");
+
+      if (response.data?.success) {
+        navigate("/");
       }
-      catch (error) {
-        console.log(error.message);
-        setMessage(response.data.msg)
-      }
+    } catch (error) {
+      console.error(error);
+
+      setMessage(
+        error.response?.data?.msg ||
+        "Signup failed. Please try again."
+      );
     }
+  } else {
+    try {
+      const response = await api.post("/auth/login", loginData);
 
-    else {
-      // login calling...
-      try {
-        const res = await api.post('/auth/login', loginData);
-        // console.log(res);
-        if (res.status === 200) {
-          navigate('/')
-          setMessage(res.data.msg)
-        }
-      }
+      setMessage(response.data?.msg || "Login successful");
 
-      catch (error) {
-        console.log(error.message);
-        setMessage('something went wrong')
+      if (response.status === 200) {
+        navigate("/");
       }
+    } catch (error) {
+      console.error(error);
+
+      setMessage(
+        error.response?.data?.msg ||
+        "Login failed. Please try again."
+      );
     }
-  };
+  }
+};
 
 
   const handleGoogleAuth = async (response) => {

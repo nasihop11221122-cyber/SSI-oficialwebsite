@@ -1,12 +1,32 @@
 
 
 
-import express from "express";
-import upload from "../middlewares/multer.js";
+// import express from "express";
+// import upload from "../middlewares/multer.js";
+// import {
+//     createCourse,
+//     getCourses,
+//     getCourseById,
+//     updateCourse,
+//     deleteCourse,
+//     getCourseImages,
+//     uploadCourseImages,
+//     deleteCourseImage,
+//     getCourseCurriculum,
+//     createCourseCurriculum,
+//     updateCourseCurriculum,
+//     deleteCourseCurriculum,
+//     getCourseWhatYouLearn,
+//     createCourseWhatYouLearn,
+//     updateCourseWhatYouLearn,
+//     deleteCourseWhatYouLearn,
+// } from "../controllers/courses.controller.js";
+
+
 import {
     createCourse,
     getCourses,
-    getCourseById,
+    getCourseBySlug,
     updateCourse,
     deleteCourse,
     getCourseImages,
@@ -21,6 +41,9 @@ import {
     updateCourseWhatYouLearn,
     deleteCourseWhatYouLearn,
 } from "../controllers/courses.controller.js";
+import express from "express";
+import upload from "../middlewares/multer.js";
+
 
 const router = express.Router();
 
@@ -41,7 +64,11 @@ router.post(
 router.get("/getCourses", getCourses);
 
 // GET SINGLE COURSE
-router.get("/getCourse/:id", getCourseById);
+// router.get("/getCourse/:id", getCourseById);
+
+//GET SINGLE COURSE BY SLUG
+
+router.get("/getCourse/:slug", getCourseBySlug);
 
 // UPDATE COURSE
 router.put("/updateCourse/:id", upload.single("thumbnail"), updateCourse);

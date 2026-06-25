@@ -18,14 +18,20 @@ import { EnrollmentModal } from "../components/common/EnrollmentModel";
 import HeroCarousel from "../components/common/Carousel";
 import api from "../services/api";
 import { ArrowBtn } from "../components/UI/ArrowBtn";
+import { Helmet } from "react-helmet-async";
 
 const getSafeImageUrl = (image) => {
   if (typeof image === "string") return image;
   return image?.url || "";
 };
 
-const getCourseById = async (id, signal) => {
-  const response = await api.get(`/getCourse/${id}`, { signal });
+// const getCourseById = async (id, signal) => {
+//   const response = await api.get(`/getCourse/${id}`, { signal });
+//   return response?.data?.data || null;
+// };
+
+const getCourseBySlug = async (slug, signal) => {
+  const response = await api.get(`/getCourse/${slug}`, { signal });
   return response?.data?.data || null;
 };
 
@@ -376,14 +382,21 @@ const CourseDetails = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const { id } = useParams();
+  // const { id } = useParams();
+
+  const { slug } = useParams();
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function loadCourse() {
-      if (!id) {
-        setError("Course id is missing.");
+      // if (!id) {
+      //   setError("Course id is missing.");
+      //   return;
+      // }
+
+      if (!slug) {
+        setError("Course slug is missing.");
         return;
       }
 
@@ -391,7 +404,13 @@ const CourseDetails = () => {
       setError("");
 
       try {
-        const nextCourse = await getCourseById(id, controller.signal);
+        // const nextCourse = await getCourseById(id, controller.signal);
+
+        const nextCourse = await getCourseBySlug(
+          slug,
+          controller.signal
+        );
+
         setCourse(nextCourse);
       } catch (err) {
         if (err.name !== "CanceledError" && err.name !== "AbortError") {
@@ -405,27 +424,76 @@ const CourseDetails = () => {
 
     loadCourse();
     return () => controller.abort();
-  }, [id]);
+  }, [slug]);
 
   if (loading) return <LoadingState />;
   if (!course) return <NotFound message={error || "Course not found."} />;
 
   return (
-    <main>
-      <CourseHero course={course} onEnroll={() => setIsEnrollModalOpen(true)} />
-      <CarouselSection course={course} />
-      <AboutSection course={course} />
-      <CurriculumSection curriculum={course?.curriculum || []} />
-      <EnrollSection course={course} />
-      <CTASection />
-      <FloatingEnrollButton onEnroll={() => setIsEnrollModalOpen(true)} />
 
-      <EnrollmentModal
-        isOpen={isEnrollModalOpen}
-        onClose={() => setIsEnrollModalOpen(false)}
-        course={course?.title || "Course"}
-      />
-    </main>
+    <>
+      <Helmet>
+        <title>
+          {course?.title} | SSI Bannu Academy
+        </title>
+
+        <meta
+          name="description"
+          content={
+            course?.description ||
+            "Professional IT courses at SSI Bannu."
+          }
+        />
+
+        <link
+          rel="canonical"
+          href={`https://www.ssibannu.com/courses/${course?.slug}`}
+        />
+
+        <meta
+          property="og:title"
+          content={course?.title}
+        />
+
+        <meta
+          property="og:description"
+          content={course?.description}
+        />
+
+        <meta
+          property="og:url"
+          content={`https://www.ssibannu.com/courses/${course?.slug}`}
+        />
+
+        <meta
+          property="og:type"
+          content="website"
+        />
+
+        <meta
+          property="og:image"
+          content={course?.thumbnail?.url}
+        />
+      </Helmet>
+
+
+      <main>
+        <CourseHero course={course} onEnroll={() => setIsEnrollModalOpen(true)} />
+        <CarouselSection course={course} />
+        <AboutSection course={course} />
+        <CurriculumSection curriculum={course?.curriculum || []} />
+        <EnrollSection course={course} />
+        <CTASection />
+        <FloatingEnrollButton onEnroll={() => setIsEnrollModalOpen(true)} />
+
+        <EnrollmentModal
+          isOpen={isEnrollModalOpen}
+          onClose={() => setIsEnrollModalOpen(false)}
+          course={course?.title || "Course"}
+        />
+      </main>
+
+    </>
   );
 };
 
