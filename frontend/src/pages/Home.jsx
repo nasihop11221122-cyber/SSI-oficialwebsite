@@ -129,7 +129,7 @@ const Home = () => {
                 title="SSI Bannu - Best IT Courses, Software House & Web Development in Bannu"
 
                 description="Join SSI Bannu - the best software house and IT institute in Bannu. Learn web development, cyber security, mobile apps, and start your freelancing career. Professional IT training with practical projects."
-                keywords="SSI Bannu, software house in Bannu, web development Bannu, IT courses Bannu, cyber security course Bannu, freelancing course Bannu, web design Bannu, mobile app development Bannu, best IT institute in Bannu, computer courses Bannu, learn coding Bannu, IT training Bannu"
+                keywords="SSI Bannu, software house in Bannu, web development Bannu, IT courses Bannu, cyber security course Bannu, freelancing course Bannu, web design Bannu, mobile app development Bannu, best IT institute in Bannu, computer courses Bannu, learn coding Bannu, IT training Bannu,best software house in Bannu"
                 
                 // URL & Images
                 url="https://www.ssibannu.com/"
