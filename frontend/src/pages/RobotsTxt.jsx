@@ -14,7 +14,7 @@ Disallow: /admin/
 Disallow: /private/
 Disallow: /api/
 
-Sitemap: http://localhost:5173/sitemap.xml
+Sitemap: https://www.ssibannu.com/sitemap.xml
 
 Crawl-delay: 1
 `;
