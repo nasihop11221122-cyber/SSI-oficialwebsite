@@ -8,8 +8,8 @@ import Certificate from '../pages/Certificate.jsx'
 import ProjectDetials from '../pages/ProjectDetials.jsx'
 import ContactPage from '../pages/Contact.jsx'
 import Loader from '../components/UI/Loader.jsx'
-import Sitemap from '../pages/Sitemap.jsx'
-import RobotsTxt from '../pages/RobotsTxt.jsx'
+// import Sitemap from '../pages/Sitemap.jsx'
+// import RobotsTxt from '../pages/RobotsTxt.jsx'
 
 const ServicesPage = React.lazy(() => import('../pages/ServicesPage'))
 const Projects = React.lazy(() => import('../pages/Projects'))
@@ -41,8 +41,8 @@ const AppRoutes = () => {
 
 
                         {/* ===== 🔴 NEW ROUTES ===== */}
-                        <Route path="/sitemap.xml" element={<Sitemap />} />
-                        <Route path="/robots.txt" element={<RobotsTxt />} />
+                        {/* <Route path="/sitemap.xml" element={<Sitemap />} /> */}
+                        {/* <Route path="/robots.txt" element={<RobotsTxt />} /> */}
 
                         {/* <Route path='/courses/:id' element={<CourseDetails />} /> */}
 
