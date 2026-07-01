@@ -25,24 +25,4 @@
     <loc>https://ssibannu.com/projects</loc>
   </url>
 
-  <!-- Har Service -->
-
-  <url>
-    <loc>https://ssibannu.com/services/web-development/react-development</loc>
-  </url>
-
-  <url>
-    <loc>https://ssibannu.com/services/mobile-apps/android-app</loc>
-  </url>
-
-  <!-- Har Course -->
-
-  <url>
-    <loc>https://ssibannu.com/courses/full-stack-mern</loc>
-  </url>
-
-  <url>
-    <loc>https://ssibannu.com/courses/python-basic</loc>
-  </url>
-
-</urlset>
+  </urlset>
