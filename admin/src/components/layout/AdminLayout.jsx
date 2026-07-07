@@ -7,24 +7,22 @@ import {
     Briefcase,
     ShieldCheck as ShieldCheck,
     Folder,
-    Sidebar,
 } from 'lucide-react';
 import { Outlet, Link, Navigate } from 'react-router-dom';
 import SideBar from '../common/Sidebar'
 
 
-
 const AdminLayout = () => {
-
 
     return (
         <>
-
             {/* content area */}
-            <main className="flex">
+            <main className="flex min-h-screen">
                 <SideBar />
 
-                <Outlet />
+                <div className="flex-1 min-w-0 overflow-x-hidden">
+                    <Outlet />
+                </div>
             </main>
         </>
     )

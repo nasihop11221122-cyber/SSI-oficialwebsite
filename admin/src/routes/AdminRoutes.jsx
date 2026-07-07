@@ -18,6 +18,7 @@ import AdminLayout from '../components/layout/AdminLayout.jsx'
 import ProtectedRoutes from './ProtectedRoutes.jsx'
 import PublicRoutes from './PublicRoutes.jsx'
 import AddRBRM from '../pages/AddRBRM.jsx'
+import RoleRMPcreate from '../pages/RoleRMPcreate.jsx'
 
 
 
@@ -36,6 +37,7 @@ const AdminRoutes = () => {
                         <Route path='events' element={<EventsPage />} />
                         <Route path='services' element={<ServicesPage />} />
                         <Route path='/Admin/addRBRM' element={<AddRBRM/>} />
+                        <Route path='/Admin/addRBRMform' element={<RoleRMPcreate/>} />
                         <Route path='certificates' element={<CertificatePage />} />
 
                         <Route path='/projectCrud/:id' element={<ProjectModel />} />

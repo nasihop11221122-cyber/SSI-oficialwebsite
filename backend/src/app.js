@@ -73,6 +73,11 @@ import ProjectRoutes from './routes/projects.routes.js'
 app.use('/api/projects', ProjectRoutes)
 
 
+import RoleRMP from './routes/RoleRoadmaps.routes.js'
+app.use('/api', RoleRMP)
+
+
+
 
 
 
