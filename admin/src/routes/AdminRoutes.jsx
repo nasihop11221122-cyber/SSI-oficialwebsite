@@ -17,6 +17,7 @@ import AuthPage from '../pages/Auth system/AuthPage.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import ProtectedRoutes from './ProtectedRoutes.jsx'
 import PublicRoutes from './PublicRoutes.jsx'
+import AddRBRM from '../pages/AddRBRM.jsx'
 
 
 
@@ -34,6 +35,7 @@ const AdminRoutes = () => {
                         <Route path='results' element={<ResultsPage />} />
                         <Route path='events' element={<EventsPage />} />
                         <Route path='services' element={<ServicesPage />} />
+                        <Route path='/Admin/addRBRM' element={<AddRBRM/>} />
                         <Route path='certificates' element={<CertificatePage />} />
 
                         <Route path='/projectCrud/:id' element={<ProjectModel />} />

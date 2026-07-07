@@ -9,6 +9,16 @@ export const Signup = async (req, res) => {
     console.log(req.body);
 
     try {
+        // Check karo total kitne users hain database mein
+        const userCount = await User.countDocuments();
+
+        if (userCount >= 1) {
+            return res.status(403).json({
+                msg: 'Registration closed. An account already exists in this system.',
+                success: false
+            });
+        }
+
         const existUser = await User.findOne({ email: email });
 
         if (existUser) {
@@ -28,17 +38,17 @@ export const Signup = async (req, res) => {
         const token = jwt.sign(
             { id: newUser._id },
             process.env.TOKEN_KEY,
-            { expiresIn: "7d" } //token expires...
+            { expiresIn: "7d" }
         );
 
         res.cookie('userTokens', token, {
            httpOnly: true,
-  secure: true,
-  sameSite: 'none',
+           secure: true,
+           sameSite: 'none',
         })
 
         return res.status(201).json({
-            msg: 'Accout created Successfully',
+            msg: 'Account created Successfully',
             success: true,
             newUser: newUser
         })
@@ -73,9 +83,9 @@ export const Login = async (req, res) => {
             { expiresIn: "7d" }   //token expires...
         );
         res.cookie('userTokens', token, {
-              httpOnly: true,
-  secure: true,
-  sameSite: 'none',
+            httpOnly: true,
+            secure: true,
+            sameSite: 'none',
         })
 
         //response...
