@@ -76,6 +76,30 @@ export const createCourse = async (req, res) => {
 };
 
 
+export const getCourseById = async (req, res) => {
+  try {
+    const course = await Course.findById(req.params.id);
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: course,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+
 
 
 
@@ -754,3 +778,166 @@ export const getCourseBySlug = async (req, res) => {
     });
   }
 };
+
+export const getCourseClasses = async (req, res) => {
+    try {
+
+        const { courseId } = req.params;
+
+        const course = await Course.findById(courseId);
+
+        if (!course) {
+            return res.status(404).json({
+                success: false,
+                message: "Course not found",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            classes: course.classes || [],
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+
+
+export const createCourseClass = async (req, res) => {
+  try {
+    const { courseId } = req.params;   // ✅ ab params se
+    const {
+      title,
+      startTime,
+      endTime,
+      status,
+    } = req.body;
+
+    const course = await Course.findById(courseId);
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    course.classes.push({
+      title,
+      startTime,
+      endTime,
+      status,
+    });
+
+    await course.save();
+
+    return res.status(201).json({
+      success: true,
+      message: "Class created successfully",
+      classes: course.classes,
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+
+export const updateCourseClass = async (req, res) => {
+  try {
+    const { courseId, classId } = req.params;   // ✅ DONO params se le rahe hain
+    const {
+      title,
+      startTime,
+      endTime,
+      status,
+    } = req.body;
+
+    const course = await Course.findById(courseId);
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    const cls = course.classes.id(classId);
+
+    if (!cls) {
+      return res.status(404).json({
+        success: false,
+        message: "Class not found",
+      });
+    }
+
+    cls.title = title;
+    cls.startTime = startTime;
+    cls.endTime = endTime;
+    cls.status = status;
+
+    await course.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Class updated successfully",
+      classes: course.classes,
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+
+export const deleteCourseClass = async (req, res) => {
+  try {
+    const { courseId, classId } = req.params;   // ✅ dono params se
+
+    const course = await Course.findById(courseId);
+
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    const cls = course.classes.id(classId);
+
+    if (!cls) {
+      return res.status(404).json({
+        success: false,
+        message: "Class not found",
+      });
+    }
+
+    cls.deleteOne();
+
+    await course.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Class deleted successfully",
+      classes: course.classes,
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+

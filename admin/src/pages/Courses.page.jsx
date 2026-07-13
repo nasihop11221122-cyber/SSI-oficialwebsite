@@ -687,6 +687,8 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { Calendar } from "lucide-react";
+import CourseClassesManager from "../components/parts/courses/CourseClassesManager";
 import { Trash2, Edit3, Plus, Search, BookOpen, Users, Star, X, Clock, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import CourseModal from "./CourseModel";

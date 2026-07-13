@@ -204,8 +204,10 @@ import {
   Image as ImageIcon,
   List,
   CheckCircle,
-  Info
+  Info,
+  Calendar
 } from "lucide-react";
+import CourseClassesManager from "../components/parts/courses/CourseClassesManager";
 import CourseImageManager from "../components/parts/courses/CoursesImageManager";
 import CourseCurriculumManager from "../components/parts/courses/CourseCurriculumManager";
 import CourseWhatYouLearnManager from "../components/parts/courses/CourseWhatYouLearnManager";
@@ -222,6 +224,7 @@ const CourseModal = ({ course, onClose, onEdit, onDelete }) => {
     { id: "slide_images", label: "Slide Images", icon: <ImageIcon size={16} /> },
     { id: "curriculum", label: "Curriculum", icon: <List size={16} /> },
     { id: "what_you_learn", label: "What You Learn", icon: <CheckCircle size={16} /> },
+    { id: "classes", label: "Classes", icon: <Calendar size={16} /> },
   ];
 
   return (
@@ -264,8 +267,8 @@ const CourseModal = ({ course, onClose, onEdit, onDelete }) => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${activeTab === tab.id
-                    ? "bg-white text-gray-900 shadow-sm border border-gray-200"
-                    : "text-gray-500 hover:bg-gray-200 hover:text-gray-900"
+                  ? "bg-white text-gray-900 shadow-sm border border-gray-200"
+                  : "text-gray-500 hover:bg-gray-200 hover:text-gray-900"
                   }`}
               >
                 <span className={activeTab === tab.id ? "text-blue-600" : "text-gray-400"}>
@@ -403,6 +406,14 @@ const CourseModal = ({ course, onClose, onEdit, onDelete }) => {
                   <p className="text-gray-400 text-sm">Learning outcomes will appear here.</p>
                 </div> */}
                 <CourseWhatYouLearnManager courseId={course._id} />
+              </div>
+            )}
+            {activeTab === "classes" && (
+              <div className="animate-in fade-in duration-300">
+                <CourseClassesManager
+                  courseId={course._id}
+                  apiBaseUrl="http://localhost:5000/api"
+                />
               </div>
             )}
 

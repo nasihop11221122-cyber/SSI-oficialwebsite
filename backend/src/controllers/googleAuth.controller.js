@@ -1,6 +1,8 @@
 import jwt from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import User from '../models/User.js';
+import dotenv from 'dotenv'
+dotenv.config()
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 console.log(process.env.GOOGLE_CLIENT_ID, 'backend google id');
@@ -93,23 +95,31 @@ export const googleSignup = async (req, res) => {
             return res.status(400).json({ msg: 'Google token is required.', success: false });
         }
 
+        // ── 0. Block signup if ANY user already exists in DB ───────────────
+        const userCount = await User.countDocuments();
+        if (userCount > 0) {
+            return res.status(403).json({
+                msg: 'Registration is closed. An account already exists in the system.',
+                success: false,
+                action: 'login',
+            });
+        }
+
         // ── 1. Verify with Google ───────────────────────────────────────────
         const { sub, email, name, picture } = await verifyGoogleToken(googleToken);
 
-        // ── 2. Check if account already exists ─────────────────────────────
+        // ── 2. Check if account already exists (extra safety, redundant now) ─
         const existing = await User.findOne({ email });
 
         if (existing) {
-            // Account found → tell frontend to redirect to login
             return res.status(409).json({
                 msg: 'An account with this Google email already exists. Please login instead.',
                 success: false,
-                action: 'login',        // frontend can use this to redirect
+                action: 'login',
             });
         }
 
         // ── 3. Create new user ──────────────────────────────────────────────
-        //    NOTE: store the result — this was the bug in the original code
         const newUser = await User.create({
             fullName: name,
             email,

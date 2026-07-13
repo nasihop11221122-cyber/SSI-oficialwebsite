@@ -21,28 +21,39 @@
 //     updateCourseWhatYouLearn,
 //     deleteCourseWhatYouLearn,
 // } from "../controllers/courses.controller.js";
-
-
-import {
-    createCourse,
-    getCourses,
-    getCourseBySlug,
-    updateCourse,
-    deleteCourse,
-    getCourseImages,
-    uploadCourseImages,
-    deleteCourseImage,
-    getCourseCurriculum,
-    createCourseCurriculum,
-    updateCourseCurriculum,
-    deleteCourseCurriculum,
-    getCourseWhatYouLearn,
-    createCourseWhatYouLearn,
-    updateCourseWhatYouLearn,
-    deleteCourseWhatYouLearn,
-} from "../controllers/courses.controller.js";
 import express from "express";
 import upload from "../middlewares/multer.js";
+
+import {
+  createCourse,
+  getCourses,
+  getCourseById,
+  getCourseBySlug,
+  updateCourse,
+  deleteCourse,
+
+  getCourseImages,
+  uploadCourseImages,
+  deleteCourseImage,
+
+  getCourseCurriculum,
+  createCourseCurriculum,
+  updateCourseCurriculum,
+  deleteCourseCurriculum,
+
+  getCourseWhatYouLearn,
+  createCourseWhatYouLearn,
+  updateCourseWhatYouLearn,
+  deleteCourseWhatYouLearn,
+getCourseClasses,
+  createCourseClass,
+  updateCourseClass,
+  deleteCourseClass,
+  
+
+} from "../controllers/courses.controller.js";
+
+
 
 
 const router = express.Router();
@@ -75,6 +86,8 @@ router.put("/updateCourse/:id", upload.single("thumbnail"), updateCourse);
 
 // DELETE COURSE
 router.delete("/deleteCourse/:id", deleteCourse);
+router.get("/getCourse/id/:id", getCourseById);
+router.get("/getCourse/:slug", getCourseBySlug);
 
 
 
@@ -107,10 +120,11 @@ router.delete("/courses/curriculum/:curriculumId", deleteCourseCurriculum);
 
 
 
-router.get("/courses/:courseId/what-you-learn", getCourseWhatYouLearn);
-router.post("/courses/what-you-learn", createCourseWhatYouLearn);
-router.put("/courses/what-you-learn/:itemId", updateCourseWhatYouLearn);
-router.delete("/courses/what-you-learn/:itemId", deleteCourseWhatYouLearn);
+router.get("/courses/:courseId/classes", getCourseClasses);
+router.post("/courses/:courseId/classes", createCourseClass);
+router.put("/courses/:courseId/classes/:classId", updateCourseClass);
+router.delete("/courses/:courseId/classes/:classId", deleteCourseClass);
+
 
 
 export default router;

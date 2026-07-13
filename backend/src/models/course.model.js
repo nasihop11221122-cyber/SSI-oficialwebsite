@@ -1,6 +1,3 @@
-
-
-
 import mongoose from "mongoose";
 
 // Reusable image schema
@@ -25,16 +22,45 @@ const whatYouLearnSchema = new mongoose.Schema(
 const curriculumSchema = new mongoose.Schema(
     {
         title: { type: String, trim: true },
-        tags: [{ type: String, trim: true }]
+        tags: [{ type: String, trim: true }],
+    },
+    { _id: true }
+);
+
+// =======================
+// Classes Schema (NEW)
+// =======================
+const classSchema = new mongoose.Schema(
+    {
+        title: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+
+        startTime: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+
+        endTime: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+
+        status: {
+            type: String,
+            enum: ["active", "coming_soon"],
+            default: "active",
+        },
     },
     { _id: true }
 );
 
 const courseSchema = new mongoose.Schema(
     {
-        // NOTE: Removed custom `id` field — MongoDB's _id serves as the unique identifier.
-        // If you need a human-readable ID (e.g. "course-001"), use the `slug` field instead.
-
         slug: {
             type: String,
             lowercase: true,
@@ -69,12 +95,13 @@ const courseSchema = new mongoose.Schema(
             trim: true,
         },
 
-        // { url, publicId } — populated by Cloudinary upload
+        // Thumbnail
         thumbnail: {
             type: imageSchema,
             required: false,
         },
 
+        // Multiple Images
         images: [imageSchema],
 
         level: {
@@ -97,9 +124,16 @@ const courseSchema = new mongoose.Schema(
             trim: true,
         },
 
+        // What You Learn
         whatYouLearn: [whatYouLearnSchema],
 
+        // Curriculum
         curriculum: [curriculumSchema],
+
+        // =======================
+        // Classes (NEW)
+        // =======================
+        classes: [classSchema],
 
         whyEnroll: {
             type: String,
@@ -111,4 +145,4 @@ const courseSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model("Course", courseSchema); 
+export default mongoose.model("Course", courseSchema);
