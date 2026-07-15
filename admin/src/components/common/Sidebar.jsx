@@ -13,6 +13,7 @@ const tabs = [
     { id: 'certificates', label: 'Certificates', icon: ShieldCheck, to: '/certificates', section: 'Resources' },
     { id: 'projects', label: 'Projects', icon: Folder, to: '/projects', section: 'Resources' },
     { id: 'courses', label: 'Courses', icon: GraduationCap, to: '/courses', section: 'Resources' },
+      { id: 'courses', label: 'Member', icon: GraduationCap, to: '/Addmember', section: 'Resources' },
     {id:'roadmaps', label:'Rolebase roadmaps',icon:Folder,to:'/Admin/addRBRM' ,section:'Resources' }
 ];
 

@@ -15,4 +15,4 @@ router.get('/auth/getMe', checkToken, UserInfo);
 router.post('/auth/google/login', googleLogin);
 router.post('/auth/google/signup', googleSignup);
 
-export default router;
+export default router; 

@@ -79,6 +79,10 @@ app.use('/api', RoleRMP)
 
 
 
+import memberRoutes from "./routes/member.routes.js";
+
+app.use("/api", memberRoutes);
+
 
 
 

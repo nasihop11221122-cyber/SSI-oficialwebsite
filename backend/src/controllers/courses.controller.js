@@ -99,16 +99,6 @@ export const getCourseById = async (req, res) => {
   }
 };
 
-
-
-
-
-
-
-
-
-
-
 // GET ALL
 export const getCourses = async (req, res) => {
   try {
