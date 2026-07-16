@@ -12,10 +12,12 @@ export const createMember = async (req, res) => {
     const {
       name,
       email,
+      phone,
+      role,
+      skills,
       address,
-      status,
-      skill,
       experience,
+      active,
     } = req.body;
 
     // Check duplicate email
@@ -38,14 +40,27 @@ export const createMember = async (req, res) => {
       imageData = await uploadToCloudinary(req.file.path, "members");
     }
 
+    // skills can arrive as a single string, comma-separated string,
+    // or an actual array (depends on how the frontend sends FormData)
+    const parsedSkills = Array.isArray(skills)
+      ? skills
+      : typeof skills === "string" && skills.length > 0
+      ? skills.split(",").map((s) => s.trim())
+      : [];
+
+    // FormData sends booleans as strings ("true"/"false")
+    const parsedActive = active === true || active === "true";
+
     // Create member
     const newMember = await Member.create({
       name,
       email,
+      phone,
+      role,
+      skills: parsedSkills,
       address,
-      status,
-      skill,
       experience,
+      active: parsedActive,
       image: imageData,
     });
 
@@ -76,7 +91,6 @@ export const getMembers = async (req, res) => {
       count: members.length,
       members,
     });
-
   } catch (error) {
     console.log(error);
 
@@ -104,9 +118,8 @@ export const deleteMember = async (req, res) => {
     }
 
     // Delete image
-
     if (member.image?.public_id) {
-      await cloudinary.uploader.destroy(member.image.public_id);
+      await deleteFromCloudinary(member.image.public_id);
     }
 
     // Delete member
@@ -116,7 +129,6 @@ export const deleteMember = async (req, res) => {
       success: true,
       msg: "Member deleted successfully.",
     });
-
   } catch (error) {
     console.log(error);
 
@@ -143,6 +155,21 @@ export const updateMember = async (req, res) => {
       });
     }
 
+    // If email is being changed, make sure it's not already taken by someone else
+    if (req.body.email && req.body.email !== member.email) {
+      const emailTaken = await Member.findOne({
+        email: req.body.email,
+        _id: { $ne: id },
+      });
+
+      if (emailTaken) {
+        return res.status(400).json({
+          success: false,
+          msg: "Another member is already using this email.",
+        });
+      }
+    }
+
     let imageData = member.image;
 
     // Upload new image
@@ -154,15 +181,31 @@ export const updateMember = async (req, res) => {
       imageData = await uploadToCloudinary(req.file.path, "members");
     }
 
+    const { name, email, phone, role, skills, address, experience, active } = req.body;
+
+    const parsedSkills =
+      skills === undefined
+        ? member.skills
+        : Array.isArray(skills)
+        ? skills
+        : typeof skills === "string" && skills.length > 0
+        ? skills.split(",").map((s) => s.trim())
+        : [];
+
+    const parsedActive =
+      active === undefined ? member.active : active === true || active === "true";
+
     const updatedMember = await Member.findByIdAndUpdate(
       id,
       {
-        name: req.body.name,
-        email: req.body.email,
-        address: req.body.address,
-        status: req.body.status,
-        skill: req.body.skill,
-        experience: req.body.experience,
+        name,
+        email,
+        phone,
+        role,
+        skills: parsedSkills,
+        address,
+        experience,
+        active: parsedActive,
         image: imageData,
       },
       {

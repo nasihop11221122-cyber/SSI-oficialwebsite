@@ -16,44 +16,39 @@ const memberSchema = new mongoose.Schema(
       trim: true,
     },
 
+    phone: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
+    role: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+      
+  skills: [
+      {
+        type: String,
+      },
+    ],
+
     address: {
       type: String,
       required: true,
       trim: true,
     },
 
-    status: {
-      type: String,
-      enum: ["Active", "Inactive", "Permanent"],
-      default: "Active",
-    },
-
-    skill: {
-      type: String,
-      enum: [
-        "DIT",
-        "CIT",
-        "Web Design",
-        "Web Development",
-        "App Development",
-        "Graphic Design",
-        "Digital Marketing",
-        "Office Management",
-        "Freelancing",
-        "Other",
-      ],
-      required: true,
-    },
-
     experience: {
       type: String,
       required: true,
       trim: true,
-      // Examples:
-      // "Fresh"
-      // "6 Months"
-      // "1 Year"
-      // "3 Years"
+    },
+
+    active: {
+      type: Boolean,
+      default: false,
     },
 
     image: {

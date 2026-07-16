@@ -3,6 +3,7 @@ import { Plus, Search, X, Pencil, Trash2 } from 'lucide-react'
 import { MemberForm } from '../components/forms/MemberForm'
 import api from '../services/api.js'
 import toast from 'react-hot-toast'
+import ImageCropper from "../components/common/ImageCropper.jsx";
 
 function Addmember() {
     const [hoveredBtn, setHoveredBtn] = useState(null)
@@ -78,110 +79,110 @@ function Addmember() {
 
     const filteredMembers = members.filter(m =>
         (m.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (m.email || '').toLowerCase().includes(searchQuery.toLowerCase())
+        (m.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (m.role || '').toLowerCase().includes(searchQuery.toLowerCase())
     )
 
     return (
         <div style={{ padding: '24px 32px' }}>
 
             <style>{`
-                .member-header, .member-row {
-                    display: flex;
-                    align-items: center;
-                }
-                .member-header {
-                    padding: 8px 16px;
-                    font-size: 12px;
-                    font-weight: 500;
-                    color: #888888;
-                    text-transform: uppercase;
-                    letter-spacing: 0.04em;
-                }
-                .member-row {
-                    padding: 10px 16px;
-                    border: 1px solid #E5E5E5;
-                    border-radius: 0.5rem;
-                    cursor: pointer;
-                    background-color: #FFFFFF;
-                    transition: background-color 0.15s ease;
-                }
-                .member-row:hover {
-                    background-color: #FAFAFA;
-                }
+        .member-header, .member-row {
+            display: flex;
+            align-items: center;
+        }
+        .member-header {
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .member-row {
+            padding: 10px 16px;
+            border: 1px solid #E5E5E5;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            background-color: #FFFFFF;
+            transition: background-color 0.15s ease;
+        }
+        .member-row:hover {
+            background-color: #FAFAFA;
+        }
 
-                .col-photo   { width: 56px; flex-shrink: 0; display: flex; align-items: center; }
-                .col-name    { flex: 1 1 140px; min-width: 0; padding-right: 12px; }
-                .col-email   { flex: 1 1 180px; min-width: 0; padding-right: 12px; }
-                .col-address { flex: 1 1 140px; min-width: 0; padding-right: 12px; }
-                .col-status  { flex: 1 1 100px; min-width: 0; padding-right: 12px; }
-                .col-skill   { flex: 1 1 160px; min-width: 0; padding-right: 12px; }
-                .col-exp     { flex: 1 1 120px; min-width: 0; padding-right: 12px; }
-                .col-actions { width: 76px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 4px; }
+        .col-photo   { width: 56px; flex-shrink: 0; display: flex; align-items: center; }
+        .col-name    { flex: 1 1 130px; min-width: 0; padding-right: 12px; }
+        .col-email   { flex: 1 1 170px; min-width: 0; padding-right: 12px; }
+        .col-phone   { flex: 1 1 110px; min-width: 0; padding-right: 12px; }
+        .col-address { flex: 1 1 130px; min-width: 0; padding-right: 12px; }
+        .col-status  { flex: 1 1 90px; min-width: 0; padding-right: 12px; }
+        .col-role    { flex: 1 1 140px; min-width: 0; padding-right: 12px; }
+        .col-skills  { flex: 1 1 160px; min-width: 0; padding-right: 12px; }
+        .col-exp     { flex: 1 1 110px; min-width: 0; padding-right: 12px; }
+        .col-actions { width: 76px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 4px; }
 
-                .cell-name    { font-size: 14px; font-weight: 500; color: #171717; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-                .cell-text    { font-size: 13px; color: #454545; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cell-name { font-size: 14px; font-weight: 500; color: #171717; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cell-text { font-size: 13px; color: #454545; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 
-                .avatar-img {
-                    width: 38px; height: 38px; border-radius: 50%;
-                    object-fit: cover;
-                    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #E5E5E5;
-                    display: block;
-                }
-                .avatar-fallback {
-                    width: 38px; height: 38px; border-radius: 50%;
-                    background-color: #171717; color: #FFFFFF;
-                    display: flex; align-items: center; justify-content: center;
-                    font-size: 13px; font-weight: 500;
-                }
+        .avatar-img {
+            width: 38px; height: 38px; border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px #E5E5E5;
+            display: block;
+        }
+        .avatar-fallback {
+            width: 38px; height: 38px; border-radius: 50%;
+            background-color: #171717; color: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 500;
+        }
 
-                .status-pill {
-                    font-size: 12px; font-weight: 500;
-                    padding: 3px 10px; border-radius: 999px;
-                    display: inline-block;
-                }
+        .status-pill {
+            font-size: 12px; font-weight: 500;
+            padding: 3px 10px; border-radius: 999px;
+            display: inline-block;
+        }
 
-                .icon-btn {
-                    display: flex; align-items: center; justify-content: center;
-                    width: 30px; height: 30px;
-                    border-radius: 0.4rem;
-                    cursor: pointer;
-                    background-color: #FFFFFF;
-                }
-                .icon-btn.edit   { border: 1px solid #D1D1D1; color: #454545; }
-                .icon-btn.delete { border: 1px solid #F0C4C4; color: #C0392B; }
-                .icon-btn.delete:disabled { background-color: #FBEAEA; opacity: 0.6; cursor: not-allowed; }
+        .icon-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            background-color: #FFFFFF;
+        }
+        .icon-btn.edit   { border: 1px solid #D1D1D1; color: #454545; }
+        .icon-btn.delete { border: 1px solid #F0C4C4; color: #C0392B; }
+        .icon-btn.delete:disabled { background-color: #FBEAEA; opacity: 0.6; cursor: not-allowed; }
 
-                /* ── Responsive: below 768px, hide the table header and stack each row into a card ── */
-                @media (max-width: 768px) {
-                    .member-header { display: none; }
+        @media (max-width: 768px) {
+            .member-header { display: none; }
 
-                    .member-row {
-                        flex-wrap: wrap;
-                        row-gap: 8px;
-                        align-items: flex-start;
-                        padding: 14px 16px;
-                    }
+            .member-row {
+                flex-wrap: wrap;
+                row-gap: 8px;
+                align-items: flex-start;
+                padding: 14px 16px;
+            }
 
-                    /* top line: photo + name + email together, actions pinned right */
-                    .col-photo { width: auto; margin-right: 10px; }
-                    .col-name  { flex: 1 1 auto; padding-right: 8px; order: 1; }
-                    .col-email { flex: 0 0 100%; order: 4; padding-right: 0; padding-left: 48px; margin-top: -4px; }
-                    .col-actions { order: 2; width: auto; }
+            .col-photo { width: auto; margin-right: 10px; }
+            .col-name  { flex: 1 1 auto; padding-right: 8px; order: 1; }
+            .col-actions { order: 2; width: auto; }
+            .col-status { order: 3; flex: 0 0 100%; padding-left: 48px; margin-top: 2px; }
 
-                    .col-address, .col-skill, .col-exp {
-                        flex: 0 0 100%;
-                        padding-left: 48px;
-                        order: 5;
-                    }
-                    .col-status { order: 3; flex: 0 0 auto; padding-left: 48px; width: 100%; margin-top: 2px; }
+            .col-email, .col-phone, .col-address, .col-role, .col-skills, .col-exp {
+                flex: 0 0 100%;
+                padding-left: 48px;
+                order: 4;
+            }
 
-                    .cell-text::before {
-                        content: attr(data-label) ": ";
-                        color: #B0B0B0;
-                        font-weight: 500;
-                    }
-                }
-            `}</style>
+            .cell-text::before {
+                content: attr(data-label) ": ";
+                color: #B0B0B0;
+                font-weight: 500;
+            }
+        }
+    `}</style>
 
             {/* ── Header ── */}
             <div
@@ -271,14 +272,15 @@ function Addmember() {
             {!loading && !error && filteredMembers.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
 
-                    {/* header row — hidden on mobile via CSS */}
                     <div className="member-header">
                         <div className="col-photo">Photo</div>
                         <div className="col-name">Name</div>
                         <div className="col-email">Email</div>
+                        <div className="col-phone">Phone</div>
                         <div className="col-address">Address</div>
                         <div className="col-status">Status</div>
-                        <div className="col-skill">Role</div>
+                        <div className="col-role">Role</div>
+                        <div className="col-skills">Skills</div>
                         <div className="col-exp">Experience</div>
                         <div className="col-actions" style={{ textAlign: 'right' }}>Actions</div>
                     </div>
@@ -314,6 +316,11 @@ function Addmember() {
                                 <span className="cell-text" data-label="Email">{member.email}</span>
                             </div>
 
+                            {/* phone */}
+                            <div className="col-phone">
+                                <span className="cell-text" data-label="Phone">{member.phone || '—'}</span>
+                            </div>
+
                             {/* address */}
                             <div className="col-address">
                                 <span className="cell-text" data-label="Address">{member.address}</span>
@@ -324,21 +331,26 @@ function Addmember() {
                                 <span
                                     className="status-pill"
                                     style={{
-                                        backgroundColor:
-                                            member.status === 'Active' ? '#E6F4EA' :
-                                            member.status === 'Inactive' ? '#FBEAEA' : '#EAF0FB',
-                                        color:
-                                            member.status === 'Active' ? '#1E7E34' :
-                                            member.status === 'Inactive' ? '#C0392B' : '#2C5FAA'
+                                        backgroundColor: member.active ? '#E6F4EA' : '#FBEAEA',
+                                        color: member.active ? '#1E7E34' : '#C0392B'
                                     }}
                                 >
-                                    {member.status}
+                                    {member.active ? 'Active' : 'Inactive'}
                                 </span>
                             </div>
 
-                            {/* skill */}
-                            <div className="col-skill">
-                                <span className="cell-text" data-label="Role">{member.skill}</span>
+                            {/* role */}
+                            <div className="col-role">
+                                <span className="cell-text" data-label="Role">{member.role}</span>
+                            </div>
+
+                            {/* skills */}
+                            <div className="col-skills">
+                                <span className="cell-text" data-label="Skills">
+                                    {Array.isArray(member.skills) && member.skills.length > 0
+                                        ? member.skills.join(', ')
+                                        : '—'}
+                                </span>
                             </div>
 
                             {/* experience */}
@@ -374,26 +386,36 @@ function Addmember() {
             {showModal && (
                 <div
                     style={{
-                        position: 'fixed', inset: 0,
-                        backgroundColor: 'rgba(0,0,0,0.5)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        zIndex: 50
+                        position: "fixed",
+                        inset: 0,
+                        backgroundColor: "rgba(0,0,0,.55)",
+                        display: "flex",
+                        justifyContent: "center",
+                        paddingLeft: "200px",
+                        paddingTop: "80px",   // Move down
+                        alignItems: "flex-start",
+                        overflowY: "auto",
+                        padding: "30px 20px",
+                        zIndex: 9999
                     }}
                     onClick={closeModal}
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
                         style={{
-                            backgroundColor: '#FFFFFF',
-                            borderRadius: '0.75rem',
-                            padding: '24px',
-                            width: '100%',
-                            maxWidth: '440px',
-                            maxHeight: '90vh',
-                            overflowY: 'auto',
-                            position: 'relative'
+                            backgroundColor: "#FFFFFF",
+                            borderRadius: "16px",
+                            padding: "30px",
+                            width: "90%",
+                            maxWidth: "625px",    // wider modal
+                            position: "relative",
+                            boxSizing: "border-box"
                         }}
                     >
+
+
+
+
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                             <h2 style={{ fontSize: '18px', fontWeight: 600, color: '#171717', margin: 0 }}>
                                 {mode === 'create' ? 'Add New Member' : 'Edit Member'}
