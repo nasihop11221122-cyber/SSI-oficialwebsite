@@ -2,14 +2,13 @@ import RoleRoadmap from "../models/RoleRoadmap.js";
 
 export const createRoleRoadmap = async (req, res) => {
   try {
-    // Frontend se array aayega
+    
     let allPhases = req.body;
 
     // Pehle phase se title aur description nikalo
     let roadmapTitle = allPhases[0].roadmapTitle;
     let roadmapDesc = allPhases[0].roadmapDesc;
 
-    // Database mein save karo
     let newRoadmap = await RoleRoadmap.create({
       roadmapTitle: roadmapTitle,
       roadmapDesc: roadmapDesc,
