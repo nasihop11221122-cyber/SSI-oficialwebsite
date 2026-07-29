@@ -20,48 +20,45 @@ import PublicRoutes from './PublicRoutes.jsx'
 import AddRBRM from '../pages/AddRBRM.jsx'
 import RoleRMPcreate from '../pages/RoleRMPcreate.jsx'
 import Addmember from '../pages/Addmember.jsx'
-import { MemberForm } from '../components/forms/MemberForm.jsx'
-
+import { MemberForm } from '../components/forms/MemberForm.jsx' 
+import Roadmap from '../pages/Roadmap.jsx'
+    
 
 
 
 const AdminRoutes = () => {
 
     return (
-        <>
-            <Routes>
+    <Routes>
+      {/* Public Route */}
+      <Route path="/auth" element={<AuthPage />} />
 
-                <Route element={<ProtectedRoutes />}>
-                    <Route path='/' element={<AdminLayout />} >
-                        <Route path='/' element={<ApplyPage />} />
-                        {/* <Route path='courses' element={<CoursePage />} /> */}
-                        <Route path='results' element={<ResultsPage />} />
-                        <Route path='events' element={<EventsPage />} />
-                        <Route path='services' element={<ServicesPage />} />
-                        <Route path='/Admin/addRBRM' element={<AddRBRM/>} />
-                        <Route path='/Admin/addRBRMform' element={<RoleRMPcreate/>} />
-                        <Route path='certificates' element={<CertificatePage />} />
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoutes />}>
+        <Route path="/" element={<AdminLayout />}>
+          <Route index element={<ApplyPage />} />
+          <Route path="results" element={<ResultsPage />} />
+          <Route path="events" element={<EventsPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="certificates" element={<CertificatePage />} />
 
-                        <Route path='/projectCrud/:id' element={<ProjectModel />} />
-                        <Route path='/projects' element={<Projects />} />
-                        <Route path='/courses' element={<CoursesPage />} />
-                        <Route path='/courseForm/:id' element={<CourseForm />} />
-                        <Route path='/addmember' element={<Addmember/>} />
-                          <Route path='/memberform' element={<MemberForm/>} />
-                    </Route>
+          <Route path="projects" element={<Projects />} />
+          <Route path="projectCrud/:id" element={<ProjectModel />} />
 
-                </Route>
+          <Route path="courses" element={<CoursesPage />} />
+          <Route path="courseForm/:id" element={<CourseForm />} />
 
+          <Route path="addmember" element={<Addmember />} />
+          <Route path="memberform" element={<MemberForm />} />
 
-                {/* Public routes... */}
-                <Route element={<PublicRoutes />}>
-                    <Route path='/auth' element={<AuthPage />} />
-                </Route>
-            </Routes>
+          <Route path="Admin/addRBRM" element={<AddRBRM />} />
+          <Route path="Admin/addRBRMform" element={<RoleRMPcreate />} />
 
-
-        </>
-    )
+          <Route path="roadmaps" element={<Roadmap />} />
+        </Route>
+      </Route>
+    </Routes>
+  );
 }
 
 export default AdminRoutes
