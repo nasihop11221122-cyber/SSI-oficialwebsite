@@ -2,6 +2,7 @@ import {
     createCourse,
     getCourses,
     getCourseBySlug,
+     getCourseById,
     updateCourse,
     deleteCourse,
     getCourseImages,
@@ -42,6 +43,8 @@ router.get("/getCourses", getCourses);
 
 //GET SINGLE COURSE BY SLUG
 router.get("/getCourse/:slug", getCourseBySlug);
+// GET SINGLE COURSE BY ID  👈 ye naya route add karo
+router.get("/getCourseById/:id", getCourseById);
 
 // UPDATE COURSE
 router.put("/updateCourse/:id", upload.single("thumbnail"), updateCourse);

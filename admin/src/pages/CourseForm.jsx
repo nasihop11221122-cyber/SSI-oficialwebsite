@@ -71,7 +71,7 @@ const CourseForm = () => {
         const load = async () => {
             setPageLoading(true);
             try {
-                const { data } = await api.get(`/getCourse/${routeId}`);
+                const { data } = await api.get(`/getCourseById/${routeId}`);
                 if (!data.success) return;
                 const c = data.data;
                 setForm({
