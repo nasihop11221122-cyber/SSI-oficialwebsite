@@ -51,8 +51,7 @@ app.use('/api', AuthRoutes)
 import applyRoutes from './routes/apply.routes.js'
 app.use('/api', applyRoutes);
 
-import eventRoutes from './routes/events.routes.js'
-app.use('/api', eventRoutes)
+
 
 import resultRoutes from './routes/results.routes.js'
 app.use('/api', resultRoutes);
@@ -72,6 +71,8 @@ app.use('/api', CourseRoutes)
 import ProjectRoutes from './routes/projects.routes.js'
 app.use('/api/projects', ProjectRoutes)
 
+import eventRoutes from './routes/Eventroutes.js';
+app.use('/api/events', eventRoutes);   // '/api/' prefix add karein
 
 
 

@@ -4,7 +4,7 @@ import { Route, Routes, Navigate } from 'react-router-dom'
 import ApplyPage from '../pages/ApplyPage'
 // import CoursePage from '../pages/CoursePage'
 import ResultsPage from '../pages/ResultsPage'
-import EventsPage from '../pages/EventsPage'
+
 import ServicesPage from '../pages/ServicesPage'
 import CertificatePage from '../pages/CertificatePage'
 // import ProjectCreate from '../pages/ProjectCreate.jsx'
@@ -17,6 +17,7 @@ import AuthPage from '../pages/Auth system/AuthPage.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import ProtectedRoutes from './ProtectedRoutes.jsx'
 import PublicRoutes from './PublicRoutes.jsx'
+import EventsPage from '../pages/Auth system/Eventspage.jsx'
 
 
 
@@ -32,8 +33,9 @@ const AdminRoutes = () => {
                         <Route path='/' element={<ApplyPage />} />
                         {/* <Route path='courses' element={<CoursePage />} /> */}
                         <Route path='results' element={<ResultsPage />} />
-                        <Route path='events' element={<EventsPage />} />
+                        
                         <Route path='services' element={<ServicesPage />} />
+                        <Route path='events' element={<EventsPage/>}/>
                         <Route path='certificates' element={<CertificatePage />} />
 
                         <Route path='/projectCrud/:id' element={<ProjectModel />} />

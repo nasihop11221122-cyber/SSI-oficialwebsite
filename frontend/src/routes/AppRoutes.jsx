@@ -9,6 +9,7 @@ import ProjectDetials from '../pages/ProjectDetials.jsx'
 import ContactPage from '../pages/Contact.jsx'
 import Loader from '../components/UI/Loader.jsx'
 import AllClasses from '../pages/AllClasses.jsx'
+import EventsShowcase from '../pages/EventsShowcase.jsx'
 // import Sitemap from '../pages/Sitemap.jsx'
 // import RobotsTxt from '../pages/RobotsTxt.jsx'
 
@@ -40,6 +41,7 @@ const AppRoutes = () => {
                         <Route path='/services/:subServiceId/:serviceId' element={<ServiceDetails />} />
                         <Route path='/courses' element={<CoursesPage />} />
                         <Route path='/classes' element={<AllClasses/>}/>
+                        <Route path='/events' element={<EventsShowcase/>}/>
 
 
                         {/* ===== 🔴 NEW ROUTES ===== */}
