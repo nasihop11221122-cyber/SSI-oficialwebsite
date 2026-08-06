@@ -1,153 +1,326 @@
-import { useState } from "react";
-import { Button } from '../common/Button';
-import api from '../../services/api.js'
-import toast from 'react-hot-toast'
+import { useState, useEffect } from "react";
+import { Button } from "../common/Button";
+import api from "../../services/api.js";
+import toast from "react-hot-toast";
 import { Spinner } from "../common/Spinner.jsx";
+import { Image as ImageIcon, Plus, X } from "lucide-react";
+import ImageCropper from "../common/ImageCropper.jsx";
 
-export const EventForm = () => {
+const defaultForm = {
+    title: "",
+    description: "",
+    date: "",
+    time: "",
+    location: "",
+    thumbnail: null,
+    gallery: [null],
+};
 
+const inputCls =
+    "w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10";
+
+const textareaCls =
+    "w-full resize-none rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10";
+
+const getImagePreview = (image) => {
+    if (typeof image === "string") return image;
+    return image?.url || null;
+};
+
+const getImageMetaValue = (image) => {
+    if (image instanceof File) return "";
+    if (typeof image === "string") return image;
+    return image?.url || "";
+};
+
+const getCroppedFile = (result) => (Array.isArray(result) ? result[0] : result);
+
+export const EventForm = ({ mode, initialData, closeModal, refreshEvents }) => {
     const [preview, setPreview] = useState(null);
-    const [loading, setLoading] = useState(null)
-    const [formData, setFormData] = useState({
-        title: "",
-        desc: "",
-        tag: "",
-        category: "",
-        date: "",
-        media: null,
-    });
+    const [previewSaved, setPreviewSaved] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [formData, setFormData] = useState(defaultForm);
+    const [galleryPreviews, setGalleryPreviews] = useState([null]);
+
+    useEffect(() => {
+        try {
+            if (mode === "edit" && initialData) {
+                const normalizedGallery =
+                    Array.isArray(initialData?.gallery) && initialData.gallery.length > 0
+                        ? initialData.gallery
+                        : [null];
+
+                setFormData({
+                    ...defaultForm,
+                    ...initialData,
+                    gallery: normalizedGallery,
+                });
+
+                setPreview(getImagePreview(initialData?.thumbnail));
+                setPreviewSaved(Boolean(getImagePreview(initialData?.thumbnail)));
+                setGalleryPreviews(normalizedGallery.map((img) => getImagePreview(img)));
+            } else {
+                setFormData(defaultForm);
+                setPreview(null);
+                setPreviewSaved(false);
+                setGalleryPreviews([null]);
+            }
+        } catch (err) {
+            toast.error(err?.message || "Failed to load event data");
+        }
+    }, [mode, initialData]);
 
     const handleChange = (e) => {
-        const { name, value, files } = e.target;
-        // console.log(files, 'files data');
+        const { name, value } = e.target;
+        setFormData((p) => ({ ...p, [name]: value }));
+    };
 
-        if (files) {
-            setFormData({
-                ...formData,
-                media: files[0]
-            });
-            setPreview(URL.createObjectURL(files[0]));
+    const handleThumbnailCrop = (result) => {
+        const file = getCroppedFile(result);
+        if (!file) return;
 
-        }
-        else {
-            setFormData({
-                ...formData, [name]: value,
-            })
-        }
-        // console.log(formData);
+        if (preview && !previewSaved) URL.revokeObjectURL(preview);
+
+        setFormData((p) => ({ ...p, thumbnail: file }));
+        setPreview(URL.createObjectURL(file));
+        setPreviewSaved(false);
+    };
+
+    const handleGalleryImageChange = (imgIdx, result) => {
+        const file = getCroppedFile(result);
+        if (!file) return;
+
+        setFormData((p) => {
+            const gallery = [...(p?.gallery || [])];
+            gallery[imgIdx] = file;
+            return { ...p, gallery };
+        });
+
+        setGalleryPreviews((p) => {
+            const updated = [...p];
+            updated[imgIdx] = URL.createObjectURL(file);
+            return updated;
+        });
+    };
+
+    const addGalleryImage = () => {
+        setFormData((p) => ({ ...p, gallery: [...(p?.gallery || []), null] }));
+        setGalleryPreviews((p) => [...p, null]);
+    };
+
+    const removeGalleryImage = (imgIdx) => {
+        setFormData((p) => ({
+            ...p,
+            gallery: (p?.gallery || []).filter((_, i) => i !== imgIdx),
+        }));
+        setGalleryPreviews((p) => p.filter((_, i) => i !== imgIdx));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true)
+        setLoading(true);
 
         try {
             const dataToSend = new FormData();
+            dataToSend.append("title", formData?.title || "");
+            dataToSend.append("description", formData?.description || "");
+            dataToSend.append("date", formData?.date || "");
+            dataToSend.append("time", formData?.time || "");
+            dataToSend.append("location", formData?.location || "");
 
-            //append mix data from formData to dataToSend
-            for (const key in formData) {
-                dataToSend.append(key, formData[key]);
+            if (formData?.thumbnail instanceof File) {
+                dataToSend.append("thumbnail", formData.thumbnail);
             }
-            console.log(dataToSend, 'data to send');
 
-            const res = await api.post("/events", dataToSend);
-            // console.log(res.data);
-            toast.success(res.data.msg);
+            const galleryMeta = (formData?.gallery || []).map(getImageMetaValue);
+            dataToSend.append("gallery", JSON.stringify(galleryMeta));
 
-        } catch (error) {
-            toast.error(error.message);
-        }
-        finally {
+            (formData?.gallery || []).forEach((img, imgIdx) => {
+                if (img instanceof File) {
+                    dataToSend.append(`galleryImage_${imgIdx}`, img);
+                }
+            });
+
+            if (mode === "create") {
+                const res = await api.post("/events", dataToSend);
+                toast.success(res?.data?.msg || "Event created");
+            } else {
+                const res = await api.put(`/events/${initialData?._id}`, dataToSend);
+                toast.success(res?.data?.msg || "Event updated");
+            }
+
+            refreshEvents?.();
+            closeModal?.();
+        } catch (err) {
+            toast.error(err?.response?.data?.message || err?.message || "Failed to save event");
+        } finally {
             setLoading(false);
         }
     };
 
-    // No outer wrapper — Modal provides the container
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-
-            <div className="flex flex-col items-center gap-1">
-                <label htmlFor="mediaUpload" className="cursor-pointer group relative">
-
-                    {/* Circle Preview */}
-                    <div className="w-20 h-20 rounded-full border-2 border-dashed border-cyan-400 flex items-center justify-center overflow-hidden bg-cyan-50 hover:border-cyan-600 transition">
-                        {preview ? (
-                            <img
-                                src={preview}
-                                alt="Preview"
-                                className="w-full h-full object-cover rounded-full"
-                            />
-                        ) : (
-                            <span className="text-3xl">📷</span>
-                        )}
+        <form onSubmit={handleSubmit} className="h-full overflow-y-auto max-h-[80vh]">
+            <div className="space-y-5">
+                {/* ── Cover Image ── */}
+                <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                    <div className="flex flex-col items-center gap-4">
+                        <ImageCropper
+                            accept="image/*"
+                            aspectRatio={2}
+                            cropShape="rect"
+                            showPreview={false}
+                            onChange={handleThumbnailCrop}
+                        >
+                            <div className="group relative cursor-pointer">
+                                <div className="flex h-32 w-64 items-center justify-center overflow-visible rounded-xl border border-dashed border-gray-300 bg-white transition group-hover:border-gray-900">
+                                    {preview ? (
+                                        <img src={preview} alt="Preview" className="h-full w-full object-cover" />
+                                    ) : (
+                                        <ImageIcon size={24} className="text-gray-300" />
+                                    )}
+                                </div>
+                                <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-gray-900 text-white shadow-sm">
+                                    <Plus size={14} />
+                                </span>
+                            </div>
+                        </ImageCropper>
+                        <div className="text-center">
+                            <p className="text-sm font-medium text-gray-900">Cover Image</p>
+                            <p className="mt-1 text-xs text-gray-500">This shows on the event card and listing.</p>
+                        </div>
                     </div>
+                </div>
 
-                    {/* Small edit badge */}
-                    <span className="absolute bottom-0 right-0 bg-cyan-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">✎</span>
-
-                </label>
-
+                {/* ── Title ── */}
                 <input
-                    id="mediaUpload"
-                    type="file"
-                    name="media"
-                    accept="image/*"
+                    type="text"
+                    name="title"
+                    placeholder="Event Title"
+                    value={formData?.title || ""}
                     onChange={handleChange}
-                    className="hidden"
+                    required
+                    className={inputCls}
                 />
 
-                <span className="text-xs text-gray-400">Upload Photo</span>
-            </div>
-
-            <div className="grid gap-2">
-                <input type="text" name="title" placeholder="Event Title"
-                    onChange={handleChange} required
-                    className="border border-cyan-300 px-3 py-1.5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-
-                <textarea name="desc" placeholder="Enter Description"
-                    onChange={handleChange} rows={2}
-                    className="border border-cyan-300 px-3 py-1.5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 resize-none" />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-                <input type="text" name="tag" placeholder="Tag"
-                    onChange={handleChange} required
-                    className="border border-cyan-300 px-3 py-1.5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-
-                <select name="category" onChange={handleChange}
-                    className="border border-cyan-300 px-3 py-1.5 rounded-lg text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                    <option>Select category</option>
-                    <option>meetings</option>
-                    <option>Seminars</option>
-                    <option>trainings</option>
-                    <option>Functions</option>
-                </select>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-
-                <input type="Date" name="date" placeholder="select Date"
+                {/* ── Description ── */}
+                <textarea
+                    name="description"
+                    placeholder="Event Description"
+                    rows={3}
+                    value={formData?.description || ""}
                     onChange={handleChange}
-                    className="border border-cyan-300 px-3 py-1.5 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-            </div>
+                    required
+                    className={textareaCls}
+                />
 
-            <Button
-                type="submit"
-                className="w-full bg-cyan-600 text-white hover:bg-cyan-700 py-2 rounded-lg transition font-semibold text-sm mt-1"
-                child={
-                    loading ? (
-                        <span className="flex items-center justify-center gap-2">
-                            <Spinner size={4} color="white" />
-                            Creating...
+                {/* ── Date & Time ── */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <input
+                        type="date"
+                        name="date"
+                        value={formData?.date || ""}
+                        onChange={handleChange}
+                        required
+                        className={inputCls}
+                    />
+                    <input
+                        type="time"
+                        name="time"
+                        value={formData?.time || ""}
+                        onChange={handleChange}
+                        required
+                        className={inputCls}
+                    />
+                </div>
+
+                {/* ── Location ── */}
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Location / Venue"
+                    value={formData?.location || ""}
+                    onChange={handleChange}
+                    required
+                    className={inputCls}
+                />
+
+                {/* ── Gallery Images ── */}
+                <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                    <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Gallery Pictures
                         </span>
-                    )
-                        : mode === 'create' ? 'Create Event' : 'Edit Event'
-                }
+                        <button
+                            type="button"
+                            onClick={addGalleryImage}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-gray-900 hover:underline"
+                        >
+                            <Plus size={12} /> Add Image
+                        </button>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        {(formData?.gallery || []).map((_, imgIdx) => {
+                            const previewUrl = galleryPreviews?.[imgIdx] || null;
+                            return (
+                                <div key={imgIdx} className="relative group">
+                                    <ImageCropper
+                                        accept="image/*"
+                                        aspectRatio={2}
+                                        cropShape="rect"
+                                        showPreview={false}
+                                        onChange={(result) => handleGalleryImageChange(imgIdx, result)}
+                                    >
+                                        <div className="cursor-pointer">
+                                            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-lg border border-dashed border-gray-300 bg-white transition group-hover:border-gray-900">
+                                                {previewUrl ? (
+                                                    <img
+                                                        src={previewUrl}
+                                                        alt={`gallery-${imgIdx}`}
+                                                        className="h-full w-full rounded-lg object-cover"
+                                                    />
+                                                ) : (
+                                                    <ImageIcon size={20} className="text-gray-300" />
+                                                )}
+                                            </div>
+                                            <span className="absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 text-white shadow-sm">
+                                                <Plus size={11} />
+                                            </span>
+                                        </div>
+                                    </ImageCropper>
+                                    {(formData?.gallery?.length || 0) > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => removeGalleryImage(imgIdx)}
+                                            className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 text-white opacity-0 transition group-hover:opacity-100"
+                                        >
+                                            <X size={11} />
+                                        </button>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
 
-                title={mode === 'create' ? 'Creating Event' : 'Editing Event'}
-
-            />
-
+                {/* ── Submit ── */}
+                <Button
+                    type="submit"
+                    className="mt-1 w-full rounded-lg bg-gray-900 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-60"
+                    child={
+                        loading ? (
+                            <span className="flex items-center justify-center gap-2">
+                                <Spinner size={4} color="white" />
+                                {mode === "create" ? "Creating..." : "Updating..."}
+                            </span>
+                        ) : mode === "create" ? (
+                            "Create Event"
+                        ) : (
+                            "Edit Event"
+                        )
+                    }
+                    title={mode === "create" ? "Creating Event" : "Editing Event"}
+                />
+            </div>
         </form>
     );
-}
+};

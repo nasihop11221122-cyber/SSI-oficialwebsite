@@ -58,6 +58,7 @@ function Navbar2() {
     { label: "Classes", href: "/classes" },
     { label: "Projects", href: "/projects" },
     { label: "Services", href: "/services" },
+    { label: "Events", href: "/events" },
     { label: "Team", href: "#team" },
     { label: "Careers", href: "/careers" },
     { label: "Verify Certificate", href: "/certificate" },

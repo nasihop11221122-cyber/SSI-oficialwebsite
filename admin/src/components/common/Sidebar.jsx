@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
     ClipboardCheck, Briefcase, ShieldCheck,
-    Folder, GraduationCap,
+    Folder, GraduationCap, Calendar,
     PanelLeftClose, PanelLeftOpen, LogOut,
 } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -211,6 +211,60 @@ const Sidebar = () => {
                         </div>
                     );
                 })}
+
+                {/* ──────────────────────────────────────────────────────
+                    Standalone Events button — navigates on click
+                ─────────────────────────────────────────────────────── */}
+                <button
+                    onClick={() => navigate('/events')}
+                    className={`
+                        group relative flex items-center gap-3 w-full
+                        px-3 py-2.5 rounded-[10px] mb-0.5
+                        text-sm font-normal
+                        cursor-pointer text-left
+                        transition-all duration-150 ease-out overflow-hidden
+                        ${isActive('/events')
+                            ? 'bg-primary text-text-primary'
+                            : 'text-text-muted hover:bg-bg-section hover:text-text-dark'
+                        }
+                        ${collapsed ? 'justify-center px-2' : ''}
+                    `}
+                >
+                    {/* Active bar */}
+                    {isActive('/events') && (
+                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-text-primary" />
+                    )}
+
+                    {/* Icon */}
+                    <span className={`
+                        flex items-center justify-center w-8 h-8 rounded-lg shrink-0
+                        transition-transform duration-200
+                        ${!isActive('/events') ? 'group-hover:translate-x-0.5' : ''}
+                    `}>
+                        <Calendar size={17} />
+                    </span>
+
+                    {/* Label */}
+                    <span className={`
+                        flex-1 whitespace-nowrap
+                        transition-all duration-150
+                        ${collapsed ? 'opacity-0 w-0 overflow-hidden' : 'opacity-100'}
+                    `}>
+                        Events
+                    </span>
+
+                    {/* Dot indicator */}
+                    {!collapsed && (
+                        <span className={`
+                            w-1.5 h-1.5 rounded-full shrink-0
+                            transition-colors duration-200
+                            ${isActive('/events')
+                                ? 'bg-text-primary'
+                                : 'bg-border-light group-hover:bg-text-label'
+                            }
+                        `} />
+                    )}
+                </button>
             </nav>
 
             {/* ──────────────────────────────────────────────────────────────
