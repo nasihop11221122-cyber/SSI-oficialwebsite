@@ -34,6 +34,20 @@ const statusLabels = {
   coming_soon: "Coming Soon",
 };
 
+// Converts a 24-hour "HH:MM" value (from <input type="time">) into a
+// human readable 12-hour string with AM/PM, e.g. "13:05" -> "1:05 PM"
+const formatTime = (timeStr) => {
+  if (!timeStr) return "";
+  const [hStr, mStr] = timeStr.split(":");
+  const hour = Number(hStr);
+  const minute = Number(mStr);
+  if (Number.isNaN(hour) || Number.isNaN(minute)) return timeStr;
+
+  const suffix = hour >= 12 ? "PM" : "AM";
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${hour12}:${String(minute).padStart(2, "0")} ${suffix}`;
+};
+
 const getClasses = async (courseId, signal) => {
   const { data } = await api.get(`/courses/${courseId}/classes`, { signal });
   return data.classes || [];
@@ -296,7 +310,7 @@ const CourseClassesManager = ({ courseId }) => {
 
                 <div className="flex items-center gap-1.5 text-xs text-gray-500">
                   <Clock size={12} />
-                  {item.startTime} - {item.endTime}
+                  {formatTime(item.startTime)} - {formatTime(item.endTime)}
                 </div>
 
                 <span
@@ -374,13 +388,18 @@ const CourseClassesManager = ({ courseId }) => {
                     Start Time
                   </span>
                   <input
+                    type="time"
                     value={form.startTime}
                     onChange={(event) =>
                       setForm((current) => ({ ...current, startTime: event.target.value }))
                     }
-                    placeholder="e.g. 1:00 PM"
                     className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10"
                   />
+                  {form.startTime && (
+                    <span className="block mt-1 text-[11px] text-gray-400">
+                      {formatTime(form.startTime)}
+                    </span>
+                  )}
                 </label>
 
                 <label className="block">
@@ -388,13 +407,18 @@ const CourseClassesManager = ({ courseId }) => {
                     End Time
                   </span>
                   <input
+                    type="time"
                     value={form.endTime}
                     onChange={(event) =>
                       setForm((current) => ({ ...current, endTime: event.target.value }))
                     }
-                    placeholder="e.g. 2:00 PM"
                     className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10"
                   />
+                  {form.endTime && (
+                    <span className="block mt-1 text-[11px] text-gray-400">
+                      {formatTime(form.endTime)}
+                    </span>
+                  )}
                 </label>
               </div>
 
