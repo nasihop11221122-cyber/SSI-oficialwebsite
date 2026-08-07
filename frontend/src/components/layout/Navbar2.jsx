@@ -61,6 +61,8 @@ function Navbar2() {
     { label: "Events", href: "/events" },
     { label: "Team", href: "#team" },
     { label: "Careers", href: "/careers" },
+    { label: "Roadmaps", href: "/roadmaps" },
+    { label: "All member", href: "/member" },
     { label: "Verify Certificate", href: "/certificate" },
   ];
 

@@ -75,10 +75,13 @@ import eventRoutes from './routes/Eventroutes.js';
 app.use('/api/events', eventRoutes);   // '/api/' prefix add karein
 
 
+import RoleRMP from './routes/RoleRoadmaps.routes.js'
+app.use('/api', RoleRMP)
 
 
+import memberRoutes from "./routes/member.routes.js";
 
-
+app.use("/api", memberRoutes);
 
 
 

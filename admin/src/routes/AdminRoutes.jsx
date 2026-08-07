@@ -17,7 +17,10 @@ import AuthPage from '../pages/Auth system/AuthPage.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import ProtectedRoutes from './ProtectedRoutes.jsx'
 import PublicRoutes from './PublicRoutes.jsx'
-
+import Addmember from '../pages/Addmember.jsx'
+import { MemberForm } from '../components/forms/MemberForm.jsx'
+import AddRBRM from '../pages/AddRBRM.jsx'
+import RoleRMPcreate from '../pages/RoleRMPcreate.jsx'
 
 
 
@@ -40,6 +43,12 @@ const AdminRoutes = () => {
                         <Route path='/projects' element={<Projects />} />
                         <Route path='/courses' element={<CoursesPage />} />
                         <Route path='/courseForm/:id' element={<CourseForm />} />
+                        <Route path="addmember" element={<Addmember />} />
+                        <Route path="memberform" element={<MemberForm />} />
+                        <Route path='/roadmaps' element={<AddRBRM/>}/>
+                        <Route path="Admin/addRBRMform" element={<RoleRMPcreate />} />
+                        
+                        
                     </Route>
 
                 </Route>

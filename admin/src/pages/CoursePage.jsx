@@ -1,237 +1,346 @@
-import React, { useEffect } from 'react'
-import {
-  Search, Star, Clock, BookOpen, Users, Edit, Trash2, PlayCircle
-} from 'lucide-react';
-import { useState } from 'react'
-import { Button } from '../components/common/Button'
-import { CourseForm } from '../components/forms/CourseForm'
-import Modal from '../components/common/Modal'
+import React, { useEffect, useState } from 'react'
+import { Plus, Search, Pencil, Trash2, Clock, Layers } from 'lucide-react'
+import { useNavigate } from "react-router-dom"
 import api from '../services/api'
 import toast from 'react-hot-toast'
-import SkeletonModal from '../components/common/SkeletonModal';
 
+const AddRBRM = () => {
+  const [isHovered, setIsHovered] = useState(false)
+  const [hoveredBtn, setHoveredBtn] = useState(null)
+  const [hoveredRow, setHoveredRow] = useState(null)
+  const [searchQuery, setSearchQuery] = useState('')
 
-const CoursePage = () => {
-  const [openModal, setOpenModal] = useState(false)
-  const [fetchCourses, setFetchCourses] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [mode, setMode] = useState("create")
-  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [roadmaps, setRoadmaps] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [deletingId, setDeletingId] = useState(null)
 
-
-  // for main btn logic
-  const handleCreate = () => {
-    setMode("create")
-    setSelectedCourse(null)
-    setOpenModal(true)
-  }
-
-
-  const handleEdit = async (course) => {
-    setMode('edit')
-    setSelectedCourse(course);
-    console.log(course, 'selected course for edit');
-    setOpenModal(true)
-  }
-
-
-  const handleDelete = async (id) => {
-    try {
-      const resp = await api.delete(`/courses/${id}`);
-      toast.success(resp.data.msg)
-      fetchCourseData();
-    }
-    catch (error) {
-      toast.error(error.message)
-    }
-  }
-
-
-  const fetchCourseData = async () => {
-    try {
-      setIsLoading(true);
-
-      const response = await api.get('/courses');
-
-      await new Promise(resolve => setTimeout(resolve, 1200));
-      setFetchCourses(response.data.AllCourses);
-      toast.success(response.data.msg);
-      setIsLoading(false)
-    }
-    catch (error) {
-      toast.error(error.message);
-      setIsLoading(false);
-    }
-  }
+  const navigate = useNavigate()
 
   useEffect(() => {
-    fetchCourseData();
-  }, []);
+    fetchRoadmaps()
+  }, [])
 
-  if (isLoading) {
-    return (
-      <SkeletonModal
-        gridCols="grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-        count={8} />
-    );
+  async function fetchRoadmaps() {
+    try {
+      setIsLoading(true)
+      const response = await api.get("/Rolebaseroadmaps")
+      setRoadmaps(response.data.RoleRoadMap ?? [])
+    } catch (error) {
+      console.error(error)
+      toast.error(error?.response?.data?.msg || 'Could not load roadmaps.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
+  const handleEdit = (roadmap) => {
+    navigate("/Admin/addRBRMform", { state: { roadmap } })
+  }
+
+  const handleDelete = async (e, roadmap) => {
+    e.stopPropagation()
+    const confirmed = window.confirm(`Delete "${roadmap.roadmapTitle || roadmap.title}"? This can't be undone.`)
+    if (!confirmed) return
+
+    setDeletingId(roadmap._id)
+    try {
+      const res = await api.delete(`/Rolebaseroadmaps/${roadmap._id}`)
+      toast.success(res.data?.msg || 'Roadmap deleted')
+      setRoadmaps(prev => prev.filter(r => r._id !== roadmap._id))
+    } catch (error) {
+      toast.error(error?.response?.data?.msg || 'Could not delete roadmap.')
+    } finally {
+      setDeletingId(null)
+    }
+  }
+
+  const filteredRoadmaps = roadmaps.filter(r =>
+    (r.roadmapTitle || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (r.roadmapDesc || '').toLowerCase().includes(searchQuery.toLowerCase())
+  )
 
   return (
-    <>
-      <section className='w-full h-auto p-4 sm:p-6'>
-        <div className='max-w-3xl p-6'>
-          <h1 className='text-3xl font-bold mb-4'>Course Management</h1>
+    <div style={{ width: "100%", backgroundColor: '#F8F8FA', minHeight: '100vh', fontFamily: 'Instrument Sans, sans-serif' }}>
+      <div className="flex-1 mx-auto px-5 sm:px-7 lg:px-10 py-8 sm:py-10">
 
-          <Button onClick={handleCreate}
-            child="Create Course" />
-        </div>
+        <style>{`
+          .rm-header, .rm-row {
+            display: flex;
+            align-items: center;
+          }
+          .rm-header {
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #B0B0B0;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+          }
+          .rm-row {
+            padding: 12px 16px;
+            border: 1px solid #D1D1D1;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            background-color: #FFFFFF;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+          }
+          .rm-row.hovered {
+            border-color: #B0B0B0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+          }
 
-        <main>
-          {/* Course list and management UI goes here */}
-          {/* Search Bar */}
-          <div className="w-full md:w-96 relative group">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-gray-400 group-focus-within:text-cyan-600 transition-colors" />
-            </div>
-            <input
-              type="text"
-              className="block w-full pl-11 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300"
-              placeholder="Search courses..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            {/* Subtle background glow effect on focus */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-400 to-cyan-600 rounded-2xl blur opacity-0 group-focus-within:opacity-20 transition duration-500 -z-10"></div>
+          .rm-col-icon    { width: 48px; flex-shrink: 0; display: flex; align-items: center; }
+          .rm-col-title   { flex: 1 1 220px; min-width: 0; padding-right: 12px; }
+          .rm-col-phase   { flex: 1 1 110px; min-width: 0; padding-right: 12px; }
+          .rm-col-duration{ flex: 1 1 110px; min-width: 0; padding-right: 12px; }
+          .rm-col-topics  { flex: 1 1 110px; min-width: 0; padding-right: 12px; }
+          .rm-col-actions { width: 90px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 8px; }
+
+          .rm-cell-title { font-size: 15px; font-weight: 500; color: #171717; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .rm-cell-text  { font-size: 13px; color: #6D6D6D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+          @media (max-width: 768px) {
+            .rm-header { display: none; }
+
+            .rm-row {
+              flex-wrap: wrap;
+              row-gap: 8px;
+              align-items: flex-start;
+              padding: 14px 16px;
+            }
+
+            .rm-col-icon { width: auto; margin-right: 10px; }
+            .rm-col-title { flex: 1 1 auto; padding-right: 8px; order: 1; }
+            .rm-col-actions { order: 2; width: auto; }
+
+            .rm-col-phase, .rm-col-duration, .rm-col-topics {
+              flex: 0 0 100%;
+              padding-left: 58px;
+              order: 3;
+            }
+
+            .rm-cell-text::before {
+              content: attr(data-label) ": ";
+              color: #B0B0B0;
+              font-weight: 500;
+            }
+          }
+        `}</style>
+
+        {/* ── Header ── */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8"
+          style={{ borderBottom: '1px solid #D1D1D1', paddingBottom: '1.5rem' }}>
+          <div>
+            <p style={{ fontSize: '12px', color: '#888888', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '4px' }}>
+              Role Base
+            </p>
+            <h1 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', fontWeight: 500, color: '#171717', letterSpacing: '-0.04em', margin: 0 }}>
+              RoadMaps
+            </h1>
           </div>
 
-          {/* Courses Grid */}
-          {fetchCourses?.length === 0 ? (
-            <div className="text-center py-20 bg-cyan-50/50 rounded-3xl border border-dashed border-cyan-200">
-              <Search className="mx-auto h-12 w-12 text-cyan-300 mb-4" />
-              <h3 className="text-lg font-medium text-cyan-900">No courses found</h3>
-              <p className="mt-1 text-cyan-600/70">Try adjusting your search terms or filters.</p>
+          <button
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onClick={function () {
+              navigate("/Admin/addRBRMform")
+            }}
+            style={{
+              display: 'flex', alignItems: 'center', gap: '8px',
+              padding: '10px 20px',
+              backgroundColor: isHovered ? '#171717' : '#FFFFFF',
+              color: isHovered ? '#FFFFFF' : '#454545',
+              border: isHovered ? '1px solid #171717' : '1px solid #D1D1D1',
+              borderRadius: '0.5rem',
+              fontSize: '14px', fontWeight: 500,
+              cursor: 'pointer', transition: 'all 0.2s ease',
+              fontFamily: 'Instrument Sans, sans-serif',
+              whiteSpace: 'nowrap'
+            }}>
+            <Plus size={15} />
+            New RoadMap
+          </button>
+        </div>
+
+        {/* ── Search ── */}
+        <div className="mb-6" style={{ position: 'relative', maxWidth: '360px' }}>
+          <Search
+            size={15}
+            style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#B0B0B0' }}
+          />
+          <input
+            type="text"
+            placeholder="Search Roadmaps..."
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            style={{
+              width: '100%', padding: '9px 12px 9px 36px',
+              border: '1px solid #D1D1D1', borderRadius: '0.5rem',
+              backgroundColor: '#FFFFFF', color: '#454545',
+              fontSize: '14px', outline: 'none',
+              fontFamily: 'Instrument Sans, sans-serif',
+              boxSizing: 'border-box'
+            }}
+          />
+        </div>
+
+        {/* ── Count ── */}
+        {roadmaps.length > 0 && (
+          <p style={{ fontSize: '13px', color: '#888888', marginBottom: '1.25rem' }}>
+            {filteredRoadmaps.length} of {roadmaps.length} roadmaps
+          </p>
+        )}
+
+        {/* ── Loading ── */}
+        {isLoading && (
+          <p style={{ color: '#888888', fontSize: '14px' }}>Loading roadmaps...</p>
+        )}
+
+        {/* ── Empty State ── */}
+        {!isLoading && filteredRoadmaps.length === 0 && (
+          <div style={{
+            textAlign: 'center', padding: '5rem 2rem',
+            backgroundColor: '#FFFFFF', border: '1px dashed #D1D1D1',
+            borderRadius: '0.75rem'
+          }}>
+            <div style={{
+              width: '48px', height: '48px', borderRadius: '50%',
+              backgroundColor: '#F8F8FA', border: '1px solid #D1D1D1',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              margin: '0 auto 1rem'
+            }}>
+              <Search size={20} style={{ color: '#B0B0B0' }} />
             </div>
-          ) : (
-            <div className="w-full h-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8 my-4">
-              {fetchCourses?.map((course) => (
+            <p style={{ fontSize: '15px', fontWeight: 500, color: '#3D3D3D', marginBottom: '4px' }}>
+              {searchQuery ? 'No results found' : 'No roadmaps yet'}
+            </p>
+            <p style={{ fontSize: '13px', color: '#888888' }}>
+              {searchQuery ? 'Try a different search term.' : 'Click "New RoadMap" to create one.'}
+            </p>
+          </div>
+        )}
+
+        {/* ── Roadmaps table/list ── */}
+        {!isLoading && filteredRoadmaps.length > 0 && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+
+            <div className="rm-header">
+              <div className="rm-col-icon"></div>
+              <div className="rm-col-title">Title</div>
+              <div className="rm-col-phase">First Phase</div>
+              <div className="rm-col-duration">Duration</div>
+              <div className="rm-col-topics">Phases</div>
+              <div className="rm-col-actions" style={{ textAlign: 'right' }}>Actions</div>
+            </div>
+
+            {filteredRoadmaps.map(roadmap => {
+              const phasesList = Array.isArray(roadmap.phases) ? roadmap.phases : []
+              const firstPhase = phasesList[0] || {}
+              const accent = firstPhase.accent || '#7c3aed'
+
+              return (
                 <div
-                  key={course._id}
-                  className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-cyan-100 shadow-sm hover:shadow-xl hover:shadow-cyan-900/10 hover:-translate-y-1.5 transition-all duration-400 ease-out"
+                  key={roadmap._id}
+                  className={`rm-row ${hoveredRow === roadmap._id ? 'hovered' : ''}`}
+                  onClick={() => handleEdit(roadmap)}
+                  onMouseEnter={() => setHoveredRow(roadmap._id)}
+                  onMouseLeave={() => setHoveredRow(null)}
                 >
-                  {/* Card Image / Thumbnail Area */}
-                  <div className="relative h-48 w-full overflow-hidden bg-cyan-50">
-                    <img
-                      src={course.thumbnail?.url}
-                      alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-
-                    {/* Overlay gradient */}
-                    <div className="absolute inset-0 bg-cyan-900/10 group-hover:bg-transparent transition-colors duration-300" />
-
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1.5 bg-white/95 backdrop-blur-sm text-cyan-700 text-xs font-bold uppercase tracking-wider rounded-full shadow-sm">
-                        {course.category}
-                      </span>
+                  {/* icon */}
+                  <div className="rm-col-icon">
+                    <div style={{
+                      width: '36px', height: '36px', borderRadius: '50%',
+                      backgroundColor: accent + '18',
+                      border: `1.5px solid ${accent}44`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center'
+                    }}>
+                      <Layers size={16} style={{ color: accent }} />
                     </div>
-
-                    {/* Featured Badge */}
-                    {course.featured && (
-                      <div className="absolute top-4 right-4">
-                        <span className="px-3 py-1.5 bg-cyan-600/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm">
-                          Featured
-                        </span>
-                      </div>
-                    )}
                   </div>
 
-                  {/* Card Content Area */}
-                  <div className="p-5 flex-1 flex flex-col">
+                  {/* title */}
+                  <div className="rm-col-title">
+                    <span className="rm-cell-title">
+                      {roadmap.roadmapTitle || 'Untitled roadmap'}
+                    </span>
+                  </div>
 
-                    {/* Level & Students */}
-                    <div className="flex items-center justify-between mb-3 text-sm">
-                      <div className="flex items-center gap-1.5 text-cyan-600 font-medium">
-                        <span className="px-2 py-0.5 bg-cyan-50 text-cyan-700 text-xs font-semibold rounded-full border border-cyan-100">
-                          {course.level}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-cyan-600/70">
-                        <Users size={16} />
-                        <span>{course.students ?? 0}</span>
-                      </div>
-                    </div>
+                  {/* first phase title */}
+                  <div className="rm-col-phase">
+                    <span className="rm-cell-text" data-label="First Phase">{firstPhase.title || '—'}</span>
+                  </div>
 
-                    {/* Title */}
-                    <h3 className="text-lg font-bold text-gray-900 leading-tight mb-1 group-hover:text-cyan-700 transition-colors line-clamp-2">
-                      {course.title}
-                    </h3>
+                  {/* duration of first phase */}
+                  <div className="rm-col-duration">
+                    <span className="rm-cell-text" data-label="Duration">
+                      <Clock size={12} style={{ display: 'inline', marginRight: '4px', verticalAlign: '-1px' }} />
+                      {firstPhase.duration || '—'}
+                    </span>
+                  </div>
 
-                    {/* Subtitle */}
-                    <p className="text-sm text-gray-500 mb-2 line-clamp-1">
-                      {course.subtitle}
-                    </p>
+                  {/* phases count */}
+                  <div className="rm-col-topics">
+                    <span className="rm-cell-text" data-label="Phases">
+                      {phasesList.length} phase{phasesList.length !== 1 ? 's' : ''}
+                    </span>
+                  </div>
 
-                    {/* Description */}
-                    <p className="text-sm text-gray-600">
-                      {course.description?.length > 100
-                        ? course.description.substring(0, 100) + '...'
-                        : course.description}
-                    </p>
-
-                    {/* Spacer */}
-                    <div className="flex-1" />
-
-                    {/* Course Metadata */}
-                    <div className="flex items-center gap-4 py-4 border-t border-cyan-50 text-sm text-gray-600">
-                      <div className="flex items-center gap-1.5">
-                        <Clock size={16} className="text-cyan-600" />
-                        <span>{course.duration}</span>
-                      </div>
-                    </div>
-
-                    {/* Footer: Actions */}
-                    <div className="flex items-center justify-end gap-2 pt-2">
-                      <Button
-                        className="p-2.5 rounded-md bg-cyan-50 hover:bg-cyan-600 text-gray-400 hover:text-white transition-all duration-300 shadow-sm hover:shadow-cyan-600/30"
-                        title="Edit Course"
-                        icon={Edit}
-                        onClick={() => handleEdit(course)}
-                      />
-                      <Button
-                        onClick={() => handleDelete(course._id)}
-                        className="p-1.5 text-gray-400 hover:text-white hover:bg-red-500 rounded-md transition-all"
-                        title="Delete Course"
-                        icon={Trash2}
-                      />
-                    </div>
-
+                  {/* actions */}
+                  <div className="rm-col-actions">
+                    <ActionBtn
+                      icon={Pencil}
+                      title="Edit"
+                      hoverKey={`edit-${roadmap._id}`}
+                      hoveredBtn={hoveredBtn}
+                      setHoveredBtn={setHoveredBtn}
+                      onClick={(e) => { e.stopPropagation(); handleEdit(roadmap) }}
+                    />
+                    <ActionBtn
+                      icon={Trash2}
+                      title="Delete"
+                      hoverKey={`del-${roadmap._id}`}
+                      hoveredBtn={hoveredBtn}
+                      setHoveredBtn={setHoveredBtn}
+                      onClick={(e) => handleDelete(e, roadmap)}
+                      disabled={deletingId === roadmap._id}
+                      danger
+                    />
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              )
+            })}
+          </div>
+        )}
 
-        </main>
-
-
-        <Modal
-          isOpen={openModal}
-          onClose={() => setOpenModal(false)}
-          title={mode === 'create' ? 'Create Course' : 'Edit Course'}>
-
-          <CourseForm
-            mode={mode}
-            initialData={selectedCourse}
-            closeModal={() => setOpenModal(false)}
-            refreshCourses={fetchCourseData} />
-
-        </Modal>
-      </section>
-    </>
+      </div>
+    </div>
   )
 }
 
-export default CoursePage
+/* ── Small helper ── */
+const ActionBtn = ({ icon: Icon, title, hoverKey, hoveredBtn, setHoveredBtn, onClick, disabled, danger }) => {
+  const isHovered = hoveredBtn === hoverKey
+  return (
+    <button
+      title={title}
+      onClick={onClick}
+      disabled={disabled}
+      onMouseEnter={() => setHoveredBtn(hoverKey)}
+      onMouseLeave={() => setHoveredBtn(null)}
+      style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        width: '30px', height: '30px',
+        backgroundColor: isHovered ? '#171717' : '#F8F8FA',
+        color: isHovered ? '#FFFFFF' : (danger ? '#C0392B' : '#6D6D6D'),
+        border: isHovered ? '1px solid #171717' : '1px solid #D1D1D1',
+        borderRadius: '0.4rem',
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        opacity: disabled ? 0.6 : 1,
+        transition: 'all 0.18s ease'
+      }}>
+      <Icon size={14} />
+    </button>
+  )
+}
+
+export default AddRBRM
