@@ -936,7 +936,7 @@ export default function RoadmapUpdateForm(props) {
         <div className="max-w-xl mx-auto px-5 py-3 flex items-center justify-between">
 
           <div onClick={function () {
-            navigate("/Admin/addRBRM");
+            navigate("/roadmaps");
           }} className="absolute left-1 ">
             <button
 

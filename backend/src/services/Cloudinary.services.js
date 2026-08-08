@@ -1,19 +1,16 @@
 import cloudinary from "../config/cloudinary.js";
-import fs from 'fs'
-
-
-
+import fs from "fs";
 
 export const uploadToCloudinary = async (filePath) => {
-  console.log(filePath)
   const result = await cloudinary.uploader.upload(filePath, {
-    folder: "courses",
+    folder: "members",
   });
-  console.log(result)
-fs.unlink(filePath, (err) => {
-      if (err) console.log("File delete error:", err.message);
-    });
-  return { url: result.secure_url, publicId: result.public_id };
+
+  fs.unlink(filePath, (err) => {
+    if (err) console.log("File delete error:", err.message);
+  });
+
+  return { secure_url: result.secure_url, public_id: result.public_id };
 };
 
 export const deleteFromCloudinary = async (publicId) => {

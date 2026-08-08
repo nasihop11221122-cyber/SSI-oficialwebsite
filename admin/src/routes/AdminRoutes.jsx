@@ -19,8 +19,10 @@ import ProtectedRoutes from './ProtectedRoutes.jsx'
 import PublicRoutes from './PublicRoutes.jsx'
 import Addmember from '../pages/Addmember.jsx'
 import { MemberForm } from '../components/forms/MemberForm.jsx'
-import AddRBRM from '../pages/AddRBRM.jsx'
+import Roadmap from '../pages/Roadmap.jsx'
 import RoleRMPcreate from '../pages/RoleRMPcreate.jsx'
+import Rodmapupdateform from '../pages/Rodmapupdateform.jsx'
+import AddRBRM from '../pages/AddRBRM.jsx'
 
 
 
@@ -45,8 +47,10 @@ const AdminRoutes = () => {
                         <Route path='/courseForm/:id' element={<CourseForm />} />
                         <Route path="addmember" element={<Addmember />} />
                         <Route path="memberform" element={<MemberForm />} />
-                        <Route path='/roadmaps' element={<AddRBRM/>}/>
-                        <Route path="Admin/addRBRMform" element={<RoleRMPcreate />} />
+                        <Route path='/roadmaps' element={<Roadmap/>}/>
+                        <Route path="Admin/addRBRM" element={<RoleRMPcreate />} />
+                        <Route path="/updatedroadmap/:id" element={<Rodmapupdateform />} />
+                         
                         
                         
                     </Route>
